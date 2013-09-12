@@ -84,3 +84,64 @@ where our main() method passes System properties i.e. -D options, and the System
 ```
 
 where DualControlReader provides a map of aliases and passwords, composed from submissions via SSL.
+
+We create a KeyStore using the following method, which is exposed for unit testing.
+
+```java      
+    public KeyStore createKeyStore(VellumProperties properties,
+            Map<String, char[]> dualPasswordMap) throws Exception {
+        keyAlias = properties.getString("alias");
+        keyStoreType = properties.getString("storetype");
+        keyAlg = properties.getString("keyalg");
+        keySize = properties.getInt("keysize");
+        KeyGenerator keyGenerator = KeyGenerator.getInstance(keyAlg);
+        keyGenerator.init(keySize);
+        SecretKey secretKey = keyGenerator.generateKey();
+        KeyStore keyStore = KeyStore.getInstance(keyStoreType);
+        keyStore.load(null, null);        
+        setEntry(keyStore, secretKey, keyAlias, dualPasswordMap);
+        return keyStore;
+    }
+
+    private static void setEntry(KeyStore keyStore, SecretKey secretKey,
+            String keyAlias, Map<String, char[]> dualPasswordMap) throws Exception {
+        KeyStore.Entry entry = new KeyStore.SecretKeyEntry(secretKey);
+        for (String dualAlias : dualPasswordMap.keySet()) {
+            char[] dualPassword = dualPasswordMap.get(dualAlias);
+            String alias = keyAlias + "-" + dualAlias;
+            KeyStore.ProtectionParameter prot =
+                    new KeyStore.PasswordProtection(dualPassword);
+            keyStore.setEntry(alias, entry, prot);
+        }
+    }
+```
+
+where for each duo we programmatically create a KeyStore entry containing the same key, but protected by a different password, known to no single person.
+
+One might argue that we should not write code per se, but rather we should write tests with accompanying code ;)
+
+Indeed DualControlGenSecKey was designed hand in glove with its unit test, so let's test it :)
+
+```java
+    @Test
+    public void genKeyTest() throws Exception {
+        dualPasswordMap.put("brent-evanx", "bbbb+eeee".toCharArray());
+        dualPasswordMap.put("brent-henty", "bbbb+hhhh".toCharArray());
+        dualPasswordMap.put("evanx-henty", "eeee+hhhh".toCharArray());
+        properties.put("alias", "dek2013");
+        properties.put("storetype", "JCEKS");
+        properties.put("keyalg", "AES");
+        properties.put("keysize", "256");
+        DualControlGenSecKey instance = new DualControlGenSecKey();
+        KeyStore keyStore = instance.createKeyStore(properties, dualPasswordMap);
+        assertEquals(3, Collections.list(keyStore.aliases()).size());
+        assertEquals("dek2013-brent-evanx", Lists.asSortedSet(keyStore.aliases()).first());
+        SecretKey key = getSecretKey(keyStore, "dek2013-brent-evanx", "bbbb+eeee".toCharArray());
+        assertEquals("AES", key.getAlgorithm());
+        assertTrue(Arrays.equals(key.getEncoded(), getSecretKey(keyStore, 
+                "dek2013-brent-henty", "bbbb+hhhh".toCharArray()).getEncoded()));
+    }
+```
+
+where we inspect the KeyStore returned by the public createKeyStore() method, which is exposed especially for this unit test.
+
