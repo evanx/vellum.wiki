@@ -54,6 +54,7 @@ public class DualControlGenSecKey {
     ...
 }
 ```
+
 where our <tt>main()</tt> method passes <tt>System</tt> properties i.e. <tt>-D</tt> options, and the <tt>System</tt> console for entering the SSL keystore password.
 
 ```java
@@ -86,6 +87,7 @@ where our <tt>main()</tt> method passes <tt>System</tt> properties i.e. <tt>-D</
 where <tt>DualControlReader</tt> provides a map of aliases and passwords, composed from submissions via SSL.
 
 We create a <tt>KeyStore</tt> using the following method, which is exposed for unit testing.
+
 ```java      
     public KeyStore createKeyStore(VellumProperties properties,
             Map<String, char[]> dualPasswordMap) throws Exception {
@@ -120,6 +122,7 @@ where for each duo we programmatically create a <tt>KeyStore</tt> entry containi
 One might argue that we should not write code per se, but rather we should write tests with accompanying code ;)
 
 Indeed <tt>DualControlGenSecKey</tt> was designed hand in glove with its unit test, so let's test it :)
+
 ```java
     @Test
     public void genKeyTest() throws Exception {
@@ -241,6 +244,7 @@ We provide <tt>public</tt> methods suitable for our unit test e.g. to provide a 
         socket.close();
     }
 ```
+
 where we open an SSL socket to our supposed dual-controlled app listening on port 4444 on <tt>localhost</tt> e.g. port forwarded using <tt>ssh</tt>, and are authenticated and identified via our SSL cert - woohoo!
 
 <pre>
