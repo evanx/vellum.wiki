@@ -1,6 +1,5 @@
-#labels Dual Control, Split Knowledge, Key Management, Encryption, PAN, PCI
 
-= Dual Control Key Management =
+# Dual Control Key Management
 
 We hereby start the new 2013 "Dual Control" quadrilogy, part of the <a href="http://code.google.com/p/vellum">Enigma Posts</a>.
 
@@ -24,9 +23,9 @@ We'll split the knowledge of the key password between two admins, so it's known 
 
 We propose keeping at least three copies of the same key in our keystore, where each copy is password-protected by a different "split password" pairing. Then if one admin is on vacation or otherwise indisposed, that's OK because we only require two admins to load the key when we restart our app.
 
-<h4><tt>!DualControlGenSecKey</tt></h4>
+<h4><tt>DualControlGenSecKey</tt></h4>
 
-Step 1 for any data security endeavour is to generate an encryption key, which preferrably not even root can pwn. Whereas <tt>keytool</tt> prompts for a password entered by a single admin, we introduce <tt>!DualControlGenSecKey</tt> to handle multiple password submissions via SSL.
+Step 1 for any data security endeavour is to generate an encryption key, which preferrably not even root can pwn. Whereas <tt>keytool</tt> prompts for a password entered by a single admin, we introduce <tt>DualControlGenSecKey</tt> to handle multiple password submissions via SSL.
 
 ```java
 public class DualControlGenSecKey {
@@ -83,9 +82,9 @@ where our <tt>main()</tt> method passes <tt>System</tt> properties i.e. <tt>-D</
     }
 ```
 
-where <tt>!DualControlReader</tt> provides a map of aliases and passwords, composed from submissions via SSL.
+where <tt>DualControlReader</tt> provides a map of aliases and passwords, composed from submissions via SSL.
 
-We create a <tt>!KeyStore</tt> using the following method, which is exposed for unit testing.
+We create a <tt>KeyStore</tt> using the following method, which is exposed for unit testing.
 ```java      
     public KeyStore createKeyStore(VellumProperties properties,
             Map<String, char[]> dualPasswordMap) throws Exception {
@@ -115,7 +114,7 @@ We create a <tt>!KeyStore</tt> using the following method, which is exposed for 
     }
 ```
 
-where for each duo we programmatically create a <tt>!KeyStore</tt> entry containing the same key, but protected by a different password, known to no single person.
+where for each duo we programmatically create a <tt>KeyStore</tt> entry containing the same key, but protected by a different password, known to no single person.
 
 We redesigned this class from the ground up to be readily testable, so let's test it :)
 
@@ -140,13 +139,13 @@ We redesigned this class from the ground up to be readily testable, so let's tes
     }
 ```
 
-Incidently, we refactored <tt>!DualControlGenSecKey</tt> to offer a method which returns a <tt>!KeyStore</tt> for inspection, especially for the unit test above.
+Incidently, we refactored <tt>DualControlGenSecKey</tt> to offer a method which returns a <tt>KeyStore</tt> for inspection, especially for the unit test above.
 
 One might argue that we should not write code per se, but rather we should write tests with accompanying code. This naturally requires <tt>public</tt> methods specially engineered for our tests. 
 
 <h4>Usage demo</h4>
 
-Let's run <tt>!DualControlGenSecKey</tt> from the command-line.
+Let's run <tt>DualControlGenSecKey</tt> from the command-line.
 
 <pre>
   java -Ddualcontrol.submissions=3 -Ddualcontrol.minPasswordLength=8 \
@@ -174,7 +173,7 @@ INFO [DualControlGenSecKey] alias dek2013-brent-henty
 INFO [DualControlGenSecKey] alias dek2013-evanx-henty
 </pre>
 
-We see that <tt>!DualControlGenSecKey</tt> creates secret key entries under the following "dual aliases."
+We see that <tt>DualControlGenSecKey</tt> creates secret key entries under the following "dual aliases."
 
 <pre>
 $ keytool -keystore $keystore -storetype JCEKS -storepass $storepass -list | grep Entry
@@ -185,7 +184,7 @@ dek2013-brent-evanx, 18 Aug 2013, SecretKeyEntry,
 
 Actually these three keys are one and the same! However each copy has a different key password, which is actually a combination of a pair of personal passwords, which we call a "split password."
 
-<h4><tt>!DualControlConsole</tt></h4>
+<h4><tt>DualControlConsole</tt></h4>
 
 Let's write an app for admins to submit their passwords via SSL.
 
@@ -208,9 +207,9 @@ public class DualControlConsole {
 }
 ```
 
-We provide <tt>public</tt> methods suitable for our unit test e.g. to provide a <tt>!MockConsole</tt> whereas the <tt>main()</tt> method above passes a <tt>!ConsoleAdapter</tt> for <tt>System.console()</tt>.
+We provide <tt>public</tt> methods suitable for our unit test e.g. to provide a <tt>MockConsole</tt> whereas the <tt>main()</tt> method above passes a <tt>ConsoleAdapter</tt> for <tt>System.console()</tt>.
 
-<tt>DualControlSSLContextFactory</tt> creates an <tt>SSLContext</tt> from <tt>System</tt> properties specifying the keystore and truststore. We'll see later that our unit test provides the <tt>SSLContext</tt> constructed from an <tt>!KeyStore</tt> that is created programmatically. 
+<tt>DualControlSSLContextFactory</tt> creates an <tt>SSLContext</tt> from <tt>System</tt> properties specifying the keystore and truststore. We'll see later that our unit test provides the <tt>SSLContext</tt> constructed from an <tt>KeyStore</tt> that is created programmatically. 
 
 ```java
     public static void call(Properties properties, MockableConsole console,
@@ -260,7 +259,7 @@ A known "bug" is that more godly sysadmins can socially-engineer other less godl
 
 The workaround for such "bugs" in plain management-speak is that our "controls" as documented in our "policies and procedures" detect such attacks and dictate the immediate inauguration of appropriate remediation measures. <i>Sounds great!</i>
 
-On a positive note, we can setup "<i>double</i>-two-factor" authentication whereby the client requires a password-protected <tt>ssh</tt> key for port forwarding, and a password-protected <tt>!KeyStore</tt> for the client-authenticated SSL connection. For both the underlying <tt>ssh</tt> access, and the <tt>SSL</tt> connection over that, the admin needs to <i>have</i> the private key, and <i>know</i> the password that is protecting it, and so both require <a href="http://en.wikipedia.org/wiki/Multi-factor_authentication">multi-factor authentication</a>. <i>The only problem is that root can also "have" the keys - D'oh!</i>
+On a positive note, we can setup "<i>double</i>-two-factor" authentication whereby the client requires a password-protected <tt>ssh</tt> key for port forwarding, and a password-protected <tt>KeyStore</tt> for the client-authenticated SSL connection. For both the underlying <tt>ssh</tt> access, and the <tt>SSL</tt> connection over that, the admin needs to <i>have</i> the private key, and <i>know</i> the password that is protecting it, and so both require <a href="http://en.wikipedia.org/wiki/Multi-factor_authentication">multi-factor authentication</a>. <i>The only problem is that root can also "have" the keys - D'oh!</i>
 
 <h4>Password complexity vs length</h4>
 
@@ -338,13 +337,13 @@ However, if we assume some combination of the 2000 most common words is used for
 
 We note that our desired minimum length applies to each admin's passphrase, so as to protect against a rogue admin perpetrating the brute-force attack on the other half of the split password.
 
-A follow-up article will discuss this further, and conclude that we might want an even stronger <tt>!KeyStore</tt> implementation than JCEKS, in particular with a stronger <tt>!KeyProtector</tt> using <tt>PBKDF2</tt> or even <tt>scrypt</tt>. We want a huge large number of iterations e.g. 500k, so that it takes a few seconds to load the key. That is clearly a tolerable startup delay in our production environment, and will disable brute-force attacks.
+A follow-up article will discuss this further, and conclude that we might want an even stronger <tt>KeyStore</tt> implementation than JCEKS, in particular with a stronger <tt>KeyProtector</tt> using <tt>PBKDF2</tt> or even <tt>scrypt</tt>. We want a huge large number of iterations e.g. 500k, so that it takes a few seconds to load the key. That is clearly a tolerable startup delay in our production environment, and will disable brute-force attacks.
 
 <h4><tt>DualControlSSLContextFactory</tt></h4>
 
 Similarly to the standard <tt>-Dnet.javax.ssl.keyStore</tt> <i>et al</i> command-line options to override the default "keyStore" and "trustStore" for SSL sockets, we use <tt>-Ddualcontrol.ssl.keyStore</tt> and so on.
 
-These are used to create an <tt>SSLContext</tt>, in particular for opening an <tt>SSLSocket</tt> in <tt>!DualControlConsole</tt>, and for creating an <tt>SSLServerSocket</tt> in <tt>!DualControlReader</tt>.
+These are used to create an <tt>SSLContext</tt>, in particular for opening an <tt>SSLSocket</tt> in <tt>DualControlConsole</tt>, and for creating an <tt>SSLServerSocket</tt> in <tt>DualControlReader</tt>.
 
 ```java
 public class DualControlSSLContextFactory {    
@@ -384,11 +383,11 @@ where passwords can specified on the command-line e.g. for test scripts, but oth
 
 Note that the <tt>-Ddualcontrol.ssl.keyStore</tt> property is the location of our "private keystore" which contains the <i>private</i> key and its certificate, used for SSL e.g. for RSA or DSA assymmetric encryption. This should not be confused with our "secret keystore" which contains an AES or DESede <i>secret</i> key for symmetric encryption of our data.
 
-As illustrated above, we invariably use <tt>char</tt> arrays for passwords, and clear these as soon as possible. <tt>String</tt>'s are immutable and will be garbage-collected and overwritten in memory at some stage, but that is too indeterminate to alleviate our paranoia. Having said that, <tt>!SecretKeySpec</tt> and friends clone byte arrays like there's no tomorrow, d'oh! So we gotta somehow ensure no one can "debug" our memory!?
+As illustrated above, we invariably use <tt>char</tt> arrays for passwords, and clear these as soon as possible. <tt>String</tt>'s are immutable and will be garbage-collected and overwritten in memory at some stage, but that is too indeterminate to alleviate our paranoia. Having said that, <tt>SecretKeySpec</tt> and friends clone byte arrays like there's no tomorrow, d'oh! So we gotta somehow ensure no one can "debug" our memory!?
 
-<h4><tt>!DualControlReader</tt></h4>
+<h4><tt>DualControlReader</tt></h4>
 
-We observe the following logs when testing <tt>!DualControlGenSecKey</tt>.
+We observe the following logs when testing <tt>DualControlGenSecKey</tt>.
 <pre>
 INFO [DualControlReader] readDualMap submissionCount: 3
 INFO [DualControlReader] readDualMap purpose: new key dek2013
@@ -401,7 +400,7 @@ INFO [DualControlReader] readDualMap dualAlias: brent-henty
 INFO [DualControlReader] readDualMap dualAlias: evanx-henty
 </pre>
 
-So our <tt>!DualControlReader</tt> utility class handles reading split knowledge submissions.
+So our <tt>DualControlReader</tt> utility class handles reading split knowledge submissions.
 
 ```java
 public class DualControlReader {
@@ -457,7 +456,7 @@ We invoke <tt>readSubmissions()</tt> to listen for submissions via an <tt>SSLSer
     }
 ```
 
-where we have hard-wired the <tt>SSLServerSocket</tt> to <tt>localhost</tt> i.e. via the loopback interface. Therefore <tt>!DualControlConsole</tt> must be invoked either in a local <tt>ssh</tt> session, or a remote session using <tt>ssh</tt> port forwarding.
+where we have hard-wired the <tt>SSLServerSocket</tt> to <tt>localhost</tt> i.e. via the loopback interface. Therefore <tt>DualControlConsole</tt> must be invoked either in a local <tt>ssh</tt> session, or a remote session using <tt>ssh</tt> port forwarding.
 
 ```java    
     private void read(SSLServerSocket serverSocket) throws Exception {
@@ -503,7 +502,7 @@ where we accumulate the required number of submissions in a loop.
 
 where the admin's username is determined from their SSL cert, in particular the <tt>CN</tt> field.
 
-<h4><tt>!DualControlDemoApp</tt></h4>
+<h4><tt>DualControlDemoApp</tt></h4>
 
 On the downside, we have to re-engineer our application to be dual-controlled, in order to load the key it so desperately needs to cipher our data.
 
@@ -520,7 +519,7 @@ public class DualControlDemoApp {
 }
 ```
 
-The application loads keys as if it's too easy. But the caveat is that execution is blocked whilst we are waiting on the <tt>SSLServerSocket</tt> for two admins to submit their passwords using <tt>!DualControlConsole</tt>'s.
+The application loads keys as if it's too easy. But the caveat is that execution is blocked whilst we are waiting on the <tt>SSLServerSocket</tt> for two admins to submit their passwords using <tt>DualControlConsole</tt>'s.
 
 <pre>
 $ java dualcontrol.DualControlDemoApp seckeystore.jceks test1234 dek2013
@@ -535,7 +534,7 @@ INFO [DualControlSessions] dek2013-evanx-henty
 INFO [DualControlDemoApp] Loaded key dek2013 alg AES
 </pre>
 
-where the two <tt>!DualControlConsole</tt> sessions are as follows. 
+where the two <tt>DualControlConsole</tt> sessions are as follows. 
 
 <pre>
 $ java -Ddualcontrol.ssl.keyStore=evanx.jks dualcontrol.DualControlConsole
@@ -555,7 +554,7 @@ OK henty 6QLBNC26WGS34AILXPBSP2V65B3N5CYF
 
 where the response message includes a hash of the submitted password so we might recognise its correctness or correctability.
 
-<h4><tt>!DualControlSessions</tt></h4>
+<h4><tt>DualControlSessions</tt></h4>
 
 Our app above invokes the <tt>loadKey()</tt> method below to do the legwork. 
 
@@ -578,11 +577,11 @@ public class DualControlSessions {
 }
 ```
 
-where we read the dual info using the aforementioned <tt>!DualControlReader</tt> which creates an <tt>SSLServerSocket</tt> on a well-known port e.g. 4444.
+where we read the dual info using the aforementioned <tt>DualControlReader</tt> which creates an <tt>SSLServerSocket</tt> on a well-known port e.g. 4444.
 
 <h4>Unit test</h4>
 
-In <a href="https://code.google.com/p/vellum/source/browse/trunk/test/dualcontrol/DualControlTest.java"><tt>!DualControlTest</tt></a>, we test <tt>!DualControlReader</tt> and two <tt>!DualControlConsole</tt>'s in concert, using threads and <i>crumbled-up cookie things</i> like mock consoles and SSL context maps. This will be presented in a follow-on article, as this article is already too long.
+In <a href="https://code.google.com/p/vellum/source/browse/trunk/test/dualcontrol/DualControlTest.java"><tt>DualControlTest</tt></a>, we test <tt>DualControlReader</tt> and two <tt>DualControlConsole</tt>'s in concert, using threads and <i>crumbled-up cookie things</i> like mock consoles and SSL context maps. This will be presented in a follow-on article, as this article is already too long.
 
 <h4>Crypto server</h4>
 
@@ -598,19 +597,19 @@ The problem with encryption is secure key management. We shouldn't leave the key
 
 PCI requires that "split knowledge and dual control" be used to protect our data-encryption key so that no single person can extract the data in clear-text, not even our most trustworthy employee today, rogue tomorrow.
 
-We present a <tt>!DualControlGenSecKey</tt> utility for generating secret keys that are really secret. We protect the data-encryption keys using password-based encryption, courtesy of <tt>JCEKeyStore</tt>. We enable split knowledge of the key password, so that dual control is required to load the key.
+We present a <tt>DualControlGenSecKey</tt> utility for generating secret keys that are really secret. We protect the data-encryption keys using password-based encryption, courtesy of <tt>JCEKeyStore</tt>. We enable split knowledge of the key password, so that dual control is required to load the key.
 
 We propose keeping at least three copies of the same key, but where each copy is password-protected by a different pair of admins. Then if one admin is on vacation or otherwise indisposed, that's OK because we only require two admins to load the key when we restart our app.
 
 <h4>See also</h4>
 
-In "Dual Control Mock Console" we will present a unit test for <tt>!DualControlReader</tt> and <tt>!DualControlConsole</tt> in concert - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/test/dualcontrol/DualControlTest.java"><tt>!DualControlTest.java</tt></a>
+In "Dual Control Mock Console" we will present a unit test for <tt>DualControlReader</tt> and <tt>DualControlConsole</tt> in concert - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/test/dualcontrol/DualControlTest.java"><tt>DualControlTest.java</tt></a>
 
-In "Dual Control Revoke and Enroll" we will present other tools similar to <tt>!DualControlGenSec</tt>, namely <tt>!DualControlRevoke</tt> and <tt>!DualControlEnroll</tt> to manage admin staff reshuffles - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/DualControlEnroll.java"><tt>!DualControlEnroll.java</tt></a> and <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/DualControlRevoke.java"><tt>!DualControlRevoke.java</tt></a>
+In "Dual Control Revoke and Enroll" we will present other tools similar to <tt>DualControlGenSec</tt>, namely <tt>DualControlRevoke</tt> and <tt>DualControlEnroll</tt> to manage admin staff reshuffles - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/DualControlEnroll.java"><tt>DualControlEnroll.java</tt></a> and <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/DualControlRevoke.java"><tt>DualControlRevoke.java</tt></a>
 
-In "Dual Control Crypto Server" we implement a dual-controlled crypto server to unburden our apps, simplify key management and enhance security - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/CryptoServer.java"><tt>!CryptoServer.java</tt></a> and its <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/CryptoHandler.java"><tt>!CryptoHandler.java</tt></a>
+In "Dual Control Crypto Server" we implement a dual-controlled crypto server to unburden our apps, simplify key management and enhance security - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/CryptoServer.java"><tt>CryptoServer.java</tt></a> and its <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/CryptoHandler.java"><tt>CryptoHandler.java</tt></a>
 
-In "Dual Control Key Protection" we address increased protection against brute-force password attacks e.g. via PBE of the keystore using <tt>PBKDF2</tt> with a high number of iterations, so that the key takes a second or two to recover, rather than half a millisecond - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/JCEKSBruteForceTimer.java"><tt>JCEKSBruteForceTimer.java</tt></a> and <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/RecryptedKeyStores.java"><tt>!RecryptedKeyStores.java</tt></a>.
+In "Dual Control Key Protection" we address increased protection against brute-force password attacks e.g. via PBE of the keystore using <tt>PBKDF2</tt> with a high number of iterations, so that the key takes a second or two to recover, rather than half a millisecond - preview <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/JCEKSBruteForceTimer.java"><tt>JCEKSBruteForceTimer.java</tt></a> and <a href="https://code.google.com/p/vellum/source/browse/trunk/src/dualcontrol/RecryptedKeyStores.java"><tt>RecryptedKeyStores.java</tt></a>.
 
 In "Dual Control Key Rotation" we'll address periodic key revision e.g. migrating from a old "dek2013" key a to revised "dek2014" key.
 
