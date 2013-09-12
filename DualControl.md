@@ -1,4 +1,3 @@
-#labels Dual Control, Split Knowledge, Key Management, Encryption, PAN, PCI
 
 <h1>Dual Control Key Management</h1>
 
