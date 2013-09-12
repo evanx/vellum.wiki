@@ -1,4 +1,3 @@
-#labels Dual Control, Split Knowledge, Key Management, Encryption, PAN, PCI
 
 <h1>Dual Control Key Management</h1>
 
@@ -54,6 +53,7 @@ public class DualControlGenSecKey {
     ...
 }
 ```
+
 where our <tt>main()</tt> method passes <tt>System</tt> properties i.e. <tt>-D</tt> options, and the <tt>System</tt> console for entering the SSL keystore password.
 
 ```java
@@ -86,6 +86,7 @@ where our <tt>main()</tt> method passes <tt>System</tt> properties i.e. <tt>-D</
 where <tt>DualControlReader</tt> provides a map of aliases and passwords, composed from submissions via SSL.
 
 We create a <tt>KeyStore</tt> using the following method, which is exposed for unit testing.
+
 ```java      
     public KeyStore createKeyStore(VellumProperties properties,
             Map<String, char[]> dualPasswordMap) throws Exception {
