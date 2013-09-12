@@ -1,6 +1,6 @@
 # Dual Control Key Management
 
-``` java
+```java
 public class DualControlGenSecKey {
     private int submissionCount;
     private String keyAlias;
