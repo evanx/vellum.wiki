@@ -27,7 +27,7 @@ We propose keeping at least three copies of the same key in our keystore, where 
 
 Step 1 for any data security endeavour is to generate an encryption key, which preferrably not even root can pwn. Whereas <tt>keytool</tt> prompts for a password entered by a single admin, we introduce <tt>DualControlGenSecKey</tt> to handle multiple password submissions via SSL.
 
-```javascript
+```java
 public class DualControlGenSecKey {
     private int submissionCount;
     private String keyAlias;
