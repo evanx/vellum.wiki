@@ -88,17 +88,30 @@ where DualControlReader provides a map of aliases and passwords, composed from s
 We create a KeyStore using the following method, which is exposed for unit testing.
 
 ```java      
+    public void call(VellumProperties properties, MockableConsole console) 
+            throws Exception {
+        this.console = console;
+        submissionCount = properties.getInt("dualcontrol.submissions", 3);
+        keyStoreLocation = properties.getString("keystore");
+        keyStorePassword = properties.getPassword("storepass", null);
         keyAlias = properties.getString("alias");
-        keyStoreType = properties.getString("storetype");
-        keyAlg = properties.getString("keyalg");
-        keySize = properties.getInt("keysize");
-        KeyGenerator keyGenerator = KeyGenerator.getInstance(keyAlg);
-        keyGenerator.init(keySize);
-        SecretKey secretKey = keyGenerator.generateKey();
-        KeyStore keyStore = KeyStore.getInstance(keyStoreType);
-        keyStore.load(null, null);        
-        setEntry(keyStore, secretKey, keyAlias, dualPasswordMap);
-        return keyStore;
+        if (keyStorePassword == null) {
+            keyStorePassword = console.readPassword(
+                    "Enter passphrase for keystore (%s): ", keyStoreLocation);
+            if (keyStorePassword == null) {
+                throw new Exception("No keystore passphrase from console");
+            }
+        }
+        if (new File(keyStoreLocation).exists()) {
+            throw new Exception(
+                    "Keystore file already exists: " + keyStoreLocation);
+        }
+        sslContext = DualControlSSLContextFactory.createSSLContext(properties);
+        String purpose = "new key " + keyAlias;
+        KeyStore keyStore = createKeyStore(properties, new DualControlReader().
+                readDualMap(purpose, submissionCount, sslContext));
+        keyStore.store(new FileOutputStream(keyStoreLocation), keyStorePassword);
+    }
 ```
 
 where for each duo we programmatically create a KeyStore entry containing the same key, but protected by a different password, known to no single person.
