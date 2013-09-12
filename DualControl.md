@@ -102,18 +102,6 @@ We create a KeyStore using the following method, which is exposed for unit testi
         setEntry(keyStore, secretKey, keyAlias, dualPasswordMap);
         return keyStore;
     }
-
-    private static void setEntry(KeyStore keyStore, SecretKey secretKey,
-            String keyAlias, Map<String, char[]> dualPasswordMap) throws Exception {
-        KeyStore.Entry entry = new KeyStore.SecretKeyEntry(secretKey);
-        for (String dualAlias : dualPasswordMap.keySet()) {
-            char[] dualPassword = dualPasswordMap.get(dualAlias);
-            String alias = keyAlias + "-" + dualAlias;
-            KeyStore.ProtectionParameter prot =
-                    new KeyStore.PasswordProtection(dualPassword);
-            keyStore.setEntry(alias, entry, prot);
-        }
-    }
 ```
 
 where for each duo we programmatically create a KeyStore entry containing the same key, but protected by a different password, known to no single person.
