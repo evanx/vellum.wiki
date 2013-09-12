@@ -1,23 +1,30 @@
+<h4><tt>DualControlGenSecKey</tt></h4>
 
-<h4><tt>!DualControlGenSecKey</tt></h4>
+Step 1 for any data security endeavour is to generate an encryption key, which preferrably not even root can pwn. Whereas <tt>keytool</tt> prompts for a password entered by a single admin, we introduce <tt>DualControlGenSecKey</tt> to handle multiple password submissions via SSL.
 
-```java
-    @Test
-    public void genKeyTest() throws Exception {
-        dualPasswordMap.put("brent-evanx", "bbbb+eeee".toCharArray());
-        dualPasswordMap.put("brent-henty", "bbbb+hhhh".toCharArray());
-        dualPasswordMap.put("evanx-henty", "eeee+hhhh".toCharArray());
-        properties.put("alias", "dek2013");
-        properties.put("storetype", "JCEKS");
-        properties.put("keyalg", "AES");
-        properties.put("keysize", "256");
+``` java
+public class DualControlGenSecKey {
+    private int submissionCount;
+    private String keyAlias;
+    private String keyStoreLocation;
+    private String keyStoreType;
+    private String keyAlg;
+    private int keySize;
+    private char[] keyStorePassword;
+    private Map<String, char[]> dualPasswordMap;
+    private SSLContext sslContext;
+
+    public static void main(String[] args) throws Exception {
         DualControlGenSecKey instance = new DualControlGenSecKey();
-        KeyStore keyStore = instance.createKeyStore(properties, dualPasswordMap);
-        assertEquals(3, Collections.list(keyStore.aliases()).size());
-        assertEquals("dek2013-brent-evanx", Lists.asSortedSet(keyStore.aliases()).first());
-        SecretKey key = getSecretKey(keyStore, "dek2013-brent-evanx", "bbbb+eeee".toCharArray());
-        assertEquals("AES", key.getAlgorithm());
-        assertTrue(Arrays.equals(key.getEncoded(), getSecretKey(keyStore, 
-                "dek2013-brent-henty", "bbbb+hhhh".toCharArray()).getEncoded()));
+        try {
+            instance.call(new VellumProperties(System.getProperties()), 
+                    new ConsoleAdapter(System.console()));
+        } catch (DualControlException e) {
+            instance.console.writer().println(e.getMessage());
+        } finally {
+            instance.clear();
+        }
     }
+    ...
+}
 ```
