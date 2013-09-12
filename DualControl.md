@@ -54,65 +54,29 @@ public class DualControlGenSecKey {
 }
 ```
 
-where our main() method passes System properties i.e. -D options, and the System console for entering the SSL keystore password.
-
 ```java
-    public void call(VellumProperties properties, MockableConsole console) 
-            throws Exception {
-        this.console = console;
-        submissionCount = properties.getInt("dualcontrol.submissions", 3);
-        keyStoreLocation = properties.getString("keystore");
-        keyStorePassword = properties.getPassword("storepass", null);
-        keyAlias = properties.getString("alias");
-        if (keyStorePassword == null) {
-            keyStorePassword = console.readPassword(
-                    "Enter passphrase for keystore (%s): ", keyStoreLocation);
-            if (keyStorePassword == null) {
-                throw new Exception("No keystore passphrase from console");
-            }
+public class DualControlGenSecKey {
+    private int submissionCount;
+    private String keyAlias;
+    private String keyStoreLocation;
+    private String keyStoreType;
+    private String keyAlg;
+    private int keySize;
+    private char[] keyStorePassword;
+    private Map<String, char[]> dualPasswordMap;
+    private SSLContext sslContext;
+
+    public static void main(String[] args) throws Exception {
+        DualControlGenSecKey instance = new DualControlGenSecKey();
+        try {
+            instance.call(new VellumProperties(System.getProperties()), 
+                    new ConsoleAdapter(System.console()));
+        } catch (DualControlException e) {
+            instance.console.writer().println(e.getMessage());
+        } finally {
+            instance.clear();
         }
-        if (new File(keyStoreLocation).exists()) {
-            throw new Exception(
-                    "Keystore file already exists: " + keyStoreLocation);
-        }
-        sslContext = DualControlSSLContextFactory.createSSLContext(properties);
-        String purpose = "new key " + keyAlias;
-        KeyStore keyStore = createKeyStore(properties, new DualControlReader().
-                readDualMap(purpose, submissionCount, sslContext));
-        keyStore.store(new FileOutputStream(keyStoreLocation), keyStorePassword);
     }
+    ...
+}
 ```
-
-where DualControlReader provides a map of aliases and passwords, composed from submissions via SSL.
-
-We create a KeyStore using the following method, which is exposed for unit testing.
-
-```java      
-    public void call(VellumProperties properties, MockableConsole console) 
-            throws Exception {
-        this.console = console;
-        submissionCount = properties.getInt("dualcontrol.submissions", 3);
-        keyStoreLocation = properties.getString("keystore");
-        keyStorePassword = properties.getPassword("storepass", null);
-        keyAlias = properties.getString("alias");
-        if (keyStorePassword == null) {
-            keyStorePassword = console.readPassword(
-                    "Enter passphrase for keystore (%s): ", keyStoreLocation);
-            if (keyStorePassword == null) {
-                throw new Exception("No keystore passphrase from console");
-            }
-        }
-        if (new File(keyStoreLocation).exists()) {
-            throw new Exception(
-                    "Keystore file already exists: " + keyStoreLocation);
-        }
-        sslContext = DualControlSSLContextFactory.createSSLContext(properties);
-        String purpose = "new key " + keyAlias;
-        KeyStore keyStore = createKeyStore(properties, new DualControlReader().
-                readDualMap(purpose, submissionCount, sslContext));
-        keyStore.store(new FileOutputStream(keyStoreLocation), keyStorePassword);
-    }
-```
-
-where for each duo we programmatically create a KeyStore entry containing the same key, but protected by a different password, known to no single person.
-
