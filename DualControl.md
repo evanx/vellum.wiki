@@ -1,4 +1,3 @@
-
 Step 1 for any data security endeavour is to generate an encryption key, which preferrably not even root can pwn. Whereas keytool prompts for a password entered by a single admin, we introduce DualControlGenSecKey to handle multiple password submissions via SSL.
 
 ```java
@@ -24,7 +23,7 @@ public class DualControlGenSecKey {
             instance.clear();
         }
     }
-    // ...
+    ...
 }
 ```
 
