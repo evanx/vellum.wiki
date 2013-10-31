@@ -60,7 +60,7 @@ where DualControlReader provides a map of aliases and passwords, composed from s
 
 We create a KeyStore using the following method, which is exposed for unit testing.
 
-```java      
+```java
     public KeyStore createKeyStore(VellumProperties properties,
             Map<String, char[]> dualPasswordMap) throws Exception {
         keyAlias = properties.getString("alias");
