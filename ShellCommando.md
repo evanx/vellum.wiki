@@ -1,5 +1,5 @@
 
-This article is the first installment of the [BinBash Bin Bash] series :) 
+This article is the first installment of the [Bin Bash](wiki/BinBash) series :) 
 
 ## Introduction
 
