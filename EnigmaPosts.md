@@ -1,5 +1,4 @@
 
-
 These articles are drafted here, published on my blog, http://www.java.net/blogs/evanx
 
 [Local CA](/wiki/LocalCa] (November 2013)
