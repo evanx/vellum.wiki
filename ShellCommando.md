@@ -59,12 +59,12 @@ If no command-line arguments are provided, we will invoke the function <tt>comma
 
 The above implementation of <tt>command0_help()</tt> lists all the functions at our command, where we document the expected arguments in the script itself via a comment next to the function declaration. 
 
-<code language="xml">
+```
 evanx@beethoven:~$ sh scripts/command.sh
 Sorry but the default invocation of this script has no functionality yet.
 The following commands are available:
 dfh: volume
-</code>
+```
 where <tt>command0_help()</tt> will parse the script itself for command functions, and print any comments regarding their usage. 
 
 We might provide help on a specific command as follows.
@@ -72,15 +72,15 @@ We might provide help on a specific command as follows.
 command1_help() {
   command0_help | grep $1
 }
-</code>
+```
 where we have "overloaded" our <tt>help</tt> function per the number of arguments.
 
 Let's try <tt>command1_help</tt> i.e. with 1 argument.
 
-<code language="xml">
+```
 evanx@beethoven:~$ sh scripts/command.sh help dfh
 dfh: volume
-</code>
+```
 
 #### Invocation
 
@@ -91,53 +91,53 @@ command1_dfh() { # volume
   volume=$1
   df -h | grep $1
 }
-</code>
+```
 
 We invoke the <tt>command1_dfh</tt> with one argument, which is a pattern to grep the output of <tt>df</tt>. 
 
-<code language="xml">
+```
 evanx@beethoven:~$ sh scripts/command.sh dfh home
 /dev/sdb2             128G  109G   13G  90% /home
-</code>
+```
 
 If we provide an invalid command, the script will abort as follows.
 
-<code language="xml">
+```
 evans@beethoven:~$ sh scripts/command.sh dff home
 scripts/command.sh: 25: command1_dff: not found
-</code>
+```
 
 If we do not provide the correct number of arguments that the function is expecting, the script will abort as follows. 
 
-<code language="xml">
+```
 evanx@beethoven:~$ sh scripts/command.sh dfh
 scripts/command.sh: 25: command0_dfh: not found
-</code>
+```
 where the intentioned function is actually prefixed by <tt>command1</tt> since it requires 1 argument.
 
 However we can overload functions e.g. let's introduce <tt>command0_dfh()</tt> with no arguments, as follows.
 
-<code language="xml">
+```
 command0_dfh() { # with no args, executes 'df -h'
   df -h
 }
-</code>
+```
 
 Our help now shows the overloaded <tt>dfh</tt> commands as follows.
 
-<code language="xml">
+```
 evanx@beethoven:~$ sh scripts/command.sh help dfh
 dfh: volume
 dfh: with no args, executes 'df -h'
-</code>
+```
 
 One can implement a <tt>command0</tt> as follows...
 
-<code language="xml">
+```
 command0_dfh() { 
   echo "Incorrect usage! Arguments are required for this command, e.g. the volume to grep."
 }
-</code>
+```
 
 where this is just help for the usage of same command with arguments :)
 
@@ -153,17 +153,17 @@ command0_yesterday() { # print yesterday's date in YYYY-MM-DD format
 
 Let's check the usage. 
 
-<code language="xml">
+```
 evans@beethoven:~$ sh scripts/command.sh help yesterday
 yesterday: print yesterday's date in YYYY-MM-DD format
-</code>
+```
 
 And let's invoke it. 
 
-<code language="xml">
+```
 evans@beethoven:~$ sh scripts/command.sh yesterday
 2013-04-26
-</code>
+```
 
 ## Minimal
 
@@ -186,13 +186,13 @@ else
 fi
 ```
 
-<code language="xml">
+```
 evans@beethoven:~$ sh scripts/template.sh
 No default functionality implemented yet
 
 evans@beethoven:~$ sh scripts/template.sh help
 scripts/template.sh: line 15: command0_help: command not found
-</code>
+```
 
 ## Conclusion
 
@@ -205,7 +205,7 @@ Furthermore this allows us to "overload" functions, according to the number of a
 ## Sneak preview
 
 In an upcoming article, we'll use the above approach for LSI MegaRAID commands as follows.
-<code language="xml">
+```
 $ sh scripts/megaraid.sh 
 commands:
 alarmDsply: 
@@ -231,7 +231,7 @@ pdRbld_start: slot
 pdReplaceMissing: slot array row
 setProp: prop
 state_notify: ld
-</code>
+```
 
 where for example the <tt>pdInfo</tt> function with 1 argument is implemented as follows.
 
@@ -257,11 +257,11 @@ context_`hostname -s`
 
 Naturally this could be explicitly implemented using <tt>if-elif</tt> constructs, but nevertheless the above dynamic invocation approach is quite neat.
 
-<code language="xml">
+```
 $ ./megaraid.sh pdInfo 5 | grep Error
 Media Error Count: 0
 Other Error Count: 0
-</code>
+```
 
 Such scripts provide a useful reference for such commands, if nothing else :)
 
