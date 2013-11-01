@@ -288,13 +288,13 @@ Clearly we would have to generate a new intermediate CA key, and re-sign all our
 
 <h4>Serial numbers</h4>
 
-Incidently, <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html"><tt>!KeyTool.java</tt></a>, as used by the <a href="http://docs.oracle.com/javase/7/docs/technotes/tools/solaris/keytool.html"><tt>keytool</tt></a> command-line utility, generates a random serial number as follows.
+Incidently, <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html"><code>!KeyTool.java</tt></a>, as used by the <a href="http://docs.oracle.com/javase/7/docs/technotes/tools/solaris/keytool.html"><tt>keytool</tt></a> command-line utility, generates a random serial number as follows.
 ```java
         info.set(X509CertInfo.SERIAL_NUMBER, new CertificateSerialNumber(
             new java.util.Random().nextInt() & 0x7fffffff));
 ```
 
-We see that <tt><a href="http://www.docjar.org/html/api/java/security/cert/X509Certificate.java.html">!X509Certificate</a></tt> (implemented by <a href="http://www.docjar.org/html/api/sun/security/x509/X509CertImpl.java.html"><tt>!X509CertImpl</tt></a>) returns a <tt>!BigInteger</tt> for the certificate serial number, which should be unique, and can be used for revocation.
+We see that <code><a href="http://www.docjar.org/html/api/java/security/cert/X509Certificate.java.html">!X509Certificate</a></code> (implemented by <a href="http://www.docjar.org/html/api/sun/security/x509/X509CertImpl.java.html"><code>!X509CertImpl</tt></a>) returns a <code>!BigInteger</tt> for the certificate serial number, which should be unique, and can be used for revocation.
 
 In a later article, we might build a local CA management tool, which uses a sequence number for certificates which it generates programmatically and records in an SQL database.
 
@@ -342,7 +342,7 @@ public class RevocableNameSSLContexts {
     }
 }
 ```
-where we initialise a custom <tt>!RevocableTrustManager</tt> with our client certificate issuer and a set of revoked names.
+where we initialise a custom <code>!RevocableTrustManager</tt> with our client certificate issuer and a set of revoked names.
 ```java
 public class RevocableTrustManager implements X509TrustManager {
     X509Certificate issuerCertificate;
@@ -370,9 +370,9 @@ public class RevocableTrustManager implements X509TrustManager {
     }
 }
 ```
-where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html"><tt>!X509TrustManager</tt></a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html"><tt>!X509TrustManagerImpl</tt></a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html"><tt>PKIXValidator</tt></a>).
+where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html"><code>!X509TrustManager</tt></a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html"><code>!X509TrustManagerImpl</tt></a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html"><tt>PKIXValidator</tt></a>).
 
-Since we use this trust manager on the server to validate clients, we know its <tt>checkServerTrusted()</tt> method is not needed.
+Since we use this trust manager on the server to validate clients, we know its <tt>checkServerTrusted()</code> method is not needed.
 ```java
     @Override
     public void checkServerTrusted(X509Certificate[] chain, String authType) 
@@ -441,7 +441,7 @@ Let's create the private keystore for a test client..
 $ keytool -keystore client.jks -genkeypair -keyalg rsa -keysize 2048 -validity 365 \
     -alias client -dname "CN=client"
 ```
-We print our certificate as PEM text using <tt>-rfc</tt>.
+We print our certificate as PEM text using <code>-rfc</tt>.
 ```java
 $ keytool -keystore client.jks -alias client -exportcert -rfc
 ----BEGIN CERTIFICATE-----
@@ -479,7 +479,7 @@ We export a certificate signing request (CSR) to be signed by our local CA.
 ```java
 $ keytool -keystore client.jks -alias client -certreq
 ```
-We cut and paste the output PEM text into a CSR file, and use Java7's keytool to sign this CSR, using its <tt>-gencert</tt> option, which by the way is not available in earlier JRE's.
+We cut and paste the output PEM text into a CSR file, and use Java7's keytool to sign this CSR, using its <code>-gencert</tt> option, which by the way is not available in earlier JRE's.
 ```java
 $ keytool -keystore ca.jks -gencert -validity 365 -rfc \
     -dname "CN=client" -infile client.csr -outfile client.signed.pem \
@@ -548,7 +548,7 @@ keytool error: java.lang.Exception: Failed to establish chain from reply
 
 <img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
 
-Incidently, in a follow-up article we will create keystores programmatically for our unit tests, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html"><tt>!KeyTool.java</tt></a>, to emulate the manual procedure presented here.
+Incidently, in a follow-up article we will create keystores programmatically for our unit tests, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html"><code>!KeyTool.java</tt></a>, to emulate the manual procedure presented here.
 
 
 <h4>Client certificate management</h4>
