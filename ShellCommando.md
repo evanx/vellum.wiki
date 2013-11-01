@@ -51,13 +51,13 @@ invoke $@
 
 Firstly, we always set the bash option <tt>nounset</tt> so that if our script encounters an unset variable, this is treated as an inherently unsafe bug, and the script will abort.
 
-We implement custom commands in the script as per the <tt>command1_dfh</tt> example, using a specific naming convention whereby the function name is prefixed by "command" and a digit which is the number of arguments that are expected, courtesy of <tt>"$#"</tt> in <tt>invoke()</tt>.
+We implement custom commands in the script as per the <tt>command1_dfh</tt> example, using a specific naming convention whereby the function name is prefixed by "command" and a digit which is the number of arguments that are expected, courtesy of <code>"$#"</code> in <tt>invoke()</code>.
 
-If no command-line arguments are provided, we will invoke the function <tt>command0_default()</tt>.
+If no command-line arguments are provided, we will invoke the function <tt>command0_default()</code>.
 
 #### Help
 
-The above implementation of <tt>command0_help()</tt> lists all the functions at our command, where we document the expected arguments in the script itself via a comment next to the function declaration. 
+The above implementation of <tt>command0_help()</code> lists all the functions at our command, where we document the expected arguments in the script itself via a comment next to the function declaration. 
 
 ```
 evanx@beethoven:~$ sh scripts/command.sh
@@ -65,7 +65,7 @@ Sorry but the default invocation of this script has no functionality yet.
 The following commands are available:
 dfh: volume
 ```
-where <tt>command0_help()</tt> will parse the script itself for command functions, and print any comments regarding their usage. 
+where <tt>command0_help()</code> will parse the script itself for command functions, and print any comments regarding their usage. 
 
 We might provide help on a specific command as follows.
 ```
@@ -115,7 +115,7 @@ scripts/command.sh: 25: command0_dfh: not found
 ```
 where the intentioned function is actually prefixed by <tt>command1</tt> since it requires 1 argument.
 
-However we can overload functions e.g. let's introduce <tt>command0_dfh()</tt> with no arguments, as follows.
+However we can overload functions e.g. let's introduce <tt>command0_dfh()</code> with no arguments, as follows.
 
 ```
 command0_dfh() { # with no args, executes 'df -h'
