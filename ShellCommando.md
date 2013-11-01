@@ -68,7 +68,7 @@ dfh: volume
 where <tt>command0_help()</tt> will parse the script itself for command functions, and print any comments regarding their usage. 
 
 We might provide help on a specific command as follows.
-<code language="sh">
+```
 command1_help() {
   command0_help | grep $1
 }
