@@ -15,7 +15,7 @@ So we introduce an approach for dynamically invoking parameterized functions in 
 
 The following is a basic template, with one custom command for illustration, namely <tt>command1_dfh</tt>.
 
-{{{
+```
 #!/bin/bash
 
 set -o nounset
@@ -47,7 +47,7 @@ invoke() {
 }
 
 invoke $@
-}}}
+```
 
 Firstly, we always set the bash option <tt>nounset</tt> so that if our script encounters an unset variable, this is treated as an inherently unsafe bug, and the script will abort.
 
@@ -145,11 +145,11 @@ where this is just help for the usage of same command with arguments :)
 
 As an example, let's implement a new command to print yesterday's date in our preferred format. 
 
-{{{
+```
 command0_yesterday() { # print yesterday's date in YYYY-MM-DD format
   date -d 'yesterday' +'%Y-%m-%d'
 }
-}}}
+```
 
 Let's check the usage. 
 
@@ -169,7 +169,7 @@ evans@beethoven:~$ sh scripts/command.sh yesterday
 
 Below is a slightly different minimal template for dynamic invocation, without our <tt>command0_help</tt> functionality. 
 
-{{{
+```
 set -u
 
 command0_() {
@@ -184,7 +184,7 @@ then
 else
   command0_
 fi
-}}}
+```
 
 <code language="xml">
 evans@beethoven:~$ sh scripts/template.sh
@@ -235,25 +235,25 @@ state_notify: ld
 
 where for example the <tt>pdInfo</tt> function with 1 argument is implemented as follows.
 
-{{{
+```
 enclosure=14 
 
 command1_pdInfo() { # slot
   /opt/MegaRAID/CmdTool2/CmdTool264 -pdInfo -physdrv [$enclosure:$1] -a0
 }
-}}}
+```
 
 where our script contains some context for our environment e.g. the enclosure number (14).  
 
 Actually, we can implement context based on the hostname, as follows.
 
-{{{
+```
 context_beethoven() {
   enclosure=14 
 }
 
 context_`hostname -s`
-}}}
+```
 
 Naturally this could be explicitly implemented using <tt>if-elif</tt> constructs, but nevertheless the above dynamic invocation approach is quite neat.
 
