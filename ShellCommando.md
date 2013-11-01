@@ -49,6 +49,7 @@ invoke() {
 invoke $@
 ```
 
+
 Firstly, we always set the bash option `nounset` so that if our script encounters an unset variable, this is treated as an inherently unsafe bug, and the script will abort.
 
 We implement custom commands in the script as per the `command1_dfh` example, using a specific naming convention whereby the function name is prefixed by "command" and a digit which is the number of arguments that are expected, courtesy of `"$#"` in `invoke()`.
