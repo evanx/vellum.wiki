@@ -15,7 +15,7 @@ We'll examine the security implications, and propose measures to mitigate risks.
 
 <h4>SSLContext</h4>
 
-Naturally an SSLServerSocket is created using an SSLContext, which we create with a keystore and a truststore, as follows.
+An SSLServerSocket is created using an SSLContext, which we create with a keystore and a truststore, as follows.
 
 ```java
 public class LocalCaTest {
@@ -34,11 +34,12 @@ public class LocalCaTest {
     }    
 }
 ```
-
 where we create an SSL context for our server socket, and accept a client connection. We'll present our SSLContexts utility further below.
 
-For the purpose of SSL, the keystore must contain an asymmetric private key, which is paired with its public key certificate. Moreover, the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). In fact, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
+<h4>Keystore vs Truststore</h4>
 
+For the purpose of SSL, the keystore must contain an asymmetric private key, which is paired with its public key certificate. Moreover, the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). In fact, we'll see that keytool enforces this.
+ 
 The truststore contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
 Note that since the keystore must contain the certificate chain of the key certificate, and the truststore needn't include the certificate chains of trusted certificates, they differ critically in this respect, and so the keystore should not be misused as the truststore.
