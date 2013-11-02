@@ -47,7 +47,7 @@ Note that since the keystore must contain the certificate chain of the key certi
 
 <h4>Root CA certificate</h4>
 
-Let's first inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate, for example.
+For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate.
 ```
 $ openssl x509 -text -in godaddy-root.pem 
 Certificate:
@@ -55,11 +55,11 @@ Certificate:
         Version: 3 (0x2)
         Serial Number: 0 (0x0)
     Signature Algorithm: sha256WithRSAEncryption
-        Issuer: C=US, ..., CN=Go Daddy Root Certificate Authority - G2
+        Issuer: ... OU=Go Daddy Root Certificate Authority
         Validity
             Not Before: Sep  1 00:00:00 2009 GMT
             Not After : Dec 31 23:59:59 2037 GMT
-        Subject: C=US, ..., CN=Go Daddy Root Certificate Authority - G2
+        Subject: ... OU=Go Daddy Root Certificate Authority
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 Public-Key: (2048 bit)
@@ -72,7 +72,9 @@ We observe that the following "Basic Constraints" and "Key Usage" extensions are
             X509v3 Key Usage: critical
                 Certificate Sign, CRL Sign
 ```
-where the "Basic Constraints" indicates if this a CA certificate, i.e. it is a root or intermediate certificate belonging to a CA. It will therefore likely be used for signing certificates, revocation lists, code, or email. The "Key Usage" of the above certificate indicates that it can be used to sign certificates, and certificate revocation lists. These usage limitations are considered when validating a certificate chain i.e. during an SSL handshake.
+where this is indicated as a CA certificate by the "Basic Constraints." It will therefore likely be used for signing certificates, revocation lists, code, or email. 
+
+The "Key Usage" restriction of the above certificate indicates that it can be used to sign certificates, and certificate revocation lists. These usage limitations are considered when validating a certificate chain i.e. during an SSL handshake.
 
 Alternatively we import the certificate into a keystore, and the print certificate using keytool.
 ```shell
@@ -93,6 +95,8 @@ KeyUsage [
 ]
 ```
 where the path length of certificate chains that can be validated is set to the maximum for a signed integer. Certificates are stored in <a href="http://en.wikipedia.org/wiki/Distinguished_Encoding_Rules#DER_encoding">DER</a> format, i.e. using "Distinguished Encoding Rules" where a field can have "Object ID" e.g. "2.5.29.19" is used for "Basic Constraints."
+
+Note that the "criticality" indicates if the extension can be ignored e.g. if not yet supported, when validating the certificate. That is, it enables backwards compatibility when new extensions are added.
 
 
 <h4>Local CA key</h4>
