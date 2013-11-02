@@ -1,4 +1,4 @@
-labels: Java, SSL, keytool, KeyStore, TrustManager
+Labels: Java, SSL, keytool, KeyStore, TrustManager
 
 <h4>Overview</h4>
 
