@@ -6,16 +6,16 @@ Say we have a customer that deploys hundreds of managed point-of-sale devices th
 
 <img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
-CA-signed certificates are typically used for server authentication. Certainly we'll buy a CA certificate for our production server. However, we are primarily concerned with client authentication. Down the line, we want to automate the deployment and enrollment of new devices, without any intervening manual process, such as stopping to buy a certificate on the company's credit card!
+CA-signed certificates are typically used for server authentication. Certainly we'll buy a CA certificate for our production server. However, we are primarily concerned with client authentication. Down the line, we want to automate the deployment and enrollment of new devices, and so avoiding any tedious manual intervention such as shopping for a certificate on the company's credit card.
 
 Naturally each client generates a private key. We could import all each client's self-signed certificate into our server "truststore." But as an experiment, let's setup our own CA, and sign the client certificates with our local CA key. 
 
-We'll examine the security implications, and propose measures to mitigate risks. In the course of this exercise, we'll learn about <tt>keytool</tt>, and understand Java SSL better. Finally, we must decide if local CA signing is preferrable to self-signed certificates for client authentication.
+We'll examine the security implications, and propose measures to mitigate risks. In the course of this exercise, we'll learn about keytool, and understand Java SSL better. Finally, we must decide if local CA signing is preferrable to self-signed certificates for client authentication.
 
 
 <h4>SSLContext</h4>
 
-Naturally an <tt>SSLServerSocket</tt> is created using an <tt>SSLContext</tt>, which we create with a keystore and a truststore, as follows.
+Naturally an SSLServerSocket is created using an SSLContext, which we create with a keystore and a truststore, as follows.
 
 ```java
 public class LocalCaTest {
@@ -35,9 +35,9 @@ public class LocalCaTest {
 }
 ```
 
-where we create an SSL context for our server socket, and accept a client connection. We'll present our <tt>SSLContexts</tt> utility further below.
+where we create an SSL context for our server socket, and accept a client connection. We'll present our SSLContexts utility further below.
 
-For the purpose of SSL, the keystore must contain an asymmetric private key, which is paired with its public key certificate. Moreover, the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). In fact, <tt>keytool</tt> will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
+For the purpose of SSL, the keystore must contain an asymmetric private key, which is paired with its public key certificate. Moreover, the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). In fact, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
 
 The truststore contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
@@ -46,7 +46,7 @@ Note that since the keystore must contain the certificate chain of the key certi
 
 <h4>Root CA certificate</h4>
 
-Let's first inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">!GoDaddy</a> root certificate, for example.
+Let's first inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate, for example.
 ```shell
 $ openssl x509 -text -in godaddy-root.pem 
 Certificate:
@@ -73,7 +73,7 @@ We observe that the following "Basic Constraints" and "Key Usage" extensions are
 ```
 where the "Basic Constraints" indicates if this a CA certificate, i.e. it is a root or intermediate certificate belonging to a CA. It will therefore likely be used for signing certificates, revocation lists, code, or email. The "Key Usage" of the above certificate indicates that it can be used to sign certificates, and certificate revocation lists. These usage limitations are considered when validating a certificate chain i.e. during an SSL handshake.
 
-Alternatively we import the certificate into a keystore, and the print certificate using <tt>keytool</tt>.
+Alternatively we import the certificate into a keystore, and the print certificate using keytool.
 ```shell
 $ keytool -keystore godaddy.jks -alias godaddy-root -list -v
 ...
@@ -106,9 +106,9 @@ $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
     -ext KeyUsage:critical=keyCertSign,cRLSign
 ```
 
-Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even setting <tt>CA:false</tt> on our CA certificate, we are nevertheless able to sign certificates, and use those for SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, which is somewhat disconcerting.
+Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even setting CA:false on our CA certificate, we are nevertheless able to sign certificates, and use those for SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, which is somewhat disconcerting.
 
-Having created our keystores and truststores using <tt>keytool</tt>, where both our client and server are signed by our local CA, we test them for SSL sockets as follows.
+Having created our keystores and truststores using keytool, where both our client and server are signed by our local CA, we test them for SSL sockets as follows.
 ```java
     private void connect(String serverKeyStoreLocation, String serverTrustStoreLocation,
             String clientKeyStoreLocation, String clientTrustStoreLocation,
@@ -147,12 +147,12 @@ where we create SSL contexts for the server socket and the client, using the pro
         }
     }
 ```
-where we return an error message, otherwise <tt>null</tt> which indicates success.
+where we return an error message, otherwise null which indicates success.
 
 
 <h4>Server certificate signing</h4>
 
-We create a keystore containing a private key and its self-signed cert (for starters) using <tt>keytool -genkeypair</tt>.
+We create a keystore containing a private key and its self-signed cert (for starters) using keytool -genkeypair.
 ```shell
 $ keytool -keystore server.jks -genkeypair -alias server -dname "CN=server.com" \
   -keyalg rsa -keysize 2048 -validity 365 -noprompt
@@ -166,7 +166,7 @@ We export a certificate signing request (CSR) as follows.
 $ keytool -keystore server.jks -alias server -certreq -rfc -file server.csr
 ```
 
-We can sign the CSR using using Java7's <tt>keytool -gencert</tt>.
+We can sign the CSR using using Java7's keytool -gencert.
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
@@ -176,7 +176,7 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
 ```
 where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA. 
 
-We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, <tt>keytool</tt> will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
+We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
 ```shell
 $ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
 Enter keystore password:
@@ -228,7 +228,7 @@ Note that by definition, any remote peer certificate whose chain contains a cert
 
 <h4>openssl</h4>
 
-We can use <tt>openssl</tt> to connect to the <tt>SSLServerSocket</tt> and inspect its key certificate chain as follows.
+We can use openssl to connect to the SSLServerSocket and inspect its key certificate chain as follows.
 ```shell
 $ openssl s_client -connect localhost:4444
 ...
@@ -243,7 +243,7 @@ Acceptable client certificate CA names
 ```
 where the subject and issuer of the two certificates in our key certificate chain are listed, and our server will accept client certificates whose chain includes our CA certificate, i.e. as its root certificate.
 
-This demonstrates why the keystore requires a certificate chain, i.e. to send to the peer for validation. The peer validates the chain, and checks it against our trusted certificates. It stops checking as soon as it encounters a certificate in the chain that it trusts. Therefore the chain for a trusted certificate need not be stored in the truststore, and actually must not be, otherwise we trust <i>any</i> certificate issued by that trusted certificate's root, irrespective of the trusted certificate itself. For example, if our clients must trust only our server, whose certificate happens to be issued by !GoDaddy, we certainly don't want those clients to trust any server with a certificate issued by !GoDaddy.
+This demonstrates why the keystore requires a certificate chain, i.e. to send to the peer for validation. The peer validates the chain, and checks it against our trusted certificates. It stops checking as soon as it encounters a certificate in the chain that it trusts. Therefore the chain for a trusted certificate need not be stored in the truststore, and actually must not be, otherwise we trust <i>any</i> certificate issued by that trusted certificate's root, irrespective of the trusted certificate itself. For example, if our clients must trust only our server, whose certificate happens to be issued by GoDaddy, we certainly don't want those clients to trust any server with a certificate issued by GoDaddy.
 
 
 <h4>Server-specific CA certificate</h4>
@@ -287,20 +287,20 @@ Clearly we would have to generate a new intermediate CA key, and re-sign all our
 
 <h4>Serial numbers</h4>
 
-Incidently, <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html"><tt>!KeyTool.java</tt></a>, as used by the <a href="http://docs.oracle.com/javase/7/docs/technotes/tools/solaris/keytool.html"><tt>keytool</tt></a> command-line utility, generates a random serial number as follows.
+Incidently, <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, as used by the <a href="http://docs.oracle.com/javase/7/docs/technotes/tools/solaris/keytool.html">keytool</a> command-line utility, generates a random serial number as follows.
 ```java
         info.set(X509CertInfo.SERIAL_NUMBER, new CertificateSerialNumber(
             new java.util.Random().nextInt() & 0x7fffffff));
 ```
 
-We see that <tt><a href="http://www.docjar.org/html/api/java/security/cert/X509Certificate.java.html">!X509Certificate</a></tt> (implemented by <a href="http://www.docjar.org/html/api/sun/security/x509/X509CertImpl.java.html"><tt>!X509CertImpl</tt></a>) returns a <tt>!BigInteger</tt> for the certificate serial number, which should be unique, and can be used for revocation.
+We see that <a href="http://www.docjar.org/html/api/java/security/cert/X509Certificate.java.html">X509Certificate</a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/x509/X509CertImpl.java.html">X509CertImpl</a>) returns a BigInteger for the certificate serial number, which should be unique, and can be used for revocation.
 
 In a later article, we might build a local CA management tool, which uses a sequence number for certificates which it generates programmatically and records in an SQL database.
 
 
 <h4>Local revocation</h4>
 
-Ordinarily we create an <tt>SSLContext</tt> as follows.
+Ordinarily we create an SSLContext as follows.
 ```java
 public class SSLContexts {
     ...
@@ -317,11 +317,11 @@ public class SSLContexts {
     }
 }
 ```
-where we provide the keystore and truststore for this SSL context, which can be used to create an <tt>SSLServerSocket</tt>, or client <tt>SSLSocket</tt>.
+where we provide the keystore and truststore for this SSL context, which can be used to create an SSLServerSocket, or client SSLSocket.
 
 Since we wish to support a local CA for client certificates, we should enable local certificate revocation in order to retain access control. For convenience, we'll revoke certificates by their common name (CN), which must be unique.
 
-So we create an <tt>SSLContext</tt> with a set of revoked names, as follows.
+So we create an SSLContext with a set of revoked names, as follows.
 ```java
 public class RevocableNameSSLContexts {
     ...
@@ -341,7 +341,7 @@ public class RevocableNameSSLContexts {
     }
 }
 ```
-where we initialise a custom <tt>!RevocableTrustManager</tt> with our client certificate issuer and a set of revoked names.
+where we initialise a custom RevocableTrustManager with our client certificate issuer and a set of revoked names.
 ```java
 public class RevocableTrustManager implements X509TrustManager {
     X509Certificate issuerCertificate;
@@ -369,9 +369,9 @@ public class RevocableTrustManager implements X509TrustManager {
     }
 }
 ```
-where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html"><tt>!X509TrustManager</tt></a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html"><tt>!X509TrustManagerImpl</tt></a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html"><tt>PKIXValidator</tt></a>).
+where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html">X509TrustManager</a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html">X509TrustManagerImpl</a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html">PKIXValidator</a>).
 
-Since we use this trust manager on the server to validate clients, we know its <tt>checkServerTrusted()</tt> method is not needed.
+Since we use this trust manager on the server to validate clients, we know its checkServerTrusted() method is not needed.
 ```java
     @Override
     public void checkServerTrusted(X509Certificate[] chain, String authType) 
@@ -382,7 +382,7 @@ Since we use this trust manager on the server to validate clients, we know its <
 
 <h4>Dynamic revocation</h4>
 
-The set of revoked certificates' identifiers might be read from a file, URL or database. This could be a <tt>synchronized</tt> <tt>Set</tt> that can be updated concurrently, and so enables a dynamic truststore, which we test as follows.
+The set of revoked certificates' identifiers might be read from a file, URL or database. This could be a synchronized Set that can be updated concurrently, and so enables a dynamic truststore, which we test as follows.
 ```java
 public class LocalCaTest {
     ...
@@ -409,9 +409,9 @@ public class LocalCaTest {
     }
     ...
 ```
-where we create a concurrent <tt>Set</tt> for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
+where we create a concurrent Set for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
 
-Incidently, we find that the SSL session is cached, and so we must either recreate the client <tt>SSLContext</tt> instance, or set a session timeout on the client socket. We set the minimum timeout of 1 second, and we sleep for the same. This forces re-authentication by the server, so that our trust manager is actually invoked and rejects our newly revoked certificate. 
+Incidently, we find that the SSL session is cached, and so we must either recreate the client SSLContext instance, or set a session timeout on the client socket. We set the minimum timeout of 1 second, and we sleep for the same. This forces re-authentication by the server, so that our trust manager is actually invoked and rejects our newly revoked certificate. 
 
 ```java
 public class ServerThread extends Thread {
@@ -440,14 +440,14 @@ Let's create the private keystore for a test client..
 $ keytool -keystore client.jks -genkeypair -keyalg rsa -keysize 2048 -validity 365 \
     -alias client -dname "CN=client"
 ```
-We print our certificate as PEM text using <tt>-rfc</tt>.
+We print our certificate as PEM text using -rfc.
 ```shell
 $ keytool -keystore client.jks -alias client -exportcert -rfc
 ----BEGIN CERTIFICATE-----
 MIIDxTCCAq2gAwIBAgIBADANBgkqhkiG9w0BAQsFADCBgzELMAkGA1UEBhMCVVMx
 ...
 ```
-We cut and paste the exported PEM text into a file, which we inspect using <tt>openssl</tt>.
+We cut and paste the exported PEM text into a file, which we inspect using openssl.
 ```shell
 $ openssl x509 -text -in client.pem
 Certificate:
@@ -478,7 +478,7 @@ We export a certificate signing request (CSR) to be signed by our local CA.
 ```shell
 $ keytool -keystore client.jks -alias client -certreq
 ```
-We cut and paste the output PEM text into a CSR file, and use Java7's keytool to sign this CSR, using its <tt>-gencert</tt> option, which by the way is not available in earlier JRE's.
+We cut and paste the output PEM text into a CSR file, and use Java7's keytool to sign this CSR, using its -gencert option, which by the way is not available in earlier JRE's.
 ```shell
 $ keytool -keystore ca.jks -gencert -validity 365 -rfc \
     -dname "CN=client" -infile client.csr -outfile client.signed.pem \
@@ -488,7 +488,7 @@ $ keytool -keystore ca.jks -gencert -validity 365 -rfc \
 ```
 where we specify an unchanged name and validity period for the newly signed certificate. We might add some extensions for good measure, i.e. to restrict key usage.
 
-We inspect the certificate using <tt>openssl</tt>.
+We inspect the certificate using openssl.
 ```shell
 $ openssl x509 -text -in client.signed.pem
 Certificate:
@@ -516,7 +516,7 @@ We see that the X509v3 extensions are set as follows.
             X509v3 Key Usage: critical
                 Digital Signature
 ```
-We compare these settings to a certificate bought from !GoDaddy.com, for example.
+We compare these settings to a certificate bought from GoDaddy.com, for example.
 ```shell
         X509v3 extensions:
             X509v3 Basic Constraints: critical
@@ -540,14 +540,14 @@ $ keytool -keystore client.jks -importcert -noprompt \
 Enter keystore password: 
 Certificate reply was installed in keystore
 ```
-Otherwise if the parent chain is not present, we're balked by the following <tt>keytool</tt> error.
+Otherwise if the parent chain is not present, we're balked by the following keytool error.
 ```shell
 keytool error: java.lang.Exception: Failed to establish chain from reply
 ```
 
 <img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
 
-Incidently, in a follow-up article we will create keystores programmatically for our unit tests, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html"><tt>!KeyTool.java</tt></a>, to emulate the manual procedure presented here.
+Incidently, in a follow-up article we will create keystores programmatically for our unit tests, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, to emulate the manual procedure presented here.
 
 
 <h4>Client certificate management</h4>
@@ -570,7 +570,7 @@ Interestingly, we sign our client certificates to avoid having such a truststore
 
 If our local CA key is compromised by a breach, or abused by an administrator, rogue certificates can might be created. So we prefer self-signed client certificates which are explicitly imported into our server truststore where they can be reviewed. 
 
-However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert</tt>. So we use an explicit trust manager as below, where the key certificate must be in the truststore.
+However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using keytool -gencert. So we use an explicit trust manager as below, where the key certificate must be in the truststore.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     Map<String, X509Certificate> certificateMap = new HashMap();
