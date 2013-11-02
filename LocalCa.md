@@ -652,17 +652,15 @@ We can sign client certificates using a local CA root certificate. However, we s
 
 <img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
-Naturally, our SSL server resides in our DMZ, whereas we want to isolate our local CA on a secure internal server. Even so, we discuss the risk of rogue certificates signed by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. In this case our client certificates needn't be signed by our local CA.
-
-If our CA certificate is compromised, we would need to re-sign all our client certificates. In order to avoid such a burden, one might prefer to use self-signed client certificates.
-
-We note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. We present an explicit trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
+We discuss the risk of rogue certificates signed by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. 
 
 Public CA certificates are typically used for public server authentication. However, we are primarily concerned with client authentication for access to a private server. Our clients should trust only our server, and not any server certificate issued by some public CA. 
 
-Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we should rather use an offline server CA key to sign our server certificate. Our clients can trust that private CA certificate, and so are unaffected by a server key change.
+Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
 
-If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that eventuality, we prefer self-signed client certificates, with the above-mentioned explicit trust manager.
+If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that eventuality, and also the burden of signing client certificates, we prefer self-signed client certificates.
+
+However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we present an explicit trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
 
 
 <h4>Moreover</h4>
