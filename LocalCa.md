@@ -36,7 +36,7 @@ public class LocalCaTest {
 ```
 where we create an SSL context for our server socket, and accept a client connection. We'll present our SSLContexts utility further below.
 
-<h4>Keystore vs Truststore</h4>
+<h4>Keystore vs truststore</h4>
 
 For the purpose of SSL, the keystore must contain an asymmetric private key, which is paired with its public key certificate. Moreover, the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). In fact, we'll see that keytool enforces this.
  
@@ -113,7 +113,7 @@ $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
     -ext KeyUsage:critical=keyCertSign,cRLSign
 ```
 
-Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even setting CA:false on our CA certificate, and excluding keyCertSign from the key usage, we are nevertheless able to sign certificates, and use those for SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, even if these contraints are set to prevent that, which is somewhat disconcerting.
+Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even if we setting CA:false on our CA certificate, and excluding keyCertSign from its key usage, we can use it to sign certificates, which are accepted for Java SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, even if these contraints are set to prevent that. Later, we'll implement a custom trust manager to address this concern.
 
 Having created our keystores and truststores using keytool, where both our client and server are signed by our local CA, we test an SSL socket connection, as follows.
 ```java
