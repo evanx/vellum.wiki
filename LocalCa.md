@@ -161,7 +161,7 @@ where we return an error message, otherwise null which indicates success.
 
 <h4>Server certificate signing</h4>
 
-We create a keystore containing a private key and its self-signed cert (for starters) using keytool -genkeypair.
+We create a keystore containing a private key and its self-signed certificate (for starters) using keytool -genkeypair.
 ```java
 $ keytool -keystore server.jks -genkeypair -alias server -dname "CN=server.com" \
   -keyalg rsa -keysize 2048 -validity 365 -noprompt
@@ -183,7 +183,7 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
     -ext KeyUsage:critical=keyEncipherment \
     -ext ExtendedKeyUsage:critical=serverAuth
 ```
-where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA. 
+where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA. In this case, if our server key is compromised, it cannot be used to issue rogue certificates.
 
 We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
 ```java
@@ -205,7 +205,7 @@ $ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
 
 <h4>Certificate chain</h4>
 
-We can list the certicate chain as follows.
+We can list the certificate chain as follows.
 ```java
 $ keytool -keystore server.jks -alias server -list -v
 ...
@@ -361,7 +361,7 @@ public class RevocableTrustManager implements X509TrustManager {
     public void checkClientTrusted(X509Certificate[] chain, String authType) 
             throws CertificateException {
         if (chain.length < 2) {
-            throw new CertificateException("Invalid cert chain length");
+            throw new CertificateException("Invalid certificate chain length");
         }
         if (!chain[0].getIssuerX500Principal().equals(
                 issuerCertificate.getSubjectX500Principal())) {
@@ -495,7 +495,7 @@ $ keytool -keystore ca.jks -gencert -validity 365 -rfc \
     -ext KeyUsage:critical=digitalSignature \
     -ext ExtendedKeyUsage:critical=clientAuth
 ```
-where we specify an unchanged name and validity period for the newly signed certificate. We might add some extensions for good measure, i.e. to restrict key usage.
+where we specify an unchanged name and validity period for the newly signed certificate. We add the appropriate extensions to restrict key usage so that a client key cannot be used to issue rogue certificates.
 
 We inspect the certificate using openssl.
 ```shell
@@ -517,7 +517,6 @@ Certificate:
 ```
 We see that the X509v3 extensions are set as follows.
 ```shell
-
             X509v3 Basic Constraints: critical
                 CA:FALSE
             X509v3 Extended Key Usage: critical
@@ -537,7 +536,7 @@ We compare these settings to a certificate bought from GoDaddy.com, for example.
 ```
 where our tests indicate that the "Digital Signature" usage is required for client authentication, and "Key Encipherment" is required for server authentication.
 
-Since the keystore requires its key certificate chain to be imported in the correct order starting with the root cert, we import the CA cert first, and then our signed cert.
+Since the keystore requires its key certificate chain to be imported in the correct order starting with the root cert, we import the CA certificate first, and then our signed cert.
 ```shell
 $ keytool -keystore client.jks -importcert -noprompt \
     -file ca.pem -alias ca
@@ -561,7 +560,7 @@ Incidently, in a follow-up article we will create keystores programmatically for
 
 <h4>Client certificate management</h4>
 
-Clearly a certificate with a duplicate CN impersonates the original certificate with that CN. So when issuing a client certificate, we must take care to ensure the uniqueness of its CN, and should add the certificate (or at least its unique identifier) to a registry of some sort. 
+Clearly a certificate with a duplicate common name impersonates the original certificate with that name. So when issuing a client certificate, we must take care to ensure the uniqueness of its common name, and should add the certificate (or at least its unique identifier) to a registry of some sort. 
 
 In order to review access, we clearly require a perfect record of all issued certificates. If a certificate is signed but not recorded, or its record is deleted, our server is forever vulnerable to that rogue certificate. 
 
@@ -612,7 +611,7 @@ We validate peer certificate chains as follows.
         }
     }
 ```
-where we check that the first cert in the chain sent by the peer, i.e. the key certificate, is contained in our map. It's chain is disregarded, and so our certificates can be self-signed.
+where we check that the first certificate in the chain sent by the peer, i.e. the key certificate, is contained in our map. It's chain is disregarded, and so our certificates can be self-signed.
 
 We could use this trust manager equally on a client, as well as our server.
 ```java
@@ -641,7 +640,7 @@ Thereafter, we might implement a local CA management tool that records issued ce
 
 <h4>Conclusion</h4>
 
-Naturally, the keystore must contain the certificate chain of the key certificate, including root CA certificate, and so we note that if the keystore is misused as a truststore, then <i>any</i> certificate issued by that CA would be trusted. If we are using a public CA, then we would trust any certiticate issued by that CA, not just our own.
+Naturally, the keystore must contain the certificate chain of the key certificate, including root CA certificate, and so we note that if the keystore is misused as a truststore, then <i>any</i> certificate issued by that CA would be trusted. If we are using a public CA, then we would trust any certificate issued by that CA, not just our own.
 
 We can sign client certificates using a local CA root certificate. However, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revocation list.
 
