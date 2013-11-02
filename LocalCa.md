@@ -117,7 +117,7 @@ Incidently, our testing using Java SSL sockets indicates that these CA constrain
 
 <h4>Testing</h4>
 
-Having created our keystores and truststores using keytool, where both our client and server are signed by our local CA, we test an SSL socket connection, as follows.
+Having created our keystores and truststores using keytool, where both our client and server certificates are signed by our local CA, we will test an SSL socket connection as follows.
 ```java
     private void connect(String serverKeyStoreLocation, String serverTrustStoreLocation,
             String clientKeyStoreLocation, String clientTrustStoreLocation,
@@ -168,7 +168,7 @@ $ keytool -keystore server.jks -genkeypair -alias server -dname "CN=server.com" 
 ```
 where we specify a validity period of 365 days. 
 
-Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, that the domain name of the server to which we connect, matches its certificate's common name.
+Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, i.e. that the certificate's common name matches the host name used to lookup the IP address.
 
 We export a certificate signing request (CSR) as follows.
 ```shell
