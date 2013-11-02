@@ -2,15 +2,15 @@ Labels: Java, SSL, keytool, KeyStore, TrustManager
 
 <h4>Overview</h4>
 
-Say we have a customer that deploys hundreds of managed point-of-sale devices that connect to our private Java server to perform online transactions. You propose client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
+Say we have a customer which intents to deploy hundreds of devices that connect to our private Java server to perform online transactions. You propose client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
 
 <img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
-CA-signed certificates are typically used for server authentication. Certainly we'll buy a CA certificate for our production server. However, we are primarily concerned with client authentication. Down the line, we want to automate the deployment and enrollment of new devices, and so avoiding any tedious manual intervention such as shopping for a certificate on the company's credit card.
+CA-signed certificates are typically used for server authentication. Certainly we'll buy a CA certificate for our production server. However, we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices.
 
 Naturally each client generates a private key. We could import all each client's self-signed certificate into our server "truststore." But as an experiment, let's setup our own CA, and sign the client certificates with our local CA key. 
 
-We'll examine the security implications, and propose measures to mitigate risks. In the course of this exercise, we'll learn about keytool, and understand Java SSL better. Finally, we must decide if local CA signing is preferrable to self-signed certificates for client authentication.
+We'll examine the security implications, and propose measures to mitigate risks. In the course of this exercise, we'll learn about keytool and Java SSL. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
 
 
 <h4>SSLContext</h4>
