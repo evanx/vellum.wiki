@@ -646,17 +646,15 @@ Thereafter, we might implement a local CA management tool that records issued ce
 
 <h4>Conclusion</h4>
 
-Naturally, the keystore must contain the certificate chain of the key certificate, including root CA certificate, and so we note that if the keystore is misused as a truststore, then <i>any</i> certificate issued by that CA would be trusted. If we are using a public CA, then we would trust any certificate issued by that CA, not just our own.
+Public CA certificates are typically used for public server authentication. However, we are primarily concerned with client authentication for access to a private server. 
 
-We can sign client certificates using a local CA root certificate. However, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revocation list.
+As an experiment, we sign client certificates using a local CA root certificate. In this case, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revo cation list.
 
 <img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
-We discuss the risk of rogue certificates signed by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. 
+We discuss the risk of rogue certificates issued by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. 
 
-Public CA certificates are typically used for public server authentication. However, we are primarily concerned with client authentication for access to a private server. Our clients should trust only our server, and not any server certificate issued by some public CA. 
-
-Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
+Our clients should trust only our server, and not any server certificate issued by some public CA.Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
 
 If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that eventuality, and also the burden of signing client certificates, we prefer self-signed client certificates.
 
