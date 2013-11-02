@@ -10,7 +10,7 @@ CA-signed certificates are typically used for server authentication. Certainly w
 
 Naturally each client generates a private key. We could import all each client's self-signed certificate into our server "truststore." But as an experiment, let's setup our own CA, and sign the client certificates with our local CA key. 
 
-We'll examine the security implications, and propose measures to mitigate risks. In the course of this exercise, we'll learn about keytool and Java SSL. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
+In the course of this exercise, we'll learn about keytool and Java SSL. We'll examine the security implications, and propose measures to mitigate risks. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
 
 
 <h4>SSLContext</h4>
