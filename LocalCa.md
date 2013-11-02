@@ -279,8 +279,8 @@ $ openssl s_client -connect localhost:4444
 ...
 Certificate chain
  0 s:/CN=server.com
-   i:/CN=ca-intermediate-2013-10
- 1 s:/CN=ca-intermediate-2013-10
+   i:/CN=ca-intermediate
+ 1 s:/CN=ca-intermediate
    i:/CN=ca
  2 s:/CN=ca
    i:/CN=ca
@@ -328,7 +328,7 @@ public class SSLContexts {
 ```
 where we provide the keystore and truststore for this SSL context, which can be used to create an SSLServerSocket, or client SSLSocket.
 
-Since we wish to support a local CA for client certificates, we should enable local certificate revocation in order to retain access control. For convenience, we'll revoke certificates by their common name (CN), which must be unique.
+Since we wish to support a local CA for client certificates, we should enable local certificate revocation in order to retain access control. For convenience, we'll revoke certificates by their common name, which must be unique.
 
 So we create an SSLContext with a set of revoked names, as follows.
 ```java
@@ -420,7 +420,7 @@ public class LocalCaTest {
 ```
 where we create a concurrent Set for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
 
-Incidently, we find that the SSL session is cached, and so we must either recreate the client SSLContext instance, or set a session timeout on the client socket. We set the minimum timeout of 1 second, and we sleep for the same. This forces re-authentication by the server, so that our trust manager is actually invoked and rejects our newly revoked certificate. 
+Incidently, we find that the SSL session is cached, and so we must either recreate the client SSLContext instance, or set a session timeout on the client socket. We set the timeout to its minimum of 1 second, and we sleep for the same so that the client session times out. This forces re-authentication by the server, so that our trust manager is actually invoked and rejects our newly revoked certificate. 
 
 ```java
 public class ServerThread extends Thread {
