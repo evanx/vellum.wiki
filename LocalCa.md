@@ -65,7 +65,7 @@ Certificate:
                 Public-Key: (2048 bit)
 ```
 We observe that the following "Basic Constraints" and "Key Usage" extensions are set.
-```shell
+```
         X509v3 extensions:
             X509v3 Basic Constraints: critical
                 CA:TRUE
@@ -77,7 +77,7 @@ where this is indicated as a CA certificate by the "Basic Constraints." It will 
 The "Key Usage" restriction of the above certificate indicates that it can be used to sign certificates, and certificate revocation lists. These usage limitations are considered when validating a certificate chain i.e. during an SSL handshake.
 
 Alternatively we import the certificate into a keystore, and the print certificate using keytool.
-```shell
+```
 $ keytool -keystore godaddy.jks -alias godaddy-root -list -v
 ...
 Extensions: 
@@ -96,7 +96,7 @@ KeyUsage [
 ```
 where the path length of certificate chains that can be validated is set to the maximum for a signed integer. 
 
-Note that certificates are stored in <a href="http://en.wikipedia.org/wiki/Distinguished_Encoding_Rules#DER_encoding">DER</a> format, i.e. using "Distinguished Encoding Rules" where a field can have "Object ID" e.g. "2.5.29.19" is used for "Basic Constraints."
+Note that certificates are stored in <a href="http://en.wikipedia.org/wiki/Distinguished_Encoding_Rules#DER_encoding">DER</a> format, i.e. using "Distinguished Encoding Rules" where a field can have "Object ID" e.g. we see above that "2.5.29.19" is the Object ID for "Basic Constraints."
 
 Note that the "criticality" indicates if the extension can be ignored e.g. if not yet supported, when validating the certificate. That is, it enables backwards compatibility when new extensions are added.
 
@@ -106,7 +106,7 @@ Note that the "criticality" indicates if the extension can be ignored e.g. if no
 While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key could be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate CA's certificate signing request to our offline CA computer, and return its signed certificate, using removable USB media.
 
 We create our "local CA" key as follows.
-```shell
+```
 $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
     -keyalg rsa -keysize 2048 -validity 365 -noprompt \
     -ext BasicConstraints:critical=CA:true,pathlen:2 \
