@@ -658,7 +658,9 @@ If our CA certificate is compromised, we would need to re-sign all our client ce
 
 We note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. We present an explicit trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
 
-Public CA certificates are typically used for server authentication. However, we are primarily concerned with client authentication. We find that using a local CA to sign client certificates introduces operational burdens and security risks, and so we would prefer to use self-signed certificates, with the above-mentioned truststore.
+Public CA certificates are typically used for server authentication. However, we are primarily concerned with client authentication. We find that using a local CA to sign client certificates introduces operational burdens and security risks, and so we prefer to use self-signed client certificates, with the above-mentioned truststore.
+
+For authentication of our private server by its clients, public CA certificates are inappropriate. Self-signed server certificates are also problematic, since if compromised, we need to change our server key, and update every client's truststore. So we should rather use an offline server CA key to sign our server certificate. Our clients' trust that private CA certificate, and so are unaffected by a server key change.
 
 
 <h4>Moreover</h4>
