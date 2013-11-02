@@ -170,12 +170,12 @@ where we specify a validity period of 365 days.
 
 Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, i.e. that the certificate's common name matches the host name used to lookup the IP address.
 
-We export a certificate signing request (CSR) as follows.
+We export a certificate signing request (CSR) using -certreq.
 ```shell
 $ keytool -keystore server.jks -alias server -certreq -rfc -file server.csr
 ```
 
-We can sign the CSR using using Java7's keytool -gencert.
+We can sign the CSR using using -gencert which is introduced by Java7's keytool.
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
