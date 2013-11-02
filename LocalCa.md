@@ -485,9 +485,9 @@ Similarly, our server's certificate is imported into this client's truststore.
 
 We export a certificate signing request (CSR) to be signed by our local CA.
 ```shell
-$ keytool -keystore client.jks -alias client -certreq
+$ keytool -keystore client.jks -alias client -certreq -file client.csr
 ```
-We cut and paste the output PEM text into a CSR file, and use Java7's keytool to sign this CSR, using its -gencert option, which by the way is not available in earlier JRE's.
+We sign this CSR using -gencert (from Java7).
 ```shell
 $ keytool -keystore ca.jks -gencert -validity 365 -rfc \
     -dname "CN=client" -infile client.csr -outfile client.signed.pem \
