@@ -94,14 +94,16 @@ KeyUsage [
   Crl_Sign
 ]
 ```
-where the path length of certificate chains that can be validated is set to the maximum for a signed integer. Certificates are stored in <a href="http://en.wikipedia.org/wiki/Distinguished_Encoding_Rules#DER_encoding">DER</a> format, i.e. using "Distinguished Encoding Rules" where a field can have "Object ID" e.g. "2.5.29.19" is used for "Basic Constraints."
+where the path length of certificate chains that can be validated is set to the maximum for a signed integer. 
+
+Note that certificates are stored in <a href="http://en.wikipedia.org/wiki/Distinguished_Encoding_Rules#DER_encoding">DER</a> format, i.e. using "Distinguished Encoding Rules" where a field can have "Object ID" e.g. "2.5.29.19" is used for "Basic Constraints."
 
 Note that the "criticality" indicates if the extension can be ignored e.g. if not yet supported, when validating the certificate. That is, it enables backwards compatibility when new extensions are added.
 
 
 <h4>Local CA key</h4>
 
-While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key could be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate CA's certificate signing request to the offline CA server, and return its signed certificate, using removable USB media.
+While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key could be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate CA's certificate signing request to our offline CA computer, and return its signed certificate, using removable USB media.
 
 We create our "local CA" key as follows.
 ```shell
@@ -111,9 +113,9 @@ $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
     -ext KeyUsage:critical=keyCertSign,cRLSign
 ```
 
-Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even setting CA:false on our CA certificate, we are nevertheless able to sign certificates, and use those for SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, which is somewhat disconcerting.
+Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even setting CA:false on our CA certificate, and excluding keyCertSign from the key usage, we are nevertheless able to sign certificates, and use those for SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, even if these contraints are set to prevent that, which is somewhat disconcerting.
 
-Having created our keystores and truststores using keytool, where both our client and server are signed by our local CA, we test them for SSL sockets as follows.
+Having created our keystores and truststores using keytool, where both our client and server are signed by our local CA, we test an SSL socket connection, as follows.
 ```java
     private void connect(String serverKeyStoreLocation, String serverTrustStoreLocation,
             String clientKeyStoreLocation, String clientTrustStoreLocation,
