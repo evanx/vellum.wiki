@@ -333,7 +333,7 @@ Since we wish to support a local CA for client certificates, we should enable lo
 So we create an SSLContext with a set of revoked names, as follows.
 ```java
 public class RevocableNameSSLContexts {
-    ...
+
     public static SSLContext create(KeyStore keyStore, char[] keyPass,
             KeyStore trustStore, Set<String> revokedNames) throws Exception {
         KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
