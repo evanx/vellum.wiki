@@ -48,7 +48,7 @@ Note that since the keystore must contain the certificate chain of the key certi
 <h4>Root CA certificate</h4>
 
 For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate.
-```
+```java
 $ openssl x509 -text -in godaddy-root.pem 
 Certificate:
     Data:
@@ -65,7 +65,7 @@ Certificate:
                 Public-Key: (2048 bit)
 ```
 We observe that the following "Basic Constraints" and "Key Usage" extensions are set.
-```
+```java
         X509v3 extensions:
             X509v3 Basic Constraints: critical
                 CA:TRUE
@@ -77,7 +77,7 @@ where this is indicated as a CA certificate by the "Basic Constraints." It will 
 The "Key Usage" restriction of the above certificate indicates that it can be used to sign certificates, and certificate revocation lists. These usage limitations are considered when validating a certificate chain i.e. during an SSL handshake.
 
 Alternatively we import the certificate into a keystore, and the print certificate using keytool.
-```
+```java
 $ keytool -keystore godaddy.jks -alias godaddy-root -list -v
 ...
 Extensions: 
@@ -106,7 +106,7 @@ Note that the "criticality" indicates if the extension can be ignored e.g. if no
 While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key could be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate CA's certificate signing request to our offline CA computer, and return its signed certificate, using removable USB media.
 
 We create our "local CA" key as follows.
-```
+```java
 $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
     -keyalg rsa -keysize 2048 -validity 365 -noprompt \
     -ext BasicConstraints:critical=CA:true,pathlen:2 \
@@ -162,7 +162,7 @@ where we return an error message, otherwise null which indicates success.
 <h4>Server certificate signing</h4>
 
 We create a keystore containing a private key and its self-signed cert (for starters) using keytool -genkeypair.
-```shell
+```java
 $ keytool -keystore server.jks -genkeypair -alias server -dname "CN=server.com" \
   -keyalg rsa -keysize 2048 -validity 365 -noprompt
 ```
@@ -171,12 +171,12 @@ where we specify a validity period of 365 days.
 Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, i.e. that the certificate's common name matches the host name used to lookup the IP address.
 
 We export a certificate signing request (CSR) using -certreq.
-```shell
+```java
 $ keytool -keystore server.jks -alias server -certreq -rfc -file server.csr
 ```
 
 We can sign the CSR using using -gencert which is introduced by Java7's keytool.
-```shell
+```java
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
     -ext BasicConstraints:critical=ca:false,pathlen:0 \
@@ -186,7 +186,7 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
 where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA. 
 
 We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
-```shell
+```java
 $ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
 Enter keystore password:
 keytool error: java.lang.Exception: Failed to establish chain from reply
@@ -194,11 +194,11 @@ keytool error: java.lang.Exception: Failed to establish chain from reply
 where the signed certificate is a so-called "reply" to its certificate signing request.
 
 So we must import the certificate chain in order starting with the root certificate.
-```shell
+```java
 $ keytool -keystore server.jks -alias ca -importcert -file ca.pem
 ```
 An "intermediate" certificate would be next, if we have one. Finally we import the signed certificate reply.
-```shell
+```java
 $ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
 ```
 
@@ -206,7 +206,7 @@ $ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
 <h4>Certificate chain</h4>
 
 We can list the certicate chain as follows.
-```shell
+```java
 $ keytool -keystore server.jks -alias server -list -v
 ...
 Certificate chain length: 2
@@ -227,7 +227,7 @@ Note that the first certificate of the chain is our key certificate, and the las
 <h4>Server truststore</h4>
 
 Our server truststore should contain the CA certificate which signs our client certficates.
-```shell
+```java
 $ keytool -keystore server.trust.jks -alias ca -importcert -noprompt -file ca.pem
 ```
 
@@ -238,7 +238,7 @@ Note that by definition, any remote peer certificate whose chain contains a cert
 <h4>openssl</h4>
 
 We can use openssl to connect to the SSLServerSocket and inspect its key certificate chain as follows.
-```shell
+```java
 $ openssl s_client -connect localhost:4444
 ...
 Certificate chain
@@ -259,7 +259,7 @@ This demonstrates why the keystore requires a certificate chain, i.e. to send to
 
 In practice we might have multiple servers with different sets of clients, where we generate a CA certificate that is used to sign client certificates for a specific server.
 
-```shell
+```java
 $ keytool -keystore server-ca.jks -genkeypair -noprompt -keyalg rsa -keysize 2048 \
     -alias server-ca -dname "CN=server-ca" -validity 365     
 ```
