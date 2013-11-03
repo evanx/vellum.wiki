@@ -2,7 +2,7 @@ Labels: Java, SSL, keytool, KeyStore, TrustManager
 
 <h4>Overview</h4>
 
-Say we have a customer which intents to deploy hundreds of devices that connect to our private Java server to perform online transactions. You propose client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
+Say we have a customer which intends to deploy hundreds of devices that connect to our private Java server to perform online transactions. You propose client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
 
 <img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
@@ -114,6 +114,7 @@ $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
 ```
 
 Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even if we setting CA:false on our CA certificate, and excluding keyCertSign from its key usage, we can use it to sign certificates, which are accepted for Java SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, even if these contraints are set to prevent that. Later, we'll implement a custom trust manager to address this concern.
+
 
 <h4>Testing</h4>
 
@@ -600,6 +601,9 @@ We validate peer certificate chains as follows.
 ```java
     private void checkTrusted(X509Certificate[] chain) 
             throws CertificateException {
+        if (chain.length == 0) {
+            throw new CertificateException("No certificate");
+        }
         X509Certificate trustedCertificate = certificateMap.get(
                 X509Certificates.getCN(chain[0].getSubjectDN()));
         if (trustedCertificate == null) {
@@ -663,7 +667,7 @@ However, we note that self-signed client certificates are effectively CA certifi
 
 <h4>Moreover</h4>
 
-In an upcoming article, We'll introduce a trust manager to automate certificate enrollment, e.g. new clients' certificates are imported into a dynamic truststore when they connect for the first time.
+In an upcoming article, we'll introduce a trust manager to automate certificate enrollment, e.g. new clients' certificates are imported into a dynamic truststore when they connect for the first time.
 
 
 <h4>Resources</h4>
