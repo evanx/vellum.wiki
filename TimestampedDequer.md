@@ -213,4 +213,3 @@ Thereafter, we'll see about using our <tt>TimestampedDequer</tt> to analyse the 
 
 Thanks to my colleague Zach Visagie at ipay.co.za, for his kind reviews and indispensible input!
 
-
