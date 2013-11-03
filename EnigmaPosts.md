@@ -1,5 +1,5 @@
 
-These articles are drafted here, published on my blog, [java.net/blogs/evanx](http://java.net/blogs/evanx).
+These articles are drafted here, and published on my blog, [java.net/blogs/evanx](http://java.net/blogs/evanx).
 
 [Local CA](LocalCa) (November 2013)
 
