@@ -1,7 +1,15 @@
 
-Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the truststore. If we are compromised, at least we should have measures in place to hamper attacks and reduce their stealth.
 
-Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom X509TrustManager.
+Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
+```java
+$ keytool -keystore keystore.jks -alias mykey -gencert -infile rogue.csr -dname "CN=client" \
+    -validity 365 -rfc -outfile rogue.signed.pem \
+```
+where our compromised keystore is used sign the CSR from the rogue keystore, using Java7's keytool -gencert.
+
+The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with our truststore. D'oh! 
+
+When we are compromised, at least we should have measures in place to hamper such attacks and reduce their stealth. Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom X509TrustManager.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
@@ -55,6 +63,12 @@ We check that the peer key certificate is trusted, i.e. the first certificate in
     }
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
+
+
+<h4>Disclaimer</h4>
+
+This trust manager is a prototype and should not be used in production without much further review.
+
 
 <h4>Moreover</h4>
 
