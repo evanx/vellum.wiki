@@ -132,7 +132,7 @@ We check our client certificate chain as follows.
         }
     }
 ```
-where we consider only the peer certificate, and disregard its chain. (See the prequel article <a href="https://code.google.com/p/vellum/wiki/LocalCa">Local CA</a>.)
+where we consider only the peer certificate, and disregard its chain. (See the prequel article <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>.)
 ```java
     private boolean validate(String commonName, X509Certificate peerCertificate)
             throws CertificateStorageException, CertificateException {
@@ -192,7 +192,7 @@ New clients are pre-approved by an administrator according to their expected cer
 
 <h4>Resources</h4>
 
-You can browse the code for this exercise on <a href="https://code.google.com/p/vellum">code.google.com/vellum</a>.
+You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">https://github.com/evanx/vellum</a>.
 
 
 <h4>Other reading</h4>
