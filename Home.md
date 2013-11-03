@@ -15,7 +15,6 @@ The 2012 trilogy in a few parts, to be continued in 2014.
 
 See the [Timestamped](wiki/Timestamped) page.
 
-
 ### Bin Bash
 
 This is a series of tips and trips for shell scripts.
