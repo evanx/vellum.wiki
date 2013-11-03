@@ -3,15 +3,9 @@ Latest draft: Local CA [wiki](LocalCa), [src](https://github.com/evanx/vellum/bl
 
 The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
-### Enigma Posts
+[Enigma Posts](wiki/EnigmaPosts) - The 2013 trilogy in a few parts, started in 2012.
 
-The 2013 trilogy in a few parts, started in 2012. See the [Enigma Posts](wiki/EnigmaPosts) page.
+[Timestamped](wiki/Timestamped) - The 2012 trilogy in a few parts, to be continued in 2014.
 
-### Timestamped
-
-The 2012 trilogy in a few parts, to be continued in 2014. See the [Timestamped](wiki/Timestamped) page.
-
-### Bin Bash
-
-This is a series of tips and trips for shell scripts. See the [Bin Bash](wiki/BinBash) page.
+[Bin Bash](wiki/BinBash) - This is a series of tips and trips for shell scripts.
 
