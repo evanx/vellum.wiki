@@ -1,6 +1,4 @@
 
-<h1>Deque shredder</h1>
-
 Just to remind the reader, and for completeness herewithin, our <a href="http://weblogs.java.net/blog/evanx/archive/2012/06/27/timestamped-deque">deque collector</a> for our <tt>Timestamped</tt> thingies, looks like follows.
 
 ```java
