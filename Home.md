@@ -1,7 +1,7 @@
 
 Latest article: Local CA [wiki](/wiki/LocalCa), [source code](https://github.com/evanx/vellum/blob/master/src/localca), [test code](https://github.com/evanx/vellum/blob/master/test/localca)
 
-The following series are published on my [java.net blog](https://www.java.net/blogs/evanx) and but drafted and collated here.
+The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
 ### Enigma Posts
 
