@@ -7,7 +7,7 @@ We will be analysing logs in this unwinding series. Ultimately we gonna hook up 
 
 ### Counter Map
 
-<img src="http://upload.wikimedia.org/wikipedia/commons/1/12/Gnome-appointment-new.svg"/>
+<img align=left src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Gnome-appointment-soon.svg/200px-Gnome-appointment-soon.svg.png"/>
 
 We herewith begin a saga about monitoring with this series entitled "Timestamped: a trilogy in a few parts," this being the first part, where we introduce a map to count key things, and ensure we can order it by its integer values.
 
@@ -144,7 +144,7 @@ public class Maps {
         }
      }
 ```
-<p>where we use "BWARN" instead of "WARN" to be sure we aren't picking up the natural ordering. (Yes, that was hiding a bug that bit me in the bum!)
+<p>where we use BWARN instead of WARN to be sure we aren't picking up the natural ordering. (Yes, that was hiding a bug that bit me in the bum!)
 
 <p>After some DEBUG'ing (with the help of a lot logging), we eventually get what we would have expected...
 
