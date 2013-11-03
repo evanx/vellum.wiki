@@ -1,3 +1,3 @@
 
-[Shell Commando](ShellCommando) (April 2013)
+[Shell Commando](wiki/ShellCommando) (April 2013)
 
