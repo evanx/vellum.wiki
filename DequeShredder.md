@@ -44,7 +44,7 @@ public class TimestampedDequer<T extends Timestamped>  {
 }
 ```
 <img src="http://jroller.com/evanx/resource/bicycle-guardians-deck-rider-black-front-crop.jpg" align="right" hspace="8"/>
-where we use the efficient <a href="http://docs.oracle.com/javase/6/docs/api/java/util/ArrayDeque.html"><tt>!ArrayDeque</tt></a> implementation of Java6.
+where we use the efficient <a href="http://docs.oracle.com/javase/6/docs/api/java/util/ArrayDeque.html"><tt>ArrayDeque</tt></a> implementation of Java6.
 
 As discussed last time, we remove expired elements from the head when we add the latest element to the tail, to make it self-pruning. And we provide a sychronized <tt>snapshot()</tt> and <tt>tail()</tt> for a couple of use-cases as follows... 
 
@@ -86,7 +86,7 @@ public class TimestampedDequerTest  {
         future.cancel(true);
     }
 ```
-where we use a <tt>!ScheduledExecutorService</tt> to schedule a thread to regularly add records into the deque. 
+where we use a <tt>ScheduledExecutorService</tt> to schedule a thread to regularly add records into the deque. 
 
 We check twice, just to make sure! ;) Actually we do want to make sure of the <tt>prune()</tt>'ing, following the sleep for <tt>capacityMillis</tt>.
 ```java
@@ -137,7 +137,7 @@ last 1340231378338
 ```
 We survey this output, eyeing the timestamps, and nod ponderously.
 
-Just for good measure, we use a <tt>!TimestampedComparator</tt> to create a <tt>!SortedSet</tt>, and check that the first and last timestamps match. 
+Just for good measure, we use a <tt>TimestampedComparator</tt> to create a <tt>SortedSet</tt>, and check that the first and last timestamps match. 
 ```java
     private void checkSet(Deque<TimestampedElement> deque) throws Exception {
         SortedSet<Timestamped> set = new TreeSet();
