@@ -1,5 +1,5 @@
 
-This article is the first installment of the [Bin Bash](wiki/BinBash) series :) 
+This article is the first installment of the [Bin Bash](BinBash) series :) 
 
 ## Introduction
 
@@ -267,4 +267,4 @@ Such scripts provide a useful reference for such commands, if nothing else :)
 
 ## Resources
 
-See the [Bin Bash](wiki/BinBash) page.
+See the [Bin Bash](BinBash) page.
