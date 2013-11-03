@@ -1,5 +1,5 @@
 
-Latest article: Local CA [wiki](wiki/LocalCa), [source code](https://github.com/evanx/vellum/blob/master/srclocalca), [test code](https://github.com/evanx/vellum/source/browse/#svn%2Ftrunk%2Ftest%2Flocalca)
+Latest article: Local CA [wiki](wiki/LocalCa), [source code](https://github.com/evanx/vellum/blob/master/src/localca), [test code](https://github.com/evanx/vellum/blob/master/testlocalca)
 
 The following series are published on my [java.net blog](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
