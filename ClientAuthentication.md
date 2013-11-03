@@ -199,3 +199,6 @@ You can browse the code for this exercise on <a href="https://github.com/evanx/v
 
 Also relating to Java crypto in this blog: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
 
+<h3>Credits</h3>
+
+Thanks to my colleague Aisling Vasey at ipay.co.za, whose implementation is the basis this article.
