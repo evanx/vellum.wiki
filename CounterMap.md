@@ -1,11 +1,11 @@
 
-<img align=left src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Gnome-appointment-soon.svg/200px-Gnome-appointment-soon.svg.png"/>
-
 We herewith begin a saga about monitoring with this series entitled "Timestamped: a trilogy in a few parts," this being the first part, where we introduce a map to count key things, and ensure we can order it by its integer values.
 
-<p>We will be analysing logs in this unwinding series. Ultimately we gonna hook up a remote Log4j appender to digest our logs in order to gather stats, and make some judgement calls as to the rapidly changing status of our app.  
+<img align=right width="200px" src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Gnome-appointment-soon.svg/200px-Gnome-appointment-soon.svg.png"/>
 
-<p>As you can imagine we will need to count so many key things like the number of successes and failures of one thing or another. For this purpose, we introduce the following so-called "counter map."
+We will be analysing logs in this unwinding series. Ultimately we gonna hook up a remote Log4j appender to digest our logs in order to gather stats, and make some judgement calls as to the rapidly changing status of our app.  
+
+As you can imagine we will need to count so many key things like the number of successes and failures of one thing or another. For this purpose, we introduce the following so-called "counter map."
 
 ```java
 public class IntegerCounterMap<K> extends TreeMap<K, Integer> {
@@ -50,7 +50,7 @@ public class IntegerCounterMap<K> extends TreeMap<K, Integer> {
 }
 ```
 
-<p>where since we are often counting things one by one e.g. as we digest log messages, we provide that <tt>increment()</tt> convenience method.
+where since we are often counting things one by one e.g. as we digest log messages, we provide that <tt>increment()</tt> convenience method.
 
 Our typical key type is <tt>String</tt> e.g. the name of something we are counting e.g. <tt>"ERROR"</tt>. 
 
@@ -71,11 +71,11 @@ Our typical key type is <tt>String</tt> e.g. the name of something we are counti
    }
 ```
 
-<p>where <tt>getTotalCount()</tt> is used to get a percentage of the total e.g. a 66% error rate, <i>D'oh!</i> 
+where <tt>getTotalCount()</tt> is used to get a percentage of the total e.g. a 66% error rate, <i>D'oh!</i> 
 
-<p>Note that since WARN is not incremented like the others, it's not put into the map, and so the <tt>size</tt> of map is only the two keys, namely INFO and ERROR.
+Note that since WARN is not incremented like the others, it's not put into the map, and so the <tt>size</tt> of map is only the two keys, namely INFO and ERROR.
 
-<p>We have a <tt>descendingValueKeys()</tt> method for when we wanna display counters in descending order, to see the biggest numbers and/or worst culprits. This delegates to the following util class. 
+We have a <tt>descendingValueKeys()</tt> method for when we wanna display counters in descending order, to see the biggest numbers and/or worst culprits. This delegates to the following util class. 
 
 ```java
 public class Maps {  
@@ -112,11 +112,11 @@ public class Maps {
 }
 ```
 
-<p>where courtesy of a <tt>TreeMap</tt>, we sort the map's entries by value, and put the thus ordered keys into a <tt>LinkedList</tt> to iterate over e.g. in a <tt>for</tt> each loop.
+where courtesy of a <tt>TreeMap</tt>, we sort the map's entries by value, and put the thus ordered keys into a <tt>LinkedList</tt> to iterate over e.g. in a <tt>for</tt> each loop.
 
-<p>See also <a href="http://stackoverflow.com/questions/109383/how-to-sort-a-mapkey-value-on-the-values-in-java">stackoverflow.com</a> which helped me with that. 
+See also <a href="http://stackoverflow.com/questions/109383/how-to-sort-a-mapkey-value-on-the-values-in-java">stackoverflow.com</a> which helped me with that. 
 
-<p>Let's test this ordering. 
+Let's test this ordering. 
 
 ```java
     @Test
@@ -136,9 +136,9 @@ public class Maps {
         }
      }
 ```
-<p>where we use BWARN instead of WARN to be sure we aren't picking up the natural ordering. (Yes, that was hiding a bug that bit me in the bum!)
+where we use BWARN instead of WARN to be sure we aren't picking up the natural ordering. (Yes, that was hiding a bug that bit me in the bum!)
 
-<p>After some DEBUG'ing (with the help of a lot logging), we eventually get what we would have expected...
+After some DEBUG'ing (with the help of a lot logging), we eventually get what we would have expected...
 
 ```java
 1000000 DEBUG
@@ -147,7 +147,7 @@ public class Maps {
 0 BWARN
 ```
 
-<p>As so often seems to be the case, we have a million DEBUG messages, a thousand and one ERRORs, with very little INFO to go on, and no bloody warning! <i>"Put that in your internet, put that in your twitter right there."</i>
+As so often seems to be the case, we have a million DEBUG messages, a thousand and one ERRORs, with very little INFO to go on, and no bloody warning! <i>"Put that in your internet, put that in your twitter right there."</i>
 
 <h2>Resources</h2>
 
@@ -155,7 +155,7 @@ https://github.com/evanx/vellum - where i will collate these articles and their 
 
 <h2>Coming soon</h2>
 
-<p>In the next installment, we'll properly introduce the namesake of this series, a so-called <tt>Timestamped</tt> interface, for our "time series" or what-have-you.
+In the next installment, we'll properly introduce the namesake of this series, a so-called <tt>Timestamped</tt> interface, for our "time series" or what-have-you.
 
 ```java
 public interface Timestamped {
