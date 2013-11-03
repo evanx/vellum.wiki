@@ -3,7 +3,7 @@ These articles are drafted here, published on my blog, [java.net/blogs/evanx](ht
 
 [Local CA](LocalCa) (November 2013)
 
-[Google Authenticator](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled) (November 2012)
+[Google Authenticator](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled) (November 2012) [wiki](GoogleAuthenticator), [blog](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled)
 
 
 ## Password Salt trilogy
