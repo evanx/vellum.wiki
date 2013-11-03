@@ -2,10 +2,9 @@
 We present a miniscule Millis utility class for handling intervals, in milliseconds, not least because we record timestamps as per System.currentTimeMillis, i.e the number of milliseconds since the Unix epoch. As such we can skirt around the issue of the time as seen on clocks, with their time zones and calendars and what-not.
 
 Isn't <a href="http://docs.oracle.com/javase/6/docs/api/java/util/concurrent/TimeUnit.html">!TimeUnit</a> the best thing since sliced bread?! Indeed anything and everything from Doug Lea is always thus :)
+That said, for the purposes of some <a href="https://github.com/evanx/vellum/wiki/Timestamped"><tt>Timestamped</tt></a> thingies, we find ourselves cobbling together a <tt>Millis</tt> util class.
 
-That said, for the purposes of some <a href="http://code.google.com/p/vellum/wiki/Timestamped"><tt>Timestamped</tt></a> thingies, we find ourselves cobbling together a <tt>Millis</tt> util class.
-
-{{{
+```java
 public class Millis {
     
     public static long elapsedMillis(long startMillis) {
@@ -37,7 +36,7 @@ We will certainly do that, but not today!
 
 Of course we often want to convert to and from millis.
 
-{{{ 
+```java
     public static long toSeconds(long millis) {
         return millis/1000;
     }
@@ -74,7 +73,7 @@ Of course we often want to convert to and from millis.
 Not exactly rocket science - but when rocket scientists get these wrong, their rockets tend to explode.
 
 Actually the above type of interval conversions are comprehensively and beautifully handled by <tt>TimeUnit</tt>, as the following rewrite illustrates.
-{{{
+```java
     public static long fromDays(long days) {
         return TimeUnit.DAYS.toMillis(days);
     }
@@ -83,7 +82,7 @@ Actually the above type of interval conversions are comprehensively and beautifu
 <h4>Format</h4>
 
 We roll in a format method. 
-{{{       
+```java
     public static String format(long millis) {
         if (millis == 0) return "00:00:00,000";
         long hour = millis/Millis.fromHours(1);
@@ -97,7 +96,7 @@ where this is used for logging and stuff, just to make <tt>millis</tt> time inte
 
 Let's test. 
 
-{{{
+```java
 public class MillisTest {
 
     @Test
@@ -108,7 +107,7 @@ public class MillisTest {
     }    
 }}}
 But now let's do the wrong thing. 
-{{{
+```java
     @Test
     public void breakingBad() {
         System.out.println(new SimpleDateFormat("HH:mm:ss").format(new Date(0)));
@@ -117,7 +116,7 @@ But now let's do the wrong thing.
     }    
 }}}
 We see the folly of using <tt>SimpleDateFormat</tt> and pretending that a time interval is a time of day, on the day of the Epoch. When using <tt>Date</tt> you're putting your clock on the block. 
-{{{
+```java
 02:00:00
 22:43:50
 20:43:50,437
@@ -129,7 +128,7 @@ Recall that at the moment of time on Earth that the Unix epoch happened way back
 <h4>In parsing</h4>
 
 We implement some parsing.
-{{{
+```java
     public static long parse(String string) {
         int index = string.indexOf(" ");
         if (index > 0) {
@@ -153,7 +152,7 @@ We implement some parsing.
     }    
 }}}
 The test case below illustrates the functionality of this method.
-{{{
+```java
     @Test
     public void testParse() {
         Assert.assertEquals(Millis.parse("1 SECONDS"), 1000);
@@ -164,7 +163,7 @@ The test case below illustrates the functionality of this method.
     }
 }}}
 So this is used for configuration settings of time intervals e.g. in our app's <tt>context.xml</tt>.
-{{{
+```java
   <parameter name="interval" value="45s"/>
 }}}
 
