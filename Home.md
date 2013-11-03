@@ -5,19 +5,13 @@ The following series are published on [java.net/blogs/evanx](https://www.java.ne
 
 ### Enigma Posts
 
-The 2013 trilogy in a few parts, started in 2012. 
-
-See the [Enigma Posts](wiki/EnigmaPosts) page.
+The 2013 trilogy in a few parts, started in 2012. See the [Enigma Posts](wiki/EnigmaPosts) page.
 
 ### Timestamped
 
-The 2012 trilogy in a few parts, to be continued in 2014.
-
-See the [Timestamped](wiki/Timestamped) page.
+The 2012 trilogy in a few parts, to be continued in 2014. See the [Timestamped](wiki/Timestamped) page.
 
 ### Bin Bash
 
-This is a series of tips and trips for shell scripts.
-
-See the [Bin Bash](wiki/BinBash) page.
+This is a series of tips and trips for shell scripts. See the [Bin Bash](wiki/BinBash) page.
 
