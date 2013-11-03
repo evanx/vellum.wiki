@@ -3,7 +3,7 @@ Say you have a customer which intends to deploy hundreds of devices that connect
 
 <!--break-->
 
-<img align="left" width="200px" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
+<img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
 <h4>Motivation for self-signed</h4>
 
