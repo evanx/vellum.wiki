@@ -301,8 +301,7 @@ Ordinarily we create the SSLContext as follows.
 
 <h4>ExplicitTrustManager</h4>
 
-Self-signed peer certificates in a truststore are indistinguishable from CA certiticates. 
-Consequently, rogue certificates can be issued using the keystore of the trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate.
+Self-signed peer certificates in a truststore are indistinguishable from CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the truststore. If we are compromised, at least we should have measures in place to hamper attacks and reduce their stealth.
 
 Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. So we implement a custom X509TrustManager.
 ```java
