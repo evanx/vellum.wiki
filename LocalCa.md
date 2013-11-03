@@ -668,7 +668,7 @@ In an upcoming article, We'll introduce a trust manager to automate certificate 
 
 <h4>Resources</h4>
 
-You can browse the code for this exercise on <a href="https://code.google.com/p/vellum">code.google.com/vellum</a>.
+You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a>.
 
 <h4>Other reading</h4>
 
