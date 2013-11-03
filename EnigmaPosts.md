@@ -8,9 +8,9 @@ These articles are drafted here, published on my blog, [java.net/blogs/evanx](ht
 
 ## Password Salt trilogy
 
-Password Salt (January 2013) [blog](https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt), [wiki](https://github.com/evanx/vellum/wiki/PasswordSalt)
+[Password Salt](PasswordSalt) (January 2013) [wiki](PasswordSalt), [blog](https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt)
 
-Password Rehash (May 2013) [blog](https://weblogs.java.net/blog/evanx/archive/2013/05/01/password-rehash), [wiki](https://github.com/evanx/vellum/wiki/PasswordRehash)
+[Password Rehash](PasswordRehash) (May 2013) [wiki](PasswordRehash), [blog](https://weblogs.java.net/blog/evanx/archive/2013/05/01/password-rehash)
 
 Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellum/blob/master/src/vellum/crypto/PasswordHash.java) and its <a href="https://github.com/evanx/vellum/blob/master/src/vellum/crypto/PBECipher.java">`PBECipher.java`</a>
 
