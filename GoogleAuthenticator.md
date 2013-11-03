@@ -1,6 +1,6 @@
 
 
-<h4>What is this Google Authenticator?</h4>
+<h4>Introduction</h4>
 
 The <a href="http://code.google.com/p/google-authenticator">Google Authenticator</a> is a client-side implementation of a <a href="http://en.wikipedia.org/wiki/Time-based_One-time_Password_Algorithm">"time-based one-time password algorithm" (TOTP)</a>, in particular <a href="http://tools.ietf.org/html/rfc6238">IETF RFC6238</a>.
 
