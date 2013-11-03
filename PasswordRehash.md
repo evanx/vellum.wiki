@@ -299,7 +299,7 @@ where if the password is correct, but not at the latest revision, or still a leg
 
 As PCI compliance requires passwords to be changed every 90 days, admittedly it's not really necessary to migrate existing passwords to higher parameters, because a new password hash will be created soon enough :)
 
-Finally, we <tt>monitor()</tt> the time taken to authenticate the password, e.g. to log hints to revise our iteration count. An upcoming article in the <a href="https://code.google.com/p/vellum/wiki/Timestamped">Timestamped</a> series will illustrate how we can gather time-series stats. We will record the sample size, minumum, maximum, average, and distribution of the duration of the hashing operation, for different iteration counts, aggregated by hour and day. Of course, this must be nicely graphed so we can visualise the state of affairs, at a quick glance :)
+Finally, we <tt>monitor()</tt> the time taken to authenticate the password, e.g. to log hints to revise our iteration count. An upcoming article in the <a href="https://github.com/evanx/vellum/wiki/Timestamped">Timestamped</a> series will illustrate how we can gather time-series stats. We will record the sample size, minumum, maximum, average, and distribution of the duration of the hashing operation, for different iteration counts, aggregated by hour and day. Of course, this must be nicely graphed so we can visualise the state of affairs, at a quick glance :)
 
 <h4>Salt cipher</h4>
 
@@ -331,9 +331,9 @@ We can migrate to revised hashes when the user logs in and their password is thu
 
 <h4>Coming up</h4>
 
-In "Password Cipher," the finale of this <a href='https://code.google.com/p/vellum/wiki/EnigmaPosts'>sub-trilogy</a>, we'll encrypt the password salt in our database, using... password-based encryption :)
+In "Password Cipher," the finale of this <a href='https://github.com/evanx/vellum/wiki/EnigmaPosts'>sub-trilogy</a>, we'll encrypt the password salt in our database, using... password-based encryption :)
 
-Also, an upcoming article in the <a href='https://code.google.com/p/vellum/wiki/Timestamped'>Timestamped</a> series will illustrate how we can gather time-series stats, including the time taken to authenticate the password. Such stats are required to revise our iteration count. 
+Also, an upcoming article in the <a href='https://github.com/evanx/vellum/wiki/Timestamped'>Timestamped</a> series will illustrate how we can gather time-series stats, including the time taken to authenticate the password. Such stats are required to revise our iteration count. 
 
 We really should try out <a href='http://en.wikipedia.org/wiki/Bcrypt'>bcrypt</a> and <a href='http://en.wikipedia.org/wiki/Scrypt'>scrypt</a>, and hopefully we will :)
 
