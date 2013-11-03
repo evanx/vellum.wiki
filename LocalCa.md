@@ -48,7 +48,7 @@ Note that since the keystore must contain the certificate chain of the key certi
 <h4>Root CA certificate</h4>
 
 For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate.
-```java
+```shell
 $ openssl x509 -text -in godaddy-root.pem 
 Certificate:
     Data:
