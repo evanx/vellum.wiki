@@ -193,11 +193,11 @@ Besides enabling multi-factor authentication for our personal Google account, we
 
 We hash the number of 30s time intervals since the epoch with a secret using the HMAC-SHA1 algorithm. A slight complication is that someone's clock might be a bit out of whack, so we allow some leniency for that. 
 
+
 <h4>Coming up</h4>
 
-In an upcoming article, we'll build a sample site using a <a href="http://twitter.github.com/bootstrap/getting-started.html#examples">Twitter Bootstrap</a> template, enabling "Login with Google" via that <a href="https://developers.google.com/accounts/docs/OAuth2">OAuth 2.0 API</a>, in addition to the usual <a href="https://github.com/evanx/vellum/blob/master/src/vellum/util/Passwords.java">hashed and salted password</a>, and of course this T-OTP with Google Authenticator. For a sneak preview, see the so-called <a href="https://github.com/evanx/vellum/blob/master/src/crocserver/crocserver/httphandler/access"><tt>crocserver</tt></a> under construction.
+In an upcoming article, we'll build a sample site using a <a href="http://twitter.github.com/bootstrap/getting-started.html#examples">Twitter Bootstrap</a> template, enabling "Login with Google" via that <a href="https://developers.google.com/accounts/docs/OAuth2">OAuth 2.0 API</a>, in addition to the usual <a href="https://github.com/evanx/vellum/blob/master/src/vellum/util/Passwords.java">hashed and salted password</a>, and of course this T-OTP with Google Authenticator.
 
-And then coming "soon" in 2013, we'll build a crypto server called <a href="https://github.com/evanx/vellumapp/blob/master/src/venigma/server"><tt>venigma</tt></a> :)
 
 <h4>Resources</h4>
 
