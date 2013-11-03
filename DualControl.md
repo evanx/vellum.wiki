@@ -280,9 +280,9 @@ public class SSLContexts {
 ```
 where we reuse the same password for the SSL keystore, its private key, and the truststore. This password can specified on the command-line e.g. for automated test scripts, but otherwise we prompt for the SSL keystore password to be entered on the console. Moreover, we have introduced a MockableConsole for the benefit of automated unit testing.
 
-Note that the truststore is defaulted to the specified private keystore, which is usually only OK on the client side, when using self-signed certificates. When using CA-signed certificates, our keystore must contain the certificate chain including the CA certs e.g. intermediate and root. However, these cannot be in our truststore, otherwise we trust any cert signed by that CA!
+Note that the truststore is defaulted to the specified private keystore. This is OK for self-signed client certificates. When using signed certificates, naturally our keystore contains the root CA certficate. However, this cannot be in our truststore, otherwise we trust any cert signed by that CA.
 
-The server SSLContext must have a separate truststore, even when using self-signed certificates. Otherwise a rogue client certificate can be created by signing it with the server certificate.
+The server SSLContext must have a separate truststore, especially when using self-signed certificates. Otherwise a rogue client certificate can be created by signing it with the server certificate.
 
 Ordinarily we create the SSLContext as follows.
 ```java
@@ -299,56 +299,66 @@ Ordinarily we create the SSLContext as follows.
     }
 ```
 
-<h4>RevocableSSLContexts</h4>
+<h4>ExplicitTrustManager</h4>
 
-On a related note, in a further article we'll implement a custom X509TrustManager to support local certificate revocation. 
+Self-signed peer certificates in a truststore are indistinguishable from CA certiticates. 
+Consequently, rogue certificates can be issued using the keystore of the trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate.
 
+Therefore in order to use self-signed certificates safely, we use a custom X509TrustManager which accepts certificates that are explicitly imported into our truststore, irrespective of their certificate chain. 
 ```java
-public class RevocableSSLContexts {
-    ...
-    public static SSLContext create(KeyStore keyStore, char[] keyPass,
-            KeyStore trustStore, List<String> revocationList) throws Exception {
-        KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
-        keyManagerFactory.init(keyStore, keyPass);
-        SSLContext sslContext = SSLContext.getInstance("TLS");
-        TrustManager revocableTrustManager = new RevocableClientTrustManager(
-                getPrivateKeyCertificate(keyStore),
-                getX509TrustManager(trustStore),
-                revocationList);
-        sslContext.init(keyManagerFactory.getKeyManagers(),
-                new TrustManager[]{revocableTrustManager},
-                new SecureRandom());
-        return sslContext;
+public class ExplicitTrustManager implements X509TrustManager {
+    final private Map<String, X509Certificate> certificateMap = new HashMap();
+
+    public ExplicitTrustManager(KeyStore trustStore) throws GeneralSecurityException {
+        for (String alias : Collections.list(trustStore.aliases())) {
+            certificateMap.put(alias, (X509Certificate) trustStore.getCertificate(alias));
+        }
     }
+    ...
 }
 ```
+where the trusted certificates in our truststore are put into a map.
 
-This enables a simple "local CA" where the server cert is also our root CA cert used to sign client certs. However, we do not recommend such an approach here, where we want tightly managed access control, which is easy to review.
+We implement the methods required for an <tt>X509TrustManager</tt>.
 ```java
-public class RevocableClientTrustManager implements X509TrustManager {
-    X509Certificate serverCertificate;
-    X509TrustManager delegate;
-    Collection<String> revokedCNList;
-    ...
     @Override
-    public void checkClientTrusted(X509Certificate[] certs, String authType) 
-            throws CertificateException {
-        if (!certs[0].getIssuerX500Principal().equals(
-                serverCertificate.getSubjectX500Principal())) {
-            throw new CertificateException("Untrusted issuer");
-        }
-        if (!Arrays.equals(certs[1].getPublicKey().getEncoded(),
-                serverCertificate.getPublicKey().getEncoded())) {
-            throw new CertificateException("Invalid server certificate");
-        }
-        if (revokedCNList.contains(getCN(certs[0].getSubjectDN()))) {
-            throw new CertificateException("Certificate CN revoked");
-        }
-        delegate.checkClientTrusted(certs, authType);
+    public X509Certificate[] getAcceptedIssuers() {
+        return new X509Certificate[0];
     }
-}
+
+    @Override
+    public void checkClientTrusted(X509Certificate[] chain, String authType) 
+            throws CertificateException {
+        checkTrusted(chain);
+    }
+
+    @Override
+    public void checkServerTrusted(X509Certificate[] chain, String authType) 
+            throws CertificateException {
+        checkTrusted(chain);
+    }    
 ```
-where we initialise this trust manager with a collection of revoked certificates' CNs or serial numbers. We check that the client certificate is signed by our server certificate, and not revoked. Finally, we delegate to the standard X509TrustManager for good measure.
+We check that the peer certificate chain is trusted, as follows.
+```java
+    private void checkTrusted(X509Certificate[] chain) 
+            throws CertificateException {
+        if (chain.length != 1) {
+            throw new CertificateException("Invalid cert chain length");
+        }
+        X509Certificate trustedCertificate = certificateMap.get(
+                Certificates.getCN(chain[0].getSubjectDN()));
+        if (trustedCertificate == null) {
+            throw new CertificateException("Untrusted peer certificate");
+        }
+        if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
+                trustedCertificate.getPublicKey().getEncoded())) {
+            throw new CertificateException("Invalid peer certificate");
+        }
+        trustedCertificate.checkValidity();
+    }
+```
+where we only accept self-sign certificates that are contained in our truststore. We lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate to the trusted certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
+
 
 <h4>keytool</h4>
 
@@ -385,56 +395,6 @@ $ keytool -keystore dualcontrolserver.trust.jks -alias evanx -importcert -file e
 
 Similarly, the server cert is imported into the custodians' truststores as specified by dualcontrol.ssl.trustStore for DualControlConsole.
 
-<h4>Client certificate signing</h4>
-
-Incidently, we could export an CSR, and sign this with the server cert. In this case our server is a local CA, which must support certificate revocation e.g. using that RevocableClientTrustManager introduced further above.
-```java
-$ keytool -keystore evanx.jks -alias evanx -certreq
-```
-We use Java7's keytool to sign the CSR.
-```java
-$ keytool -keystore dualcontrolserver.jks -gencert -validity 365 -rfc \
-    -dname "CN=evanx, OU=test" -infile evanx.csr -outfile evanx.signed.pem
-```
-Note that -gencert is not available in Java6's keytool.
-
-We inspect the cert using openssl.
-```java
-$ openssl x509 -text -in evanx.signed.pem | grep CN
-        Issuer: CN=dualcontrolserver, OU=test
-        Subject: CN=evanx, OU=test
-```
-Since our keystore requires our cert chain to be imported in the correct order starting with the root cert, we import the server cert first, and then our signed cert.
-```java
-$ keytool -keystore evanx.jks -importcert -noprompt \
-    -file dualcontrolserver.pem -alias dualcontrolserver 
-Enter keystore password:  
-Certificate was added to keystore
-
-$ keytool -keystore evanx.jks -importcert -noprompt \
-    -file evanx.signed.pem  -alias evanx
-Enter keystore password:  
-Certificate reply was installed in keystore
-```
-
-Our client keystore can double up as our truststore since it contains the server cert as the root of its certificate chain. If our server cert is CA-signed, we can't do that, since our keystore certificate chain would include the CA's root cert, and so we would trust <i>any</i> cert signed by that CA.
-
-Our server keystore can also double up as its truststore, since it contains its cert which signs our client certs.
-
-<h4>Client certificate management</h4>
-
-Clearly a rogue certificate with a duplicate CN can impersonate a valid certificate. So when issuing a certificate, we must take care to ensure the uniqueness of the CN, and add the certificate, or at least its unique identifier, to a registry of some sort. 
-
-If a certificate is signed but not recorded, or its record is deleted, our server is forever vulnerable to that rogue certificate. In order to review access, we require a perfect record of all issued certificates. We might record our signed certs into a keystore file as follows.
-```java
-$ keytool -keystore dualcontrolserver.issued.jks -importcert -alias evanx -file evanx.pem 
-Certificate was added to keystore
-```
-where this is not a truststore per se, but just a database of issued certificates. 
-
-Interestingly, in trying to avoid a truststore containing all our client certificates, we have nevertheless ended up with one! 
-
-All told, given the risk of a rogue certificate, we recommend sticking with self-signed client certificates, explicitly imported into our server truststore. Crucially, its keystore must not be used as its truststore, since the keystore naturally contains the server certificate, and so a rogue certificate can be created by signing it with the server key, e.g. using keytool -gencert, as illustrated above.
 
 <h4>DualControlConsole</h4>
 
