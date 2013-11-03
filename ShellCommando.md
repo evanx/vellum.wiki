@@ -86,7 +86,7 @@ dfh: volume
 
 Consider our first custom function, using `df`.
 
-<code language="shell">
+```shell
 command1_dfh() { # volume
   volume=$1
   df -h | grep $1
