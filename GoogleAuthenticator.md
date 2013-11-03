@@ -201,5 +201,5 @@ In an upcoming article, we'll build a sample site using a <a href="http://twitte
 
 <h4>Resources</h4>
 
-https://code.google.com/p/vellum/ - where i will collate these articles and their code - see the <a href="https://github.com/evanx/vellum/blob/master/src/vellumdemo/totp"><tt>vellumdemo.totp</tt></a> package.
+https://github.com/evanx/vellum - where i will collate these articles and their code - see the <a href="https://github.com/evanx/vellum/blob/master/src/vellumdemo/totp"><tt>vellumdemo.totp</tt></a> package.
 
