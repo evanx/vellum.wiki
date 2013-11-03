@@ -1,6 +1,4 @@
 
-March 2013
-
 <h4>Introduction</h4>
 
 In the [Password Salt](PasswordSalt) prequel, we suggested that the most secure passwords are no passwords, e.g. using Google Login, Facebook Connect, Mozilla Persona or what-have-you. Such an approach is simpler for developers and more convenient for end-users. However for internal enterprise apps, those identity services might not be suitable, so...
