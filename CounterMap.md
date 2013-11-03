@@ -144,7 +144,6 @@ public class Maps {
         }
      }
 ```
-
 <p>where we use "BWARN" instead of "WARN" to be sure we aren't picking up the natural ordering. (Yes, that was hiding a bug that bit me in the bum!)
 
 <p>After some DEBUG'ing (with the help of a lot logging), we eventually get what we would have expected...
