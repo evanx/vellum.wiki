@@ -26,7 +26,7 @@ where our compromised keystore is used sign the CSR from the rogue keystore, usi
 The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the peer's truststore. D'oh! 
 
 
-<h4>A custom trust manager to the rescue</h4>
+<h4>Custom trust manager</h4>
 
 We should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom X509TrustManager.
 ```java
