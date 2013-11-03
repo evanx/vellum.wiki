@@ -89,7 +89,7 @@ public class TimestampedDequerTest  {
 where we use a <tt>!ScheduledExecutorService</tt> to schedule a thread to regularly add records into the deque. 
 
 We check twice, just to make sure! ;) Actually we do want to make sure of the <tt>prune()</tt>'ing, following the sleep for <tt>capacityMillis</tt>.
-```java    
+```java
     private void checkConcurrently() throws Exception {
         long startMillis = System.currentTimeMillis();
         System.out.println("startMillis " + startMillis);
