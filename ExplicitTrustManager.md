@@ -1,5 +1,5 @@
 
-Say you have a customer which intends to deploy hundreds of devices that connect to our private Java server to perform online transactions. You propose client-authenticated SSL sockets. The next question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
+Say we intend to deploy hundreds of devices that connect to our private Java server to perform online transactions. We propose client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
 
 <!--break-->
 
