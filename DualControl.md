@@ -973,7 +973,7 @@ where we arbitrarily decided to delimit the two personal passwords with the vert
 
 <h4>Unit test</h4>
 
-In <a href="https://github.com/evanx/vellum/source/browse/trunk/test/dualcontrol/DualControlTest.java">DualControlTest</a>, we test DualControlManager and DualControlConsole in concert, using threads, mock consoles and what-not. This will be presented in a follow-on article, as this article is already too long.
+In <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/DualControlTest.java">DualControlTest</a>, we test DualControlManager and DualControlConsole in concert, using threads, mock consoles and what-not. This will be presented in a follow-on article, as this article is already too long.
 
 <h4>Crypto server</h4>
 
@@ -997,7 +997,7 @@ We note that we require two shared passwords (server SSL keystore/truststore and
 
 <h4>Furthermore</h4>
 
-In "Dual Control Mock Console" we will present a unit test orchestrating DualControlManager and DualControlConsole threads - preview <a href="https://github.com/evanx/vellum/source/browse/trunk/test/dualcontrol/DualControlTest.java">DualControlTest.java</a>
+In "Dual Control Mock Console" we will present a unit test orchestrating DualControlManager and DualControlConsole threads - preview <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/DualControlTest.java">DualControlTest.java</a>
 
 <img align="left" style="margin-left: 4px" src="http://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gnome-applications-office.svg/200px-Gnome-applications-office.svg.png" />
 
@@ -1009,6 +1009,6 @@ In "Dual Control Key Protection" we address increased protection against brute-f
 
 In "Dual Control Key Rotation" we'll address periodic key revision e.g. migrating from an older "dek2013" key to a new "dek2014" key.
 
-You can browse the code for this exercise at <a href="https://github.com/evanx/vellum">code.google.com/vellum</a> in <a href="https://github.com/evanx/vellum/blob/master/srcdualcontrol">src/dualcontrol</a> and <a href="https://github.com/evanx/vellum/source/browse/trunk/test/dualcontrol/">test/dualcontrol</a>.
+You can browse the code for this exercise at <a href="https://github.com/evanx/vellum">code.google.com/vellum</a> in <a href="https://github.com/evanx/vellum/blob/master/srcdualcontrol">src/dualcontrol</a> and <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/">test/dualcontrol</a>.
 
 <a href="https://twitter.com/evanxsummers" class="twitter-follow-button" data-show-count="false">@evanxsummers</a>
