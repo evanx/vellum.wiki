@@ -7,9 +7,11 @@ Say we intend to deploy hundreds of devices that connect to our private Java ser
 
 <h4>Motivation for self-signed</h4>
 
-CA-signed certificates are typically used for authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. Clearly we need a CA key specific to our server, and none other.
+CA-signed certificates are typically used for authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need a CA specific to our server, and none other.
 
-Actually we are primarily concerned with client authentication. We want to automate the deployment and enrollment of new devices, and not stop to buy a certificate for each device.
+Actually we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices. 
+
+Let's consider self-signed certificates.
 
 
 <h4>Problem with self-signed</h4>
@@ -81,12 +83,14 @@ We check that the peer key certificate is trusted, i.e. the first certificate in
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
+We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
+
 Disclaimer: This trust manager is an untested prototype and should not be used in production without much further review.
 
 
 <h4>Server key change</h4>
 
-When we discover that our server has been compromised, we must generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden.
+When we discover that our server has been compromised, we must generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
 So the best approach for a private server is to sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this exclusive CA certificate, which is offline and so cannot be compromised, except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
 ```
@@ -104,15 +108,17 @@ So in this case, we can perform a server key change, whereby our clients are una
 
 CA-signed certificates are typically used for authentication of public servers by clients' browsers. However, we are concerned with client-authenticated devices, connecting to a private server.
 
-Our server and each of its clients should exclusively trust each other, and certainly not any peer certificate issued by some public CA. 
+Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
+
+<img align="right" width='200px' src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
 We note that self-signed client certificates in a truststore are effectively CA certificates. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate.
 
-We note that a compromised client keystore can itself be used to spoof that client. Such an attack must be detected by analyzing logs for simultaneous connections from the same client from different IP addresses. However, rogue certificates can spoof any chosen certificate name, and so present a higher risk. Fortunately they are easily detectable, since they are signed by one of our trusted certificates.
-
 In order to eliminate the risk of rogue certificates, we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
-Of course, rogue certificates can be injected into a compromised truststore. However, such tampering is overt and thereby detectable.
+We note that a compromised client keystore can itself be used to spoof that client. Such an attack must be detected by analyzing logs for simultaneous connections from the same client from different IP addresses. However, rogue certificates can spoof any chosen certificate name, and so present a higher risk. Fortunately they are easily detectable, since they are signed by one of our trusted certificates.
+
+Of course rogue certificates can be injected into a compromised truststore. However, such tampering is overt and thereby detectable.
 
 When we discover that our server is compromised, naturally we must change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline server CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
