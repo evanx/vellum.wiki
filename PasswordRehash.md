@@ -170,7 +170,7 @@ The byte array will be encoded using Base64 and stored in our <tt>PASSWORD</tt> 
 
 In order to authenticate a user's password, we unpack the hash, salt and parameters, from the byte array retrieved from the database. 
 
-```java       
+```java  
     public PasswordHash(byte[] bytes) throws IOException {
         InputStream stream = new ByteArrayInputStream(bytes);
         int version = stream.read();        
