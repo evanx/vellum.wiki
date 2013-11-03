@@ -1,9 +1,9 @@
 
-March 2013 (DRAFT)
+March 2013
 
 <h4>Introduction</h4>
 
-In the [PasswordSalt Password Salt] prequel, we suggested that the most secure passwords are no passwords, e.g. using Google Login, Facebook Connect, Mozilla Persona or what-have-you. Such an approach is simpler for developers and more convenient for end-users. However for internal enterprise apps, those identity services might not be suitable, so...
+In the [Password Salt](PasswordSalt) prequel, we suggested that the most secure passwords are no passwords, e.g. using Google Login, Facebook Connect, Mozilla Persona or what-have-you. Such an approach is simpler for developers and more convenient for end-users. However for internal enterprise apps, those identity services might not be suitable, so...
 
 In said prequel, we presented an implementation using <tt>PBKDF2WithHmacSHA1</tt>, with a high number of iterations.
 
@@ -15,7 +15,7 @@ Paraphrasing an earlier 2012 version of the <a href="https://www.owasp.org/index
 
   <i>General hashing algorithms (e.g. MD5, SHA) are not recommended for password storage. Instead an algorithm specifically designed for the purpose should be used such as PBKDF2 or scrypt.</i>
 
-As presented in [PasswordSalt Password Salt], we salt, hash and match our passwords using PBKDF2 as follows.
+As presented in [Password Salt](PasswordSalt), we salt, hash and match our passwords using PBKDF2 as follows.
 
 ```java
 public class Passwords {
