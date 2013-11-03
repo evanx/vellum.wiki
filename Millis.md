@@ -15,7 +15,7 @@ public class Millis {
         return (System.currentTimeMillis() - startMillis) > millis;
     }
     ...
-}}}
+```
 
 This util class primarily deals with time <i>intervals</i>. We often express time intervals as a <tt>long</tt> value without an explicit time unit, which is then assumed to be milliseconds. Furthermore we often treat the timestamp of an event as the time interval since the Unix epoch, thanks to <tt>System.currentTimeMillis()</tt>.
 
@@ -68,7 +68,7 @@ Of course we often want to convert to and from millis.
     public static long fromDays(long days) {
         return days*24*60*60*1000;
     }
-}}}
+```
 
 Not exactly rocket science - but when rocket scientists get these wrong, their rockets tend to explode.
 
@@ -77,7 +77,7 @@ Actually the above type of interval conversions are comprehensively and beautifu
     public static long fromDays(long days) {
         return TimeUnit.DAYS.toMillis(days);
     }
-}}}
+```
 
 <h4>Format</h4>
 
@@ -91,7 +91,7 @@ We roll in a format method.
         long millisecond = millis % Millis.fromSeconds(1);
         return String.format("%02d:%02d:%02d,%03d", hour, minute, second, millisecond);        
     }
-}}}
+```
 where this is used for logging and stuff, just to make <tt>millis</tt> time intervals more readable.
 
 Let's test. 
@@ -105,7 +105,7 @@ public class MillisTest {
         Assert.assertEquals(Millis.format(60888), "00:01:00,888");
         Assert.assertEquals(Millis.format(3600999), "01:00:00,999");
     }    
-}}}
+```
 But now let's do the wrong thing. 
 ```java
     @Test
@@ -114,13 +114,13 @@ But now let's do the wrong thing.
         System.out.println(new SimpleDateFormat("HH:mm:ss").format(new Date(System.currentTimeMillis())));
         System.out.println(Millis.format(System.currentTimeMillis() % Millis.fromDays(1)));
     }    
-}}}
+```
 We see the folly of using <tt>SimpleDateFormat</tt> and pretending that a time interval is a time of day, on the day of the Epoch. When using <tt>Date</tt> you're putting your clock on the block. 
 ```java
 02:00:00
 22:43:50
 20:43:50,437
-}}}
+```
 where my default time zone seems to be 2 hours ahead of Greenwich.
 
 Recall that at the moment of time on Earth that the Unix epoch happened way back around <tt>1970-01-01</tt>, actually the time was <tt>00:00:00</tt> only up there in Greenwich. So for most of us, our clocks where not <tt>00:00:00</tt> at the time of the Epoch. Gutting. In fact for a good deal of us, it wasn't even 1970 yet - it was still 1969 - yeah baby!
@@ -150,7 +150,7 @@ We implement some parsing.
         }  
         throw new ParseRuntimeException(string);
     }    
-}}}
+```
 The test case below illustrates the functionality of this method.
 ```java
     @Test
@@ -161,11 +161,11 @@ The test case below illustrates the functionality of this method.
         Assert.assertEquals(Millis.parse("60m"), Millis.parse("1h"));
         Assert.assertEquals(Millis.parse("24h"), Millis.parse("1d"));
     }
-}}}
+```
 So this is used for configuration settings of time intervals e.g. in our app's <tt>context.xml</tt>.
 ```java
   <parameter name="interval" value="45s"/>
-}}}
+```
 
 <h4>Conclusion</h4>
 
