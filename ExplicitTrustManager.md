@@ -108,9 +108,9 @@ So in this case, we can perform a server key change, whereby our clients are una
 
 CA-signed certificates are typically used for authentication of public servers by clients' browsers. However, we are concerned with client-authenticated devices, connecting to a private server.
 
-Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
+<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
-<img align="right" width='200px' src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
+Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
 
 We note that self-signed client certificates in a truststore are effectively CA certificates. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate.
 
@@ -122,6 +122,7 @@ Of course rogue certificates can be injected into a compromised truststore. Howe
 
 When we discover that our server is compromised, naturally we must change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline server CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
+<img align="left" style="margin-left: 4px" src="http://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gnome-applications-office.svg/200px-Gnome-applications-office.svg.png" />
 
 <h4>Moreover</h4>
 
