@@ -15,3 +15,4 @@ See the [Enigma Posts](wiki/EnigmaPosts) page.
 This is a series of tips and trips for shell scripts.
 
 See the [Bin Bash](wiki/BinBash) page.
+
