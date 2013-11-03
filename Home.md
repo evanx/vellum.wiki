@@ -1,5 +1,5 @@
 
-Latest article: Local CA [wiki](LocalCa), [src/localca](https://github.com/evanx/vellum/blob/master/src/localca), [test/localca](https://github.com/evanx/vellum/blob/master/test/localca)
+Latest draft: Local CA [wiki](LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
 
 The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
@@ -7,12 +7,12 @@ The following series are published on [java.net/blogs/evanx](https://www.java.ne
 
 The 2013 trilogy in a few parts, started in 2012. 
 
-See the [Enigma Posts](EnigmaPosts) page.
+See the [Enigma Posts](wiki/EnigmaPosts) page.
 
 
 ### Bin Bash
 
 This is a series of tips and trips for shell scripts.
 
-See the [Bin Bash](BinBash) page.
+See the [Bin Bash](wiki/BinBash) page.
 
