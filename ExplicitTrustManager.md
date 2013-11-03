@@ -17,7 +17,7 @@ Actually we are primarily concerned with client authentication. We want to autom
 Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
 ```java
 $ keytool -keystore keystore.jks -alias mykey -gencert -infile rogue.csr -dname "CN=client" \
-    -validity 365 -rfc -outfile rogue.signed.pem \
+    -validity 365 -rfc -outfile rogue.signed.pem
 ```
 where our compromised keystore is used sign the CSR from the rogue keystore, using Java7's keytool -gencert.
 
@@ -81,9 +81,7 @@ We check that the peer key certificate is trusted, i.e. the first certificate in
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
-<h5>Disclaimer</h5>
-
-This trust manager is an untested prototype and should not be used in production without much further review.
+Disclaimer: This trust manager is an untested prototype and should not be used in production without much further review.
 
 
 <h4>Server key change</h4>
