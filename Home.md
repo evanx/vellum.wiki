@@ -9,7 +9,7 @@ The 2013 trilogy in a few parts, started in 2012.
 
 See the [Enigma Posts](wiki/EnigmaPosts) page.
 
-### Timestamped: a trilogy in a few parts
+### Timestamped
 
 The 2012 trilogy in a few parts, to be continued in 2014.
 
