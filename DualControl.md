@@ -1,8 +1,10 @@
 Labels: Dual Control, Split Knowledge, Key Management, Encryption, PAN, PCI, keytool, Java
 
+
 <h1>Dual Control Key Management</h1>
 
 We hereby start the new 2013 "Dual Control" quadrilogy, part of the <a href="https://github.com/evanx/vellum/wiki/EnigmaPosts">Enigma Posts</a>.
+
 
 <h4>Problem overview</h4>
 
@@ -23,6 +25,7 @@ Furthermore, PCI DSS decrees that manual key management requires "split knowledg
 
 The glaring problem is that sysadmins are a single person, with god-like access to all our data, and de facto custodian of the proverbial keys to the kindgom. <i>Consequently sysadmins have root access ;)</i>
 
+
 <h4>Solution overview</h4>
 
 We'll store our key in a standard <a href="http://www.docjar.com/html/api/com/sun/crypto/provider/JceKeyStore.java.html">JceKeyStore</a>, whose <a href="http://www.docjar.com/html/api/com/sun/crypto/provider/KeyProtector.java.html">KeyProtector</a> uses a <a href="http://www.docjar.com/html/api/com/sun/crypto/provider/PBEWithMD5AndTripleDESCipher.java.html">Triple DES cipher</a> for password-based encryption of the key.
@@ -32,6 +35,7 @@ We'll split the knowledge of the key-protection password between two custodians,
 We propose enrolling at least three custodians, so that if one is unavailable, we're still good to go with two others. For each duo, we'll store a copy of the key protected by the concatenation of their two personal passwords. 
 
 Since the split password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere.
+
 
 <h4>DualControlGenSecKey demo</h4>
 
@@ -48,7 +52,6 @@ $ java -Ddualcontrol.submissions=3 -Ddualcontrol.minPassphraseLength=8 \
 Enter passphrase for dualcontrol.ssl:
 Enter passphrase for keystore for new key dek2013: 
 ```
-
 where we have requested a new 256bit AES secret key, aliased as dek2013.
 
 Note that the -Ddualcontrol.ssl.keyStore property is the location of the "private keystore" for SSL. This contains the <i>private</i> key and its public certificate for RSA assymmetric encryption to establish an SSL connection. This should not be confused with our "secret keystore" which contains an AES or DESede <i>secret</i> key for symmetric encryption of our data.
@@ -68,7 +71,6 @@ INFO [DualControlGenSecKey] alias: dek2013-brent-evanx
 INFO [DualControlGenSecKey] alias: dek2013-brent-henty
 INFO [DualControlGenSecKey] alias: dek2013-evanx-henty
 ```
-
 where DualControlManager does the leg work of receiving passwords from custodians.
 
 For this demo, three custodians submit their passwords via SSL sockets, using DualControlConsole as shown below, where they are identified as evanx, henty and brent by their SSL client certificate's common name (CN).
@@ -99,6 +101,7 @@ dek2013-evanx-henty, 27 Sep 2013, SecretKeyEntry,
 ```
 
 Actually these three keys are one and the same! However each copy has a different "split password," which is a combination of a pair of personal passwords. Consequently the key password is known to no single person. The keystore password is shared, but that's just extra.
+
 
 <h4>DualControlGenSecKey implementation</h4>
 
@@ -135,7 +138,6 @@ We initialise the instance with an SSLContext as follows.
         sslContext = SSLContexts.create(true, "dualcontrol.ssl", props, console);
     }
 ```
-
 where we'll see further below that SSLContexts uses a keystore and truststore configured by properties e.g. dualcontrol.ssl.keyStore and dualcontrol.ssl.trustStore. These SSL keystores should not be confused with the keystore for our new secret key which we are generating.
 
 Our main() method below passes System properties i.e. -D options, and the System console.
@@ -248,6 +250,7 @@ Note that the key passwords are concatenations of personal passwords, where we a
 ```
 which invokes KeyStore.getEntry().
 
+
 <h4>SSLContexts</h4>
 
 Similarly to the standard -Dnet.javax.ssl.keyStore <i>et al</i> command-line options used to specify the default keystore and truststore for SSL sockets, and in order to avoid any potential conflict with those, we use -Ddualcontrol.ssl.keyStore <i>et al</i>. These properties are used to create an SSLContext as follows.
@@ -301,9 +304,9 @@ Ordinarily we create the SSLContext as follows.
 
 <h4>ExplicitTrustManager</h4>
 
-Self-signed peer certificates in a truststore are indistinguishable from CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the truststore. If we are compromised, at least we should have measures in place to hamper attacks and reduce their stealth.
+Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the truststore. If we are compromised, at least we should have measures in place to hamper attacks and reduce their stealth.
 
-Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. So we implement a custom X509TrustManager.
+Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom X509TrustManager.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
@@ -337,7 +340,7 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
         checkTrusted(chain);
     }    
 ```
-We check that the peer certificate chain is trusted, as follows.
+We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
 ```java
     private void checkTrusted(X509Certificate[] chain) 
             throws CertificateException {
@@ -435,7 +438,6 @@ public class DualControlConsole {
     ...
 }
 ```
-
 where we create an SSLContext from the provided properties, which must specify the requisite keystore and truststore. (Later we'll see that our unit test provides an SSLContext from KeyStore's which it creates programmatically.)
 
 We submit the password via SSL in the call() method below.
@@ -478,7 +480,6 @@ We submit the password via SSL in the call() method below.
         socket.close();
     }
 ```
-
 where if the re-entered password does not match, we politely send an empty password to the server, which indicates an aborted attempt. Similarly, if the server rejects our connection, it will politely send us an empty purpose, so that we can abort gracefully.
 
 Note that have hard-coded the host to localhost to enforce ssh port forwarding for remote access i.e. SSL over ssh :)
@@ -502,6 +503,7 @@ you have" as long as it is unique.</i>
 </blockquote>
 
 A further challenge is that the existence of a password which protects an ssh or SSL key, cannot be verified by the server. So at least we double up to mitigate this ;)
+
 
 <h4>Password complexity vs length</h4>
 
@@ -559,6 +561,7 @@ Incidently, when we are submitting existing passwords using DualControlConsole t
 
 We note that PCI DSS mandates that passwords be changed every 90 days. However, we hope that this applies to remote access passwords, and not to key-protection passwords. We might argue that key-protection passwords are key-encryption keys, and not remote access credentials per se, even when they protect remote access keys. Actually we argue the opposite in favour of multi-factor authentication, so it depends on the context ;)
 
+
 <h4>Brutish Key Protector</h4>
 
 Our keystore is unfortunately forever vulnerable to theft and/or brute-force attacks. Even when we have deleted it, someone else might have ill-gotten it earlier. On the upside, we might assume that after say 30 years the data is no longer of any value to anyone.
@@ -592,6 +595,7 @@ Considering that the most common 100 words make up a half of all written materia
 Note that our mandatory minimums apply to each custodian's passphrase, to protect against a rogue custodian perpetrating the brute-force attack on the other half of the split password.
 
 A follow-up article will discuss this further, and conclude that we might want an even stronger KeyStore implementation than JCEKS, in particular with a stronger KeyProtector using PBKDF2 or even scrypt. Then we would specify huge number of iterations e.g. 500k, so that it takes a few seconds to load the key. That is still a tolerable startup delay in our production environment, but would thwart brute-force attacks.
+
 
 <h4>DualControlDemoApp</h4>
 
@@ -650,6 +654,7 @@ INFO [DualControlDemoApp] loaded key dek2013: alg AES
 ```
 where it accepts submissions from evanx and henty courtesy of DualControlManager, and can then load the key.
 
+
 <h4>DualControlSessions</h4>
 
 Our demo app above invokes the loadKey() method below to do the legwork. 
@@ -672,7 +677,6 @@ public class DualControlSessions {
     }
 }
 ```
-
 where we read the dual info using DualControlManager, which opens an SSLServerSocket and waits for split password submissions from any two custodians.
 
 Note that we append the dual alias e.g. so that dek2013 becomes dek2013-evanx-henty, and get that copy of the key from the keystore.
@@ -689,10 +693,10 @@ We instantiate, initialise and call DualControlManager as follows.
         return manager.getDualMap().entrySet().iterator().next();
     }   
 ```
-
 where we read the first entry in dualMap. Actually this is the only entry in the map since we have required only two submissions.
 
 Note that we are accepting custodians' existing passwords to load the key, and so we don't verify their complexity as we would for DualControlGenSecKey.
+
 
 <h4>Remote keystore</h4>
 
@@ -726,7 +730,6 @@ public class DualControlKeyStores {
         return keyStore;
     }
 ```
-
 where if the keystore location is formatted as host:port, then we open an SSLSocket from which to read a remote keystore file. 
 
 Note that we use the properties fileclient.ssl.keyStore <i>et al</i> for SSLContexts to configure this client SSL connection.
@@ -763,8 +766,8 @@ public class FileServer {
     }    
 }
 ```
-
 where we create an SSLServerSocket requiring client authentication, and write out the keystore file to client connections from allowed remote hosts.
+
 
 <h4>DualControlManager</h4>
 
@@ -790,7 +793,6 @@ public class DualControlManager {
     ...
 }
 ```
-
 where we specify the required number of password submissions for some purpose e.g. the generate a key or load a key, and provide an SSLContext for the SSLServerSocket.
 
 Our app calls DualControlManager to accept submissions via an SSLServerSocket as follows.
@@ -814,7 +816,6 @@ Our app calls DualControlManager to accept submissions via an SSLServerSocket as
         buildDualMap();
     }
 ```
-
 where we create a client-authenticated SSL server socket.
 
 Note that we have hard-wired the SSLServerSocket to localhost. Therefore DualControlConsole must be invoked either in a local ssh session, or a remote session using ssh port forwarding.
@@ -838,7 +839,6 @@ Note that we have hard-wired the SSLServerSocket to localhost. Therefore DualCon
 ```
 
 where we accumulate the required number of submissions in a loop, handing each socket connection as follows.
-
 ```java
     private void read(SSLSocket socket) throws Exception {
         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
@@ -886,11 +886,9 @@ DualControlGenSecKey will require DualControlManager to verify the length and co
         return responseMessage;
     }
 ```
-
 where an empty passhrase is sent by DualControlConsole to abort if re-entered passphrase doesn't match, and we'll let the custodian retry in that case. 
 
 Finally, we compose a map of dual aliases and split passwords as follows.
-
 ```java
     private void buildDualMap() {
         for (String name : submissions.keySet()) {
@@ -909,7 +907,6 @@ Finally, we compose a map of dual aliases and split passwords as follows.
         }
     }
 ```
-
 where the compareTo() in the nested loop above ensures that we exclude tehe alphabetically-challenged evanx-brent in favour of brent-evanx, and the likes of evanx-evanx, which is just silly.
 
 Incidently, we combine the split passwords by simply concatenating them.
@@ -927,12 +924,13 @@ Incidently, we combine the split passwords by simply concatenating them.
         return splitPassword;
     }
 ```
-
 where we arbitrarily decided to delimit the two personal passwords with the vertical bar character.
+
 
 <h4>Unit test</h4>
 
 In <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/DualControlTest.java">DualControlTest</a>, we test DualControlManager and DualControlConsole in concert, using threads, mock consoles and what-not. This will be presented in a follow-on article, as this article is already too long.
+
 
 <h4>Crypto server</h4>
 
@@ -941,6 +939,7 @@ We might wish to create a central crypto server which is dual-controlled, rather
 <img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
 We'll implement the crypto server in a subsequent article. <i>Then we can say, "Dual control? We have an app for that." ;)</i>
+
 
 <h4>Conclusion</h4>
 
@@ -953,6 +952,7 @@ We introduce our DualControlGenSecKey utility for generating a new secret key. W
 We propose keeping at least three copies of the same key, but where each copy is password-protected by a different duo of custodians. Then when any one custodian is on vacation or otherwise indisposed, the other two custodians can restart our app.
 
 We note that we require two shared passwords (server SSL keystore/truststore and secret keystore), and as well two private passwords per custodian (client SSL keystore/truststore and secret key split password), and thereby hopefully keep our secret key, erm, secret.
+
 
 <h4>Furthermore</h4>
 
