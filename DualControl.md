@@ -71,7 +71,7 @@ INFO [DualControlGenSecKey] alias: dek2013-evanx-henty
 
 where DualControlManager does the leg work of receiving passwords from custodians.
 
-For this demo, three custodians submit their passwords via SSL sockets, using DualControlConsole as shown below, where they are identified as evanx, henty and brent by their SSL client certs' CN field.
+For this demo, three custodians submit their passwords via SSL sockets, using DualControlConsole as shown below, where they are identified as evanx, henty and brent by their SSL client certificate's common name (CN).
 
 ```java
 evanx$ java -Ddualcontrol.ssl.keyStore=keystores/evanx.jks dualcontrol.DualControlConsole
@@ -268,10 +268,12 @@ public class SSLContexts {
         }
         String trustStoreLocation = props.getString(sslPrefix + ".trustStore", 
                 keyStoreLocation);
-        if (strict && keyStoreLocation.equals(trustStoreLocation)) {
+        if (keyStoreLocation.equals(trustStoreLocation)) {
             throw new KeyStoreException("Require separate truststore");
         }
-        SSLContext sslContext = create(keyStoreLocation, pass, trustStoreLocation);
+        KeyStore keyStore = KeyStores.loadKeyStore("JKS", keyStoreLocation, pass);
+        KeyStore trustStore = KeyStores.loadKeyStore("JKS", trustStoreLocation, pass);
+        SSLContext sslContext = create(keyStore, pass, createTrustManager(trustStore));
         Arrays.fill(pass, (char) 0);
         return sslContext;
     }
@@ -280,9 +282,7 @@ public class SSLContexts {
 ```
 where we reuse the same password for the SSL keystore, its private key, and the truststore. This password can specified on the command-line e.g. for automated test scripts, but otherwise we prompt for the SSL keystore password to be entered on the console. Moreover, we have introduced a MockableConsole for the benefit of automated unit testing.
 
-Note that the truststore is defaulted to the specified private keystore. This is OK for self-signed client certificates. When using signed certificates, naturally our keystore contains the root CA certficate. However, this cannot be in our truststore, otherwise we trust any cert signed by that CA.
-
-The server SSLContext must have a separate truststore, especially when using self-signed certificates. Otherwise a rogue client certificate can be created by signing it with the server certificate.
+Note that we forbid misusing the keystore as the truststore. The key certificate is naturally in the keystore, but actually is not a trusted certificate for peer connections. This thwarts an attack where our keystore is abused as a peer keystore, or is used to sign a rogue peer certificate. Thereby, rogue connections would be possible without tampering with our truststore.
 
 Ordinarily we create the SSLContext as follows.
 ```java
@@ -304,7 +304,7 @@ Ordinarily we create the SSLContext as follows.
 Self-signed peer certificates in a truststore are indistinguishable from CA certiticates. 
 Consequently, rogue certificates can be issued using the keystore of the trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate.
 
-Therefore in order to use self-signed certificates safely, we use a custom X509TrustManager which accepts certificates that are explicitly imported into our truststore, irrespective of their certificate chain. 
+Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. So we implement a custom X509TrustManager.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
@@ -342,7 +342,7 @@ We check that the peer certificate chain is trusted, as follows.
 ```java
     private void checkTrusted(X509Certificate[] chain) 
             throws CertificateException {
-        if (chain.length != 1) {
+        if (chain.length == 0) {
             throw new CertificateException("Invalid cert chain length");
         }
         X509Certificate trustedCertificate = certificateMap.get(
@@ -357,7 +357,7 @@ We check that the peer certificate chain is trusted, as follows.
         trustedCertificate.checkValidity();
     }
 ```
-where we only accept self-sign certificates that are contained in our truststore. We lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate to the trusted certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
+where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
 
 <h4>keytool</h4>
@@ -866,7 +866,7 @@ where we accumulate the required number of submissions in a loop, handing each s
     }
 ```
 
-where the custodian's username is determined from their SSL cert, in particular the CN field.
+where the custodian's username is determined from their SSL certificate, in particular the CN field.
 
 DualControlGenSecKey will require DualControlManager to verify the length and complexity of new passphrases, but otherwise we'll set verifyPassphrase to false e.g. for existing passphrases as required to load the key into our app.
 
