@@ -122,12 +122,11 @@ Of course rogue certificates can be injected into a compromised truststore. Howe
 
 When we discover that our server is compromised, naturally we must change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline server CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
-<img align="left" width='100px' style="margin-left: 4px" src="http://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gnome-applications-office.svg/200px-Gnome-applications-office.svg.png" />
-
 <h4>Moreover</h4>
 
 In an upcoming article, we'll introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
 
+<img align="left" width='100px' style="margin-left: 4px" src="http://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gnome-applications-office.svg/200px-Gnome-applications-office.svg.png" />
 
 <h4>Resources</h4>
 
