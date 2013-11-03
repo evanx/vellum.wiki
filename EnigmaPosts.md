@@ -6,7 +6,7 @@ These articles are drafted here, published on my blog, [java.net/blogs/evanx](ht
 [Google Authenticator](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled) (November 2012) [wiki](GoogleAuthenticator), [blog](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled)
 
 
-## Password Salt trilogy
+#### Password Salt trilogy
 
 [Password Salt](PasswordSalt) (January 2013) [wiki](PasswordSalt), [blog](https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt)
 
