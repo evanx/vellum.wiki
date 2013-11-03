@@ -5,13 +5,11 @@ Say we intend to deploy hundreds of devices that connect to our private Java ser
 
 <img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
-<h4>Motivation for self-signed</h4>
+<h4>CA-signed vs self-signed</h4>
 
 CA-signed certificates are typically used for authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need a CA specific to our server, and none other.
 
-Actually we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices. 
-
-Let's consider self-signed certificates.
+Actually we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices. We wish to determine to efficacy of self-signed certificates for client devices.
 
 
 <h4>Problem with self-signed</h4>
