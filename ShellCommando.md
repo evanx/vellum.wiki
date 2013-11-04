@@ -14,7 +14,7 @@ So we introduce an approach for dynamically invoking parameterized functions in 
 
 The following is a basic template, with one custom command for illustration, namely `command1_dfh`.
 
-```shell
+```
 #!/bin/bash
 
 set -o nounset
