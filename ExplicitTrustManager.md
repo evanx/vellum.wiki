@@ -83,7 +83,7 @@ where we where lookup the trusted certificate with the same common name as the p
 
 We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
 
-Disclaimer: This trust manager is an untested prototype and should not be used in production without much further review.
+Disclaimer: This trust manager is an untested prototype and should not be used in production without further review.
 
 
 <h4>Server key change</h4>
@@ -100,6 +100,7 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
 ```
 
 So in this case, we can perform a server key change, whereby our clients are unaffected.
+
 
 <h4>Conclusion</h4>
 
