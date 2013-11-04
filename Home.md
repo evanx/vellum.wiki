@@ -1,9 +1,4 @@
 
-Latest draft: [ExplicitTrustManager](wiki/ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
-
-Draft: [Local CA](wiki/LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
-
-Draft: [Dual Control](wiki/DualControl), [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
 
 The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
@@ -13,3 +8,10 @@ The following series are published on [java.net/blogs/evanx](https://www.java.ne
 
 [Bin Bash](wiki/BinBash) - Tips and trips for shell scripts.
 
+#### Drafts
+
+Latest draft: [ExplicitTrustManager](wiki/ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+
+Draft: [Local CA](wiki/LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+
+Draft: [Dual Control](wiki/DualControl), [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
