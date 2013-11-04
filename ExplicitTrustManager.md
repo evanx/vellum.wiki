@@ -26,7 +26,7 @@ The rogue certificate is trusted by virtue of being signed by a trusted certific
 
 <h4>Custom trust manager</h4>
 
-We should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom X509TrustManager.
+We should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
