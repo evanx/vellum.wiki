@@ -21,7 +21,7 @@ $ keytool -keystore keystore.jks -alias mykey -gencert -infile rogue.csr -dname 
 ```
 where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's `keytool -gencert`. (Alternatively, we could use `openssl`.)
 
-The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables a spoofing attack without tampering with the peer's truststore.
+The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack vector which overcomes the peer's truststore.
 
 
 <h4>Custom trust manager</h4>
