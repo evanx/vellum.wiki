@@ -101,12 +101,11 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
 
 So in this case, we can perform a server key change, whereby our clients are unaffected.
 
+<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
 <h4>Conclusion</h4>
 
 CA-signed certificates are typically used for authentication of public servers by clients' browsers. However, we are concerned with client-authenticated devices, connecting to a private server. Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
-
-<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
 We note that self-signed client certificates in a truststore are effectively CA certificates. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
