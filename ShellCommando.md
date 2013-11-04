@@ -204,7 +204,7 @@ Furthermore this allows us to "overload" functions, according to the number of a
 ## Sneak preview
 
 In an upcoming article, we'll use the above approach for LSI MegaRAID commands as follows.
-```
+```shell
 $ sh scripts/megaraid.sh 
 commands:
 alarmDsply: 
@@ -234,7 +234,7 @@ state_notify: ld
 
 where for example the `pdInfo` function with 1 argument is implemented as follows.
 
-```
+```shell
 enclosure=14 
 
 command1_pdInfo() { # slot
@@ -246,7 +246,7 @@ where our script contains some context for our environment e.g. the enclosure nu
 
 Actually, we can implement context based on the hostname, as follows.
 
-```
+```shell
 context_beethoven() {
   enclosure=14 
 }
@@ -256,7 +256,7 @@ context_`hostname -s`
 
 Naturally this could be explicitly implemented using `if-elif` constructs, but nevertheless the above dynamic invocation approach is quite neat.
 
-```
+```shell
 $ ./megaraid.sh pdInfo 5 | grep Error
 Media Error Count: 0
 Other Error Count: 0
