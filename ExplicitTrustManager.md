@@ -90,7 +90,7 @@ Disclaimer: This trust manager is an untested prototype and should not be used i
 
 When we discover that our server has been compromised, we must generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
-So the best approach for a private server is to sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this exclusive CA certificate, which is offline and so cannot be compromised, except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
+So the best approach for a private server is to sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
 ```java
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
