@@ -1,5 +1,9 @@
 
-Latest draft: Local CA [wiki](LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+Latest draft: ExplicitTrustManager [wiki](wiki/ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+
+Draft: Local CA [wiki](wiki/LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+
+Draft: Dual Control [wiki](wiki/DualControl), [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
 
 The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
