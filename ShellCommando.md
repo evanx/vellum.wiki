@@ -14,39 +14,37 @@ So we introduce an approach for dynamically invoking parameterized functions in 
 
 The following is a basic template, with one custom command for illustration, namely `command1_dfh`.
 
-```
-#!/bin/bash
+    #!/bin/bash
+    
+    set -o nounset
+    
+    command1_dfh() { # volume
+      volume=$1
+      df -h | grep $1
+    }
+    
+    command0_help() {
+      echo "The following commands with required arguments, are available:" 
+      cat $0 | grep '^command[0-9]_.*#' | sed 's/^command\([0-9]\)_\(.*\)() { #\(.*\)/\2:\3/' | sort
+    }
+    
+    command0_default() {
+      echo "Sorry but the default invocation of this script has no functionality yet."
+      command0_help
+    }
+    
+    invoke() {
+      if [ $# -gt 0 ]
+      then
+        command=$1
+        shift
+      else
+        command=default
+      fi
+      command$#_$command $@
+    }
 
-set -o nounset
-
-command1_dfh() { # volume
-  volume=$1
-  df -h | grep $1
-}
-
-command0_help() {
-  echo "The following commands with required arguments, are available:" 
-  cat $0 | grep '^command[0-9]_.*#' | sed 's/^command\([0-9]\)_\(.*\)() { #\(.*\)/\2:\3/' | sort
-}
-
-command0_default() {
-  echo "Sorry but the default invocation of this script has no functionality yet."
-  command0_help
-}
-
-invoke() {
-  if [ $# -gt 0 ]
-  then
-    command=$1
-    shift
-  else
-    command=default
-  fi
-  command$#_$command $@
-}
-
-invoke $@
-```
+    invoke $@
 
 Firstly, we always set the bash option `nounset` so that if our script encounters an unset variable, this is treated as an inherently unsafe bug, and the script will abort.
 
