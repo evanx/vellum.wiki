@@ -15,6 +15,6 @@ Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellum/
 
 #### Unpublished drafts
 
-[Local CA](wiki/LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
-
-[Dual Control](wiki/DualControl), [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
+* Latest draft: [ExplicitTrustManager](wiki/ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+* [Local CA](wiki/LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+* [Dual Control](wiki/DualControl), [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
