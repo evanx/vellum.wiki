@@ -101,11 +101,11 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
 
 So in this case, we can perform a server key change, whereby our clients are unaffected.
 
-<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
-
 <h4>Conclusion</h4>
 
 CA-signed certificates are typically used for authentication of public servers by clients' browsers. However, we are concerned with client-authenticated devices, connecting to a private server. Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
+
+<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
 We note that self-signed client certificates in a truststore are effectively CA certificates. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
@@ -115,16 +115,15 @@ When we discover that our server is compromised, naturally we must change our se
 
 We consider that a rogue certificate can be injected into a compromised truststore. However, such tampering is overt and thereby detectable.
 
-<img align="left" width='200px' style="margin-left: 4px" src="http://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gnome-applications-office.svg/200px-Gnome-applications-office.svg.png" />
 
 <h4>Moreover</h4>
 
 In an upcoming article, we'll introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
 
+
 <h4>Resources</h4>
 
 You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a>.
-
 
 <h4>Other reading</h4>
 
