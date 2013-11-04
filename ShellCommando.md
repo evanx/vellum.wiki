@@ -1,4 +1,3 @@
-
 This article is the first installment of the [Bin Bash](BinBash) series :) 
 
 ## Introduction
@@ -26,8 +25,8 @@ command1_dfh() { # volume
 }
 
 command0_help() {
-  echo "The following commands are available:" 
-  cat $0 | grep '^command[0-9]_' | sed 's/^command\([0-9]\)_\(.*\)() { #\(.*\)/\2:\3/' | sort
+  echo "The following commands with required arguments, are available:" 
+  cat $0 | grep '^command[0-9]_.*#' | sed 's/^command\([0-9]\)_\(.*\)() { #\(.*\)/\2:\3/' | sort
 }
 
 command0_default() {
