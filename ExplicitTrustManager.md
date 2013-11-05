@@ -105,17 +105,17 @@ In this case, we can perform a server key change whereby our clients are unaffec
 
 <h4>Conclusion</h4>
 
-CA-signed certificates are typically used for authentication of public servers by any browser. However, we are concerned with client-authenticated devices, connecting to a private server. Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
+CA-signed certificates are typically used for the authentication of public servers by any browser. However, we are concerned with client-authenticated devices, connecting to a private server. Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
 
-We note that self-signed client certificates in a truststore are effectively CA certificates. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
+We note that a self-signed client certificate in a truststore is effectively a CA certificate. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
 <img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
-We note that a compromised client keystore can itself be used to spoof that client. Such an attack must be detected by analyzing logs for simultaneous connections, ostensibly from the same client, but from an alternate IP address. We note that rogue certificates can spoof any chosen certificate name, and so present a higher risk. Fortunately they are easily detectable, since they are signed by one of our trusted certificates.
+We note that a compromised client keystore can itself be used to spoof that client. Such an attack can be detected by analyzing logs for simultaneous connections, ostensibly from the same client, but from an alternate IP address. We note that rogue certificates can spoof any chosen certificate name, and so present a higher risk. Fortunately they are easily detectable, since they are signed by one of our trusted certificates.
 
-We also consider an attack where a rogue certificate is injected into a compromised truststore. We note that such tampering is overt and thereby detectable.
+We consider an attack whereby a rogue certificate is injected into our server truststore. Such tampering is overt, and detectable by monitoring our truststore.
 
-When we discover that our server is compromised, we must of course change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline server CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
+When we discover that our server is compromised, we must of course change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
 
 <h4>Moreover</h4>
@@ -125,7 +125,7 @@ In an upcoming article, we'll introduce a trust manager to automate certificate 
 
 <h4>Resources</h4>
 
-You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a>.
+<a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a> - see <a href="https://github.com/evanx/vellum/blob/master/src/localca/ExplicitTrustManager.java">ExplicitTrustManager.java</a>.
 
 
 <h4>Other reading</h4>
