@@ -16,7 +16,7 @@ Actually we are primarily concerned with client authentication. Moreover, we wan
 <h4>Rogue certificates</h4>
 
 Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
-```java
+```shell
 $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=client"
 ```
@@ -92,7 +92,7 @@ Disclaimer: This trust manager is an untested prototype and should not be used i
 When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
 We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
-```java
+```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
     -ext BasicConstraints:critical=ca:false,pathlen:0 \
