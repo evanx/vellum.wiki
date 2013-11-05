@@ -109,7 +109,7 @@ CA-signed certificates are typically used for the authentication of public serve
 
 We note that a self-signed client certificate in a truststore is effectively a CA certificate. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
-<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
+<img align="left" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
 We note that a compromised client keystore can itself be used to spoof that client. Such an attack can be detected by analyzing logs for simultaneous connections, ostensibly from the same client, but from an alternate IP address. We note that rogue certificates can spoof any chosen certificate name, and so present a higher risk. Fortunately they are easily detectable, since they are signed by one of our trusted certificates.
 
