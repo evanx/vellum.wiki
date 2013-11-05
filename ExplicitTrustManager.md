@@ -22,12 +22,12 @@ $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
 ```
 where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl</tt>.)
 
-The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack vector which overcomes the peer's truststore.
+The rogue certificate is trusted by virtue of being signed by a trusted certificate.
 
 
 <h4>Custom trust manager</h4>
 
-We should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
+So we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
@@ -80,18 +80,18 @@ We check that the peer key certificate is trusted, i.e. the first certificate in
         trustedCertificate.checkValidity();
     }
 ```
-where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
+where we lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This prevents a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> using a rogue certificate with the same common name.
 
 We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
 
-Disclaimer: This trust manager is an untested prototype and should not be used in production without further review.
+Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
 
 
 <h4>Server key change</h4>
 
-When we discover that our server has been compromised, we must generate a new server key. In this event, we must update each client's truststore accordingly, which might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
+When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
-So the best approach for a private server is to sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
+We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
 ```java
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
@@ -100,7 +100,7 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
     -ext ExtendedKeyUsage:critical=serverAuth
 ```
 
-So in this case, we can perform a server key change, whereby our clients are unaffected.
+In this case, we can perform a server key change whereby our clients are unaffected.
 
 
 <h4>Conclusion</h4>
