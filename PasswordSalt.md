@@ -1,6 +1,4 @@
 
-This provides a long overdue update to "Password Hash" from the Enigma Prequels (2007), where that article neglected to add salt, which is embarassing for whoever wrote that article... which was unfortunately me.
-
 We know that passwords should be hashed, and hear they should be salted.
 
 <img align=left style="margin-right: 4px" src='http://www.jroller.com/evanx/resource/salt-spoon-250-border.jpg'>
@@ -268,4 +266,3 @@ Finally, in "Password Cipher," we'll encrypt the password salt in our database, 
 
 https://github.com/evanx/vellum - where i will collate these articles and their code - e.g. see <a href="https://github.com/evanx/vellum/blob/master/src/vellum/crypto/Passwords.java"><tt>Passwords</tt></a>.
 
-<p align="right" style="margin-right: 4px" src="http://www.jroller.com/evanx/resource/wooden-shield.png" />

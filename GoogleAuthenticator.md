@@ -196,6 +196,8 @@ We hash the number of 30s time intervals since the epoch with a secret using the
 
 <h4>Coming up</h4>
 
+We should investigate the counter-based <a href="http://en.wikipedia.org/wiki/HOTP">HOTP</a>, since we might be missing a trick there?!
+
 In an upcoming article, we'll build a sample site using a <a href="http://twitter.github.com/bootstrap/getting-started.html#examples">Twitter Bootstrap</a> template, enabling "Login with Google" via that <a href="https://developers.google.com/accounts/docs/OAuth2">OAuth 2.0 API</a>, in addition to the usual <a href="https://github.com/evanx/vellum/blob/master/src/vellum/util/Passwords.java">hashed and salted password</a>, and of course this T-OTP with Google Authenticator.
 
 
