@@ -142,7 +142,7 @@ where this is just help for the usage of same command with arguments :)
 
 As an example, let's implement a new command to print yesterday's date in our preferred format. 
 
-```
+```shell
 command0_yesterday() { # print yesterday's date in YYYY-MM-DD format
   date -d 'yesterday' +'%Y-%m-%d'
 }
@@ -150,14 +150,14 @@ command0_yesterday() { # print yesterday's date in YYYY-MM-DD format
 
 Let's check the usage. 
 
-```
+```shell
 evans@beethoven:~$ sh scripts/command.sh help yesterday
 yesterday: print yesterday's date in YYYY-MM-DD format
 ```
 
 And let's invoke it. 
 
-```
+```shell
 evans@beethoven:~$ sh scripts/command.sh yesterday
 2013-04-26
 ```
