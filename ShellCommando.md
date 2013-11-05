@@ -56,7 +56,7 @@ If no command-line arguments are provided, we will invoke the function `command0
 
 The above implementation of `command0_help()` lists all the functions at our command, where we document the expected arguments in the script itself via a comment next to the function declaration. 
 
-```
+```shell
 evanx@beethoven:~$ sh scripts/command.sh
 Sorry but the default invocation of this script has no functionality yet.
 The following commands are available:
@@ -65,7 +65,7 @@ dfh: volume
 where `command0_help()` will parse the script itself for command functions, and print any comments regarding their usage. 
 
 We might provide help on a specific command as follows.
-```
+```shell
 command1_help() {
   command0_help | grep $1
 }
@@ -74,7 +74,7 @@ where we have "overloaded" our `help` function per the number of arguments.
 
 Let's try `command1_help` i.e. with 1 argument.
 
-```
+```shell
 evanx@beethoven:~$ sh scripts/command.sh help dfh
 dfh: volume
 ```
