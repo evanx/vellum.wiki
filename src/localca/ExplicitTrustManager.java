@@ -57,7 +57,7 @@ public class ExplicitTrustManager implements X509TrustManager {
     
     private void checkTrusted(X509Certificate[] chain) 
             throws CertificateException {
-        if (chain.length != 1) {
+        if (chain.length == 0) {
             throw new CertificateException("Invalid cert chain length");
         }
         X509Certificate trustedCertificate = certificateMap.get(
