@@ -64,6 +64,8 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
         checkTrusted(chain);
     }    
 ```
+where we enable this trust manager for use on both client and server.
+
 We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
 ```java
     private void checkTrusted(X509Certificate[] chain) 
