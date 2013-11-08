@@ -72,7 +72,7 @@ We check that the peer key certificate is trusted, i.e. the first certificate in
             throw new CertificateException("Invalid cert chain length");
         }
         X509Certificate trustedCertificate = certificateMap.get(
-                Certificates.getCN(chain[0].getSubjectDN()));
+                Certificates.getCommonName(chain[0].getSubjectDN()));
         if (trustedCertificate == null) {
             throw new CertificateException("Untrusted peer certificate");
         }
@@ -89,6 +89,27 @@ We note that certificates are "revoked" by removing them from the truststore, an
 
 Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
 
+Incidently, we extract the common name as follows.
+```java
+public class Certificates {
+
+    public static String getCommonName(Principal principal) throws CertificateException {
+        String dname = principal.getName();
+        try {
+            LdapName ln = new LdapName(dname);
+            for (Rdn rdn : ln.getRdns()) {
+                if (rdn.getType().equalsIgnoreCase("CN")) {
+                    return rdn.getValue().toString();
+                }
+            }
+            throw new InvalidNameException("no CN: " + dname);
+        } catch (Exception e) {
+            throw new CertificateException(e.getMessage());
+        }
+    }    
+}
+```
+where we use <tt>javax.naming.ldap.LdapName</tt>.
 
 <h4>Server key change</h4>
 
