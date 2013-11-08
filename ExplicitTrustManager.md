@@ -1,6 +1,6 @@
 
 
-Say we intend to deploy hundreds of devices that connect to our private Java server to perform online transactions. We propose client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
+Say we intend to deploy hundreds of devices that connect to our private Java server to perform online transactions. We want client-authenticated SSL sockets. The question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
 
 <!--break-->
 
@@ -8,9 +8,9 @@ Say we intend to deploy hundreds of devices that connect to our private Java ser
 
 <h4>CA-signed vs self-signed</h4>
 
-CA-signed certificates are typically used for authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need a CA specific to our server, and none other.
+CA-signed certificates are typically used for the authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need our own CA specific to our server, and none other.
 
-Actually we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices. So we explore the efficacy of self-signed certificates for client devices, to simplify enrollment and reduce costs, without degrading security.
+Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. So we explore the efficacy of self-signed certificates for client devices, to simplify enrollment and reduce costs, without degrading security.
 
 
 <h4>Rogue certificates</h4>
