@@ -20,6 +20,7 @@ Self-signed peer certificates in a truststore are effectively root CA certificat
 $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
 ```
+where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl</tt>.)
 
 The rogue certificate is trusted by virtue of being signed by a trusted certificate.
 
