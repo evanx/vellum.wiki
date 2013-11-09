@@ -113,6 +113,7 @@ public class Certificates {
 ```
 where we use <tt>javax.naming.ldap.LdapName</tt>.
 
+
 <h4>Server key change</h4>
 
 When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
