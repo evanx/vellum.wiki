@@ -45,26 +45,6 @@ public class ExplicitTrustManager implements X509TrustManager {
 ```
 where we build a map of our trusted certificates for lookup by their common name.
 
-```java
-    @Override
-    public X509Certificate[] getAcceptedIssuers() {
-        return new X509Certificate[0];
-    }
-
-    @Override
-    public void checkClientTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        checkTrusted(chain);
-    }
-
-    @Override
-    public void checkServerTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        checkTrusted(chain);
-    }    
-```
-where we enable this trust manager for use on both client and server.
-
 We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
 ```java
     private void checkTrusted(X509Certificate[] chain) 
