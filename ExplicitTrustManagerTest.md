@@ -20,8 +20,14 @@ Self-signed peer certificates in a truststore are effectively root CA certificat
 $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
 ```
+where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl</tt>.)
+
+The rogue certificate is trusted by virtue of being signed by a trusted certificate.
+
 
 <h4>Custom trust manager</h4>
+
+So for a private server, we should trust only client certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
 
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
@@ -45,7 +51,6 @@ public class ExplicitTrustManager implements X509TrustManager {
         checkTrusted(chain);
     }
 
-    @Override
     public void checkServerTrusted(X509Certificate[] chain, String authType)
             throws CertificateException {
         checkTrusted(chain);
