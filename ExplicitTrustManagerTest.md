@@ -46,8 +46,8 @@ public class ExplicitTrustManager implements X509TrustManager {
 where we build a map of our trusted certificates for lookup by their common name.
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
-```java
 
+```java
     @Override
     public X509Certificate[] getAcceptedIssuers() {
         return new X509Certificate[0];
