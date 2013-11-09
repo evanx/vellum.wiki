@@ -13,6 +13,14 @@ CA-signed certificates are typically used for the authentication of public serve
 Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. So we explore the efficacy of self-signed certificates for client devices, to simplify enrollment and reduce costs, without degrading security.
 
 
+<h4>Rogue certificates</h4>
+
+Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
+```shell
+$ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
+    -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
+```
+
 <h4>Custom trust manager</h4>
 
 ```java
