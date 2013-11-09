@@ -45,6 +45,7 @@ public class ExplicitTrustManager implements X509TrustManager {
         checkTrusted(chain);
     }
 
+    @Override
     public void checkServerTrusted(X509Certificate[] chain, String authType)
             throws CertificateException {
         checkTrusted(chain);
