@@ -47,22 +47,17 @@ where we build a map of our trusted certificates for lookup by their common name
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
 ```java
-    //@Override
     public X509Certificate[] getAcceptedIssuers() {
         return new X509Certificate[0];
     }
 
-    //@Override
     public void checkClientTrusted(X509Certificate[] chain, String authType) 
             throws CertificateException {
         checkTrusted(chain);
     }
 
-    //@Override
     public void checkServerTrusted(X509Certificate[] chain, String authType) 
             throws CertificateException {
         checkTrusted(chain);
-    }    
+    }
 ```
-where we enable this trust manager for use on both client and server.
-
