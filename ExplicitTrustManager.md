@@ -154,7 +154,7 @@ We note that a self-signed client certificate in a truststore is effectively a C
 
 We note that a compromised client keystore can itself be used to spoof that client. Such an attack can be detected by analyzing logs for simultaneous connections, ostensibly from the same client, but from an alternate IP address. We note that rogue certificates can spoof any chosen certificate name, and so present a higher risk. Fortunately they are easily detectable, since they are signed by one of our trusted certificates.
 
-We consider an attack whereby a rogue certificate is injected into our server truststore. Such tampering is overt, and detectable by monitoring our truststore.
+If our server is compromised, the attacker might inject a rogue client certificate into our server truststore. However such tampering is overt, and detectable by monitoring our truststore.
 
 When we discover that our server is compromised, we must of course change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
