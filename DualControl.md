@@ -706,8 +706,7 @@ We might wish to store our keystore centrally, or internally on a more secure se
 public class DualControlKeyStores {
 
     public static KeyStore loadKeyStore(String keyStoreLocation, String keyStoreType,
-            char[] keyStorePassword) 
-            throws Exception {
+            char[] keyStorePassword) throws Exception {
         KeyStore keyStore = KeyStore.getInstance(keyStoreType);
         if (keyStoreLocation.contains(":")) {
             String[] array = keyStoreLocation.split(":");
