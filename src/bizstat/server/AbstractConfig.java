@@ -4,16 +4,16 @@
  */
 package bizstat.server;
 
-import vellum.config.PropertiesStringMap;
+import vellum.config.ConfigMap;
 
 /**
  *
  * @author evan.summers
  */
 public class AbstractConfig {
-    protected PropertiesStringMap properties;
+    protected ConfigMap properties;
 
-    public AbstractConfig(PropertiesStringMap properties) {
+    public AbstractConfig(ConfigMap properties) {
         this.properties = properties;
     }
         

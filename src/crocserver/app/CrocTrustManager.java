@@ -21,6 +21,7 @@
 package crocserver.app;
 
 import crocserver.storage.clientcert.Cert;
+import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.sql.SQLException;
 import javax.net.ssl.X509TrustManager;
@@ -57,7 +58,8 @@ public class CrocTrustManager implements X509TrustManager {
     }
 
     @Override
-    public void checkClientTrusted(X509Certificate[] certs, String authType) {
+    public void checkClientTrusted(X509Certificate[] certs, String authType) 
+        throws CertificateException {
         String dname = certs[0].getSubjectDN().getName();
         logger.info("checkClientTrusted " + dname);
         logger.info("server", app.getServerCert().getSubjectDN().getName());
@@ -69,11 +71,11 @@ public class CrocTrustManager implements X509TrustManager {
             Cert cert = app.getStorage().getCertStorage().findName(cname);
             if (cert == null) {
                 logger.info("cert not found", cname);
-                throw new RuntimeException(dname);
+                throw new CertificateException(dname);
             }
             logger.info("cert", cert.getSubject());
             if (!cert.isEnabled()) {
-                throw new RuntimeException(dname);
+                throw new CertificateException(dname);
             }
         } catch (SQLException e) {
             logger.warn(e, dname);
@@ -81,7 +83,8 @@ public class CrocTrustManager implements X509TrustManager {
     }
 
     @Override
-    public void checkServerTrusted(X509Certificate[] certs, String authType) {
-        logger.info("checkServerTrusted");
+    public void checkServerTrusted(X509Certificate[] certs, String authType) 
+        throws CertificateException {
+        throw new CertificateException();
     }
 }

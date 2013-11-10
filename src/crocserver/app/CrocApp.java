@@ -36,9 +36,9 @@ import java.io.PrintWriter;
 import java.net.URL;
 import java.net.URLConnection;
 import org.h2.tools.Server;
-import vellum.config.ConfigMap;
+import vellum.config.ConfigDocument;
 import vellum.config.ConfigParser;
-import vellum.config.PropertiesStringMap;
+import vellum.config.ConfigMap;
 import vellum.datatype.SimpleEntityCache;
 import vellum.logr.Logr;
 import vellum.logr.LogrFactory;
@@ -71,9 +71,9 @@ public class CrocApp {
     CrocConfig config;
     CrocStorage storage;
     DataSourceConfig dataSourceConfig;
-    PropertiesStringMap configProperties;
+    ConfigMap configProperties;
     Thread serverThread;
-    ConfigMap configMap;
+    ConfigDocument configMap;
     Server h2Server;
     VellumHttpServer httpServer;
     VellumHttpsServer publicHttpsServer;
@@ -138,7 +138,7 @@ public class CrocApp {
         }
         String gtalkConfigName = configProperties.getString("gtalk");
         if (gtalkConfigName != null) {
-            PropertiesStringMap gtalkProps = configMap.find("Gtalk", gtalkConfigName).getProperties();
+            ConfigMap gtalkProps = configMap.find("Gtalk", gtalkConfigName).getProperties();
             if (gtalkProps.getBoolean("enabled", false)) {
                 gtalkConnection = new GtalkConnection(gtalkProps);
             }

@@ -10,7 +10,7 @@ import vellum.util.Args;
 import bizstat.server.BizstatServer;
 import vellum.type.UniqueList;
 import java.util.List;
-import vellum.config.PropertiesStringMap;
+import vellum.config.ConfigMap;
 import vellum.entity.AbstractIdEntity;
 import vellum.entity.ConfigurableEntity;
 
@@ -99,7 +99,7 @@ public class Network extends AbstractIdEntity implements ConfigurableEntity<Bizs
     }
     
     @Override
-    public void config(BizstatServer server, PropertiesStringMap properties) {
+    public void config(BizstatServer server, ConfigMap properties) {
         label = properties.getString("label", null);
         enabled = properties.getBoolean("enabled", true);
         host = server.getConfigStorage().get(Host.class, properties.getString("host", null));

@@ -6,8 +6,8 @@ package bizstat.entity;
 
 import vellum.entity.AbstractIdEntity;
 import java.util.Date;
-import vellum.config.ConfigEntry;
-import vellum.config.PropertiesStringMap;
+import vellum.config.ConfigSection;
+import vellum.config.ConfigMap;
 import vellum.util.Args;
 
 /**
@@ -29,11 +29,11 @@ public class Contact extends AbstractIdEntity {
     public Contact() {
     }
 
-    public Contact(ConfigEntry entry) {
+    public Contact(ConfigSection entry) {
         this(entry.getName(), entry.getProperties());
     }
     
-    public Contact(String name, PropertiesStringMap props) {
+    public Contact(String name, ConfigMap props) {
         this.name = name;
         this.fullName = props.getString("fullName");
         this.email = props.getString("email");
@@ -110,8 +110,8 @@ public class Contact extends AbstractIdEntity {
         return contactGroup;
     }
 
-    public PropertiesStringMap getPropertiesMap() {
-        PropertiesStringMap map = new PropertiesStringMap();
+    public ConfigMap getPropertiesMap() {
+        ConfigMap map = new ConfigMap();
         map.put("name", name);
         map.put("fullName", fullName);
         map.put("sms", sms);

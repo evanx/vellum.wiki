@@ -27,8 +27,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import org.h2.tools.Server;
+import vellum.config.ConfigDocument;
 import vellum.config.ConfigMap;
-import vellum.config.PropertiesStringMap;
 import vellum.exception.Exceptions;
 import vellum.storage.ConnectionPool;
 import vellum.storage.SimpleConnectionPool;
@@ -40,8 +40,8 @@ import vellum.storage.SimpleConnectionPool;
 public class BizstatServer implements Runnable {
 
     Logr logger = LogrFactory.getLogger(BizstatServer.class);
-    ConfigMap configMap;
-    PropertiesStringMap configProperties;
+    ConfigDocument configMap;
+    ConfigMap configProperties;
     BizstatConfig config;
     BizstatConfigStorage configStorage;
     BizstatStorage storage;
@@ -66,7 +66,7 @@ public class BizstatServer implements Runnable {
         org.setId(1);
     }
 
-    public void init(ConfigMap configMap, PropertiesStringMap configProperties) throws Exception {
+    public void init(ConfigDocument configMap, ConfigMap configProperties) throws Exception {
         this.configMap = configMap;
         this.configProperties = configProperties;
         config = new BizstatConfig(this);
@@ -200,11 +200,11 @@ public class BizstatServer implements Runnable {
         return config;
     }
 
-    public ConfigMap getConfigMap() {
+    public ConfigDocument getConfigMap() {
         return configMap;
     }
 
-    public PropertiesStringMap getConfigProperties() {
+    public ConfigMap getConfigProperties() {
         return configProperties;
     }
 

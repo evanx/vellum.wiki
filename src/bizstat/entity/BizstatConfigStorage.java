@@ -10,8 +10,8 @@ import bizstat.server.BizstatServer;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import vellum.config.ConfigEntry;
-import vellum.config.ConfigMap;
+import vellum.config.ConfigSection;
+import vellum.config.ConfigDocument;
 import vellum.entity.*;
 import vellum.lifecycle.ConfigMapInitialisable;
 import vellum.storage.StorageRuntimeException;
@@ -76,10 +76,10 @@ public class BizstatConfigStorage implements Storage, ConfigMapInitialisable {
     }
     
     @Override
-    public void init(ConfigMap configMap) throws Exception {
+    public void init(ConfigDocument configMap) throws Exception {
         logger.info("init size", configMap.getEntryList().size());
-        Map<ConfigEntry, ConfigurableEntity> map = new HashMap();
-        for (ConfigEntry entry : configMap.getEntryList()) {
+        Map<ConfigSection, ConfigurableEntity> map = new HashMap();
+        for (ConfigSection entry : configMap.getEntryList()) {
             Class type = meta.getTypeMap().get(entry.getType());
             if (type != null) {
                 logger.trace("init", type);
@@ -89,7 +89,7 @@ public class BizstatConfigStorage implements Storage, ConfigMapInitialisable {
                 map.put(entry, configEntity);
             }
         }
-        for (ConfigEntry entry : map.keySet()) { 
+        for (ConfigSection entry : map.keySet()) { 
                 ConfigurableEntity configEntity = map.get(entry);
                 configEntity.config(server, entry.getProperties());
         }
