@@ -100,7 +100,7 @@ If we intend to use our trust manager on the server only, we might implement <tt
         throw new CertificateException("Server authentication not supported");
     }    
 ```
-where we reject all server certificates, so that the trust manager is useless to a client.
+where we reject all server certificates, so that this trust manager is "useless" to a client.
 
 
 <h4>Common name</h4>
