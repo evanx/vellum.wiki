@@ -20,7 +20,7 @@ Self-signed peer certificates in a truststore are effectively root CA certificat
 $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
 ```
-where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl</tt>.)
+where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl ca</tt>.)
 
 The rogue certificate is trusted by virtue of being signed by a trusted certificate.
 
@@ -36,7 +36,7 @@ public class ExplicitTrustManager implements X509TrustManager {
         this.delegate = KeyStores.findX509TrustManager(trustStore);
         for (String alias : Collections.list(trustStore.aliases())) {
             X509Certificate certificate = (X509Certificate) trustStore.getCertificate(alias);
-            String commonName = Certificates.getCN(certificate.getSubjectDN());
+            String commonName = Certificates.getCommonName(certificate.getSubjectDN());
             certificateMap.put(commonName, certificate);
         }
     }
