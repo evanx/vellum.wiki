@@ -61,7 +61,9 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
             throws CertificateException {
         checkTrusted(chain);
     }    
-</pre>We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
+</pre>where we enable this trust manager for use on both client and server.
+
+We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
 <pre>
     private void checkTrusted(X509Certificate[] chain) 
             throws CertificateException {
@@ -69,7 +71,7 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
             throw new CertificateException("Invalid cert chain length");
         }
         X509Certificate trustedCertificate = certificateMap.get(
-                Certificates.getCN(chain[0].getSubjectDN()));
+                Certificates.getCommonName(chain[0].getSubjectDN()));
         if (trustedCertificate == null) {
             throw new CertificateException("Untrusted peer certificate");
         }
@@ -85,6 +87,26 @@ We note that certificates are "revoked" by removing them from the truststore, an
 
 Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
 
+Incidently, we extract the common name as follows.
+<pre>
+public class Certificates {
+
+    public static String getCommonName(Principal principal) throws CertificateException {
+        String dname = principal.getName();
+        try {
+            LdapName ln = new LdapName(dname);
+            for (Rdn rdn : ln.getRdns()) {
+                if (rdn.getType().equalsIgnoreCase("CN")) {
+                    return rdn.getValue().toString();
+                }
+            }
+            throw new InvalidNameException("no CN: " + dname);
+        } catch (Exception e) {
+            throw new CertificateException(e.getMessage());
+        }
+    }    
+}
+</pre>where we use <tt>javax.naming.ldap.LdapName</tt>.
 
 <h4>Server key change</h4>
 
