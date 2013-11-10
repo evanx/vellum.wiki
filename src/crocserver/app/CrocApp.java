@@ -26,7 +26,7 @@ import crocserver.httphandler.access.AccessHttpHandler;
 import crocserver.httphandler.access.WebHandler;
 import crocserver.httphandler.insecure.InsecureHttpHandler;
 import crocserver.httphandler.secure.SecureHttpHandler;
-import vellum.httpserver.HttpExchangeInfo;
+import vellum.httpserver.Httpx;
 import vellum.httpserver.HttpServerConfig;
 import crocserver.storage.adminuser.AdminUser;
 import java.io.File;
@@ -317,7 +317,7 @@ public class CrocApp {
         return homePage;
     }
 
-    public AdminUser getUser(HttpExchangeInfo httpExchangeInfo, boolean auth) throws Exception {
+    public AdminUser getUser(Httpx httpExchangeInfo, boolean auth) throws Exception {
         if (true) {
             if (httpExchangeInfo.getPathLength() > 1) {
                 String email = httpExchangeInfo.getPathString(1);
@@ -349,7 +349,7 @@ public class CrocApp {
         }
     }
 
-    public GoogleUserInfo getGoogleUserInfo(HttpExchangeInfo httpExchangeInfo) throws Exception {
+    public GoogleUserInfo getGoogleUserInfo(Httpx httpExchangeInfo) throws Exception {
         StringMap cookieMap = httpExchangeInfo.getCookieMap();
         String accessToken = cookieMap.get("accessToken");
         return googleApi.getUserInfo(accessToken);
