@@ -64,9 +64,7 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
         checkTrusted(chain);
     }    
 ```
-where we enable this trust manager for use on both client and server.
-
-We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
+where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
 ```java
     private void checkTrusted(X509Certificate[] chain) 
             throws CertificateException {
@@ -85,11 +83,27 @@ We check that the peer key certificate is trusted, i.e. the first certificate in
         trustedCertificate.checkValidity();
     }
 ```
-where we lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This prevents a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> using a rogue certificate with the same common name.
+where we lookup the trusted certificate with the same common name as the peer's <i>key</i> certificate, i.e. the first certificate in the chain. We check the equality of this peer certificate to our trusted certificate, via its public key. This prevents a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> using a rogue certificate with the same common name.
 
 We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
 
 Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
+
+
+<h4>Server vs client</h4>
+
+If we intend to use our trust manager on the server only, we might implement <tt>checkServerTrusted</tt> as follows.
+```java
+    @Override
+    public void checkServerTrusted(X509Certificate[] certs, String authType) 
+            throws CertificateException {
+        throw new CertificateException("Server authentication not supported");
+    }    
+```
+where we reject all server certificates, so that the trust manager is useless to a client.
+
+
+<h4>Common name</h4>
 
 Incidently, we extract the common name as follows.
 ```java
@@ -118,7 +132,7 @@ where we use <tt>javax.naming.ldap.LdapName</tt>.
 
 When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
-We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised except by physical access e.g. by a rogue employee. In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
+We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
