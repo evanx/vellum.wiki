@@ -61,30 +61,23 @@ where we build a map of our trusted certificates for lookup by their common name
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
 
-
-where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
-
 ```java
-    private void checkTrusted(X509Certificate[] chain) throws CertificateException {
-        if (chain.length == 0) {
-            throw new CertificateException("Invalid cert chain length");
-        }
-        X509Certificate trustedCertificate = certificateMap.get(
-                Certificates.getCommonName(chain[0].getSubjectDN()));
-        if (trustedCertificate == null) {
-            throw new CertificateException("Untrusted peer certificate");
-        }
-        if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
-                trustedCertificate.getPublicKey().getEncoded())) {
-            throw new CertificateException("Invalid peer certificate");
-        }
-        trustedCertificate.checkValidity();
+    @Override
+    public X509Certificate[] getAcceptedIssuers() {
+        return new X509Certificate[0];
+    }
+
+    @Override
+    public void checkClientTrusted(X509Certificate[] chain, String authType)
+            throws CertificateException {
+        checkTrusted(chain);
+    }
+
+    @Override
+    public void checkServerTrusted(X509Certificate[] chain, String authType)
+            throws CertificateException {
+        checkTrusted(chain);
     }
 ```
 
-where we lookup the trusted certificate with the same common name as the peer's <i>key</i> certificate, i.e. the first certificate in the chain. We check the equality of this peer certificate to our trusted certificate, via its public key. This prevents a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> using a rogue certificate with the same common name.
-
-We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
-
-Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
-
+where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
