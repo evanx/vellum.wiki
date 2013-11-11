@@ -53,8 +53,6 @@ public class ExplicitTrustManager implements X509TrustManager {
             throws CertificateException {
         checkTrusted(chain);
     }
-    ...
-}
 ```
 
 
