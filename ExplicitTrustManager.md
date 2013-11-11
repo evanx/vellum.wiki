@@ -16,10 +16,12 @@ Actually we are primarily concerned with client authentication, and we want to a
 <h4>Rogue certificates</h4>
 
 Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
+
 ```shell
 $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
 ```
+
 where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl ca</tt>.)
 
 The rogue certificate is trusted by virtue of being signed by a trusted certificate.
@@ -28,6 +30,7 @@ The rogue certificate is trusted by virtue of being signed by a trusted certific
 <h4>Custom trust manager</h4>
 
 So for a private server, we should trust only client certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
+
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
@@ -43,9 +46,11 @@ public class ExplicitTrustManager implements X509TrustManager {
     ...
 }
 ```
+
 where we build a map of our trusted certificates for lookup by their common name.
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
+
 ```java
     @Override
     public X509Certificate[] getAcceptedIssuers() {
@@ -64,7 +69,9 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
         checkTrusted(chain);
     }
 ```
+
 where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
+
 ```java
     private void checkTrusted(X509Certificate[] chain)
             throws CertificateException {
@@ -83,6 +90,7 @@ where we return an empty list of accepted issuers, so our trust manager applies 
         trustedCertificate.checkValidity();
     }
 ```
+
 where we lookup the trusted certificate with the same common name as the peer's <i>key</i> certificate, i.e. the first certificate in the chain. We check the equality of this peer certificate to our trusted certificate, via its public key. This prevents a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> using a rogue certificate with the same common name.
 
 We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
@@ -93,6 +101,7 @@ Disclaimer: This trust manager is an untested prototype and should not be used i
 <h4>Server vs client</h4>
 
 If we intend to use our trust manager on the server only, we might implement <tt>checkServerTrusted</tt> as follows.
+
 ```java
     @Override
     public void checkServerTrusted(X509Certificate[] certs, String authType)
@@ -100,12 +109,14 @@ If we intend to use our trust manager on the server only, we might implement <tt
         throw new CertificateException("Server authentication not supported");
     }
 ```
+
 where we reject all server certificates, so that this trust manager is "useless" on a client.
 
 
 <h4>Common name</h4>
 
 Incidently, we extract the common name as follows.
+
 ```java
 public class Certificates {
 
@@ -125,6 +136,7 @@ public class Certificates {
     }
 }
 ```
+
 where we use <tt>javax.naming.ldap.LdapName</tt>.
 
 
@@ -133,6 +145,7 @@ where we use <tt>javax.naming.ldap.LdapName</tt>.
 When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
 We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key.
+
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
