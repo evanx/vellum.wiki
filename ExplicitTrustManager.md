@@ -40,7 +40,7 @@ public class ExplicitTrustManager implements X509TrustManager {
             certificateMap.put(commonName, certificate);
         }
     }
-    ...
+    // ...
 }
 ```
 where we build a map of our trusted certificates for lookup by their common name.
