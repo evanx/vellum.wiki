@@ -73,8 +73,7 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
 where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
 
 ```java
-    private void checkTrusted(X509Certificate[] chain)
-            throws CertificateException {
+    private void checkTrusted(X509Certificate[] chain) throws CertificateException {
         if (chain.length == 0) {
             throw new CertificateException("Invalid cert chain length");
         }
