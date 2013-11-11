@@ -22,15 +22,15 @@ $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
 ```
 
-where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -
-gencert</tt>. (Alternatively, we could use <tt>openssl</tt>.)
+where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's `keytool -
+gencert`. (Alternatively, we could use `openssl`.)
 
 The rogue certificate is trusted by virtue of being signed by a trusted certificate.
 
 
 <h4>Custom trust manager</h4>
 
-So for a private server, we should trust only client certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
+So for a private server, we should trust only client certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom `X509TrustManager`.
 
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
