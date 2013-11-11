@@ -40,14 +40,13 @@ public class ExplicitTrustManager implements X509TrustManager {
             certificateMap.put(commonName, certificate);
         }
     }
-    //...
+    ...
 }
 ```
 where we build a map of our trusted certificates for lookup by their common name.
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
 ```java
-public class ExplicitTrustManager implements X509TrustManager {
     @Override
     public X509Certificate[] getAcceptedIssuers() {
         return new X509Certificate[0];
@@ -64,7 +63,6 @@ public class ExplicitTrustManager implements X509TrustManager {
             throws CertificateException {
         checkTrusted(chain);
     }
-}
 ```
 where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
 ```java
@@ -100,7 +98,7 @@ If we intend to use our trust manager on the server only, we might implement <tt
     public void checkServerTrusted(X509Certificate[] certs, String authType) 
             throws CertificateException {
         throw new CertificateException("Server authentication not supported");
-    }    
+    }
 ```
 where we reject all server certificates, so that this trust manager is "useless" on a client.
 
@@ -124,7 +122,7 @@ public class Certificates {
         } catch (Exception e) {
             throw new CertificateException(e.getMessage());
         }
-    }    
+    }
 }
 ```
 where we use <tt>javax.naming.ldap.LdapName</tt>.
