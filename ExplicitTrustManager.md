@@ -53,20 +53,20 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
     }
 
     @Override
-    public void checkClientTrusted(X509Certificate[] chain, String authType) 
+    public void checkClientTrusted(X509Certificate[] chain, String authType)
             throws CertificateException {
         checkTrusted(chain);
     }
 
     @Override
-    public void checkServerTrusted(X509Certificate[] chain, String authType) 
+    public void checkServerTrusted(X509Certificate[] chain, String authType)
             throws CertificateException {
         checkTrusted(chain);
     }
 ```
 where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
 ```java
-    private void checkTrusted(X509Certificate[] chain) 
+    private void checkTrusted(X509Certificate[] chain)
             throws CertificateException {
         if (chain.length == 0) {
             throw new CertificateException("Invalid cert chain length");
@@ -95,7 +95,7 @@ Disclaimer: This trust manager is an untested prototype and should not be used i
 If we intend to use our trust manager on the server only, we might implement <tt>checkServerTrusted</tt> as follows.
 ```java
     @Override
-    public void checkServerTrusted(X509Certificate[] certs, String authType) 
+    public void checkServerTrusted(X509Certificate[] certs, String authType)
             throws CertificateException {
         throw new CertificateException("Server authentication not supported");
     }
@@ -132,7 +132,7 @@ where we use <tt>javax.naming.ldap.LdapName</tt>.
 
 When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
-We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. 
+We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key.
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
@@ -146,7 +146,7 @@ In this case, we can perform a server key change whereby our clients are unaffec
 
 <h4>Conclusion</h4>
 
-CA-signed certificates are typically used for the authentication of public servers by any browser. However, we are concerned with client-authenticated devices, connecting to a private server. Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA. 
+CA-signed certificates are typically used for the authentication of public servers by any browser. However, we are concerned with client-authenticated devices, connecting to a private server. Our server and each of its clients should exclusively trust each other, and certainly not trust any certificate issued by some public CA.
 
 We note that a self-signed client certificate in a truststore is effectively a CA certificate. Therefore compromised keystores can be used to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
