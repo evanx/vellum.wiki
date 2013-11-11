@@ -30,7 +30,7 @@ The rogue certificate is trusted by virtue of being signed by a trusted certific
 
 So for a private server, we should trust only client certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
 
-```j
+```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
 
@@ -50,7 +50,7 @@ where we build a map of our trusted certificates for lookup by their common name
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
 
-```j
+```java
     @Override
     public X509Certificate[] getAcceptedIssuers() {
         return new X509Certificate[0];
@@ -71,7 +71,7 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
 
 where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
 
-```j
+```java
     private void checkTrusted(X509Certificate[] chain) throws CertificateException {
         if (chain.length == 0) {
             throw new CertificateException("Invalid cert chain length");
@@ -100,7 +100,7 @@ Disclaimer: This trust manager is an untested prototype and should not be used i
 
 If we intend to use our trust manager on the server only, we might implement <tt>checkServerTrusted</tt> as follows.
 
-```j
+```java
     @Override
     public void checkServerTrusted(X509Certificate[] certs, String authType)
             throws CertificateException {
@@ -115,7 +115,7 @@ where we reject all server certificates, so that this trust manager is "useless"
 
 Incidently, we extract the common name as follows.
 
-```j
+```java
 public class Certificates {
 
     public static String getCommonName(Principal principal) throws CertificateException {
