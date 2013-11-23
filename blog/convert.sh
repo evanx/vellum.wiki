@@ -1,4 +1,7 @@
 
+cd
+cd NetBeansProjects/git/vellum.wiki
+
 name=ExplicitTrustManager
 
 cat $name.md |
