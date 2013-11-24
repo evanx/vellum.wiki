@@ -177,7 +177,7 @@ In an upcoming article, we'll introduce a trust manager to automate certificate 
 
 <h4>Resources</h4>
 
-<a href="https://github.com/evanx/vellum/wiki">github.com/evanx/vellum/wiki</a> - see <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/ssl/ExplicitTrustManager.java">ExplicitTrustManager.java</a>.
+https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/ssl/ExplicitTrustManager.java">ExplicitTrustManager.java</a>.
 
 
 <h4>Other reading</h4>
