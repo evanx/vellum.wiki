@@ -264,5 +264,5 @@ Finally, in "Password Cipher," we'll encrypt the password salt in our database, 
 
 <h4>Resources</h4>
 
-https://github.com/evanx/vellum - where i will collate these articles and their code - e.g. see <a href="https://github.com/evanx/vellum/blob/master/src/vellum/crypto/Passwords.java"><tt>Passwords</tt></a>.
+https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/Passwords.java"><tt>Passwords</tt></a>.
 

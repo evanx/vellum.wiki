@@ -191,3 +191,7 @@ public class Woohoo {
 ```
 Selectively using the above drop-in replacement for <tt>Assert</tt>, we get our tests to pass 100%, woohoo! Heh heh.
 
+<h4>Resources</h4>
+
+https://github.com/evanx/vellum/wiki
+

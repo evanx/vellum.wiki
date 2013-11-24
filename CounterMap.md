@@ -150,15 +150,5 @@ As so often seems to be the case, we have a million DEBUG messages, a thousand a
 
 <h2>Resources</h2>
 
-https://github.com/evanx/vellum - where i will collate these articles and their code.
-
-<h2>Coming soon</h2>
-
-In the next installment, we'll properly introduce the namesake of this series, a so-called <tt>Timestamped</tt> interface, for our "time series" or what-have-you.
-
-```java
-public interface Timestamped {
-    public long getTimestampMillis();    
-}
-```
+https://github.com/evanx/vellum/wiki 
 

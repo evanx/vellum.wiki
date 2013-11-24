@@ -179,5 +179,5 @@ At some stage we should gloss over that unrepentant <a href="http://docs.oracle.
 
 <h4>Resources</h4>
 
-https://github.com/evanx/vellum - where i collate these articles and their code - e.g. see the <a href="https://github.com/evanx/vellum/blob/master/src/vellum/datatype/Millis.java"><tt>Millis</tt></a> class.
+https://github.com/evanx/vellum/wiki - see the <a href="https://github.com/evanx/vellum/blob/master/src/vellumcore/datatype/Millis.java"><tt>Millis</tt></a> class.
 
