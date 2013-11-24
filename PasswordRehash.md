@@ -339,4 +339,4 @@ We really should try out <a href='http://en.wikipedia.org/wiki/Bcrypt'>bcrypt</a
 
 <h4>Resources</h4>
 
-https://github.com/evanx/vellum - see <a href='https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PasswordHash.java'><tt>PasswordHash</tt></a>.
+https://github.com/evanx/vellum - see <a href='https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PasswordHash.java'><tt>PasswordHash</tt></a>
