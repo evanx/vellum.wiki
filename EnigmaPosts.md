@@ -10,7 +10,7 @@ These articles are drafted here, and published on my blog, [java.net/blogs/evanx
 
 [Password Rehash](PasswordRehash) (May 2013) [wiki](PasswordRehash), [blog](https://weblogs.java.net/blog/evanx/archive/2013/05/01/password-rehash)
 
-Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellum/blob/master/src/vellum/crypto/PasswordHash.java) and its <a href="https://github.com/evanx/vellum/blob/master/src/vellum/crypto/PBECipher.java">`PBECipher.java`</a>
+Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PasswordHash.java) and its <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PBECipher.java">`PBECipher.java`</a>
 
 
 #### Unpublished drafts
