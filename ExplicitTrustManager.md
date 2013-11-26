@@ -108,7 +108,7 @@ If we intend to use our trust manager on the server only, we might implement <tt
     }
 ```
 
-where we reject all server certificates, so that this trust manager is "useless" on a client.
+where we reject all server certificates, so that this trust manager is unusable by a client.
 
 
 <h4>Common name</h4>
@@ -142,7 +142,7 @@ where we use <tt>javax.naming.ldap.LdapName</tt>.
 
 When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
 
-We want to enable a server key change which does not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key.
+We want a server key change to not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key.
 
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
