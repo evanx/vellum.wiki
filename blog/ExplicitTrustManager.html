@@ -5,12 +5,13 @@ Say we intend to deploy hundreds of devices that connect to our private Java ser
 
 <img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
-<h4>CA-signed vs self-signed</h4>
+<h4>Server</h4>
 
 CA-signed certificates are typically used for the authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need our own CA specific to our server, and none other.
 
-Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. So we explore the efficacy of self-signed certificates for client devices, to simplify enrollment and reduce costs, without degrading security.
+<h4>Client</h4>
 
+Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. Self-signed certificates enable automation and reduce costs, but is this at the cost of security?
 
 <h4>Rogue certificates</h4>
 
