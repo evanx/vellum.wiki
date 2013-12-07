@@ -11,7 +11,7 @@ CA-signed certificates are typically used for the authentication of public serve
 
 <h4>Client</h4>
 
-Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. Self-signed certificates enable automation and reduce costs, but is this at the cost of security?
+Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. Self-signed certificates enable automation, but is this at the cost of security?
 
 <h4>Rogue certificates</h4>
 
