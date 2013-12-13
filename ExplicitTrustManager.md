@@ -22,9 +22,9 @@ $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
     -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
 ```
 
-where keytool is used sign a CSR for a rogue certificate, using our compromised keystore. Alternatively, one could use "openssl ca."
+where keytool is used sign a CSR for a rogue certificate, using our compromised keystore. Alternatively, one could use openssl.
 
-The rogue certificate would be trusted by virtue of being signed by a trusted certificate. Let's fix that!
+The rogue certificate would be trusted by virtue of being signed by a trusted certificate. Let's prevent that!
 
 
 <h4>Custom trust manager</h4>
@@ -47,7 +47,7 @@ public class ExplicitTrustManager implements X509TrustManager {
 }
 ```
 
-where we build a map of our trusted certificates for lookup by their common name.
+where we build a map of our trusted certificates by their common name.
 
 We implement the methods required for an <tt>X509TrustManager</tt>.
 
