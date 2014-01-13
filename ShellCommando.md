@@ -14,6 +14,7 @@ So we introduce an approach for dynamically invoking parameterized functions in 
 
 The following is a basic template, with one custom command for illustration, namely `command1_dfh`.
 
+```shell
     #!/bin/bash
     
     set -o nounset
@@ -45,6 +46,7 @@ The following is a basic template, with one custom command for illustration, nam
     }
 
     invoke $@
+```
 
 Firstly, we always set the bash option `nounset` so that if our script encounters an unset variable, this is treated as an inherently unsafe bug, and the script will abort.
 
