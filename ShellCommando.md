@@ -25,7 +25,7 @@ The following is a basic template, with one custom command for illustration, nam
     }
     
     command0_help() {
-      echo "The following commands with required arguments, are available:" 
+      echo 'The following commands with required arguments, are available:'
       cat $0 | grep '^command[0-9]_.*#' | sed 's/^command\([0-9]\)_\(.*\)() { #\(.*\)/\2:\3/' | sort
     }
     
