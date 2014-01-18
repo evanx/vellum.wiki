@@ -1,30 +1,4 @@
 
-
-CA-signed vs self-signed
-
-CA-signed certificates are typically used for the authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need our own CA specific to our server, and none other.
-
-Actually we are primarily concerned with client authentication, and we want to automate the deployment and enrollment of new devices. So we explore the efficacy of self-signed certificates for client devices, to simplify enrollment and reduce costs, without degrading security.
-
-
-Rogue certificates
-
-Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
-
-```shell
-$ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 -rfc \
-    -infile rogue.csr -outfile rogue.signed.pem -dname "CN=clientx"
-```
-
-where our compromised keystore is used sign a CSR from a rogue keystore, using Java7's <tt>keytool -gencert</tt>. (Alternatively, we could use <tt>openssl</tt>.)
-
-The rogue certificate is trusted by virtue of being signed by a trusted certificate.
-
-
-Custom trust manager
-
-So for a private server, we should trust only client certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom <tt>X509TrustManager</tt>.
-
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
