@@ -151,6 +151,9 @@ Now the only problem is that the mobile's clock might be out by a minute or two 
 So let's test this!
 
 ```java
+    long testTimeIndex = 45064605;
+    int testCode = 111070;
+
     void test() throws Exception {
         System.out.println("time: " + getTimeIndex());
         System.out.println("code: " +  getCode(secret, getTimeIndex()));
