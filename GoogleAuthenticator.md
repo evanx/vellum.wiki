@@ -146,35 +146,38 @@ Now the only problem is that the mobile's clock might be out by a minute or two 
     }
     return false;
   }
+```
 
-  static long getCode(String secret, long timeIndex) 
+So let's test this!
+
+```java
+  long testTimeIndex = 45064605;
+  int testCode = 111070;
+
+  void test() throws Exception {
+    System.out.println("time: " + getTimeIndex());
+    System.out.println("code: " +  getCode(secret, getTimeIndex()));
+    System.out.println("codes: " + getCodeList(secret, getTimeIndex(), 5));
+    System.out.println("verify: " + verifyCode(secret, testCode, testTimeIndex, 5));
+  }
+
+  static long getCode(String secret, long timeIndex)
       throws NoSuchAlgorithmException, InvalidKeyException {
     return getCode(new Base32().decode(secret), timeIndex);
   }
 
   static List<Long> getCodeList(String secret, long timeIndex, int variance) 
       throws NoSuchAlgorithmException, InvalidKeyException {
+    byte[] secretBytes = new Base32().decode(secret);
     List<Long> list = new ArrayList();
     for (int i = -variance; i <= variance; i++) {
-      list.add(getCode(secret, timeIndex + i));
+      list.add(getCode(secretBytes, timeIndex + i));
     }
     return list;
-  }    
+  }
 ```
 
-So let's test this!
-
-```java
-    long testTimeIndex = 45064605;
-    int testCode = 111070;
-
-    void test() throws Exception {
-        System.out.println("time: " + getTimeIndex());
-        System.out.println("code: " +  getCode(secret, getTimeIndex()));
-        System.out.println("codes: " + getCodeList(secret, getTimeIndex(), 5));
-        System.out.println("verify: " + verifyCode(secret, testCode, testTimeIndex, 5));
-    }
-```
+The following output is observed.
 
 ```java
 time: 45076085
