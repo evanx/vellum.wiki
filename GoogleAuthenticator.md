@@ -136,8 +136,8 @@ So at this stage, i guess we have an unsigned zero-based 31-bit number with a ma
 Now the only problem is that the mobile's clock might be out by a minute or two (or indeed our workstation which we are using a test server). So we need to check codes for a few time indexes before and after the supposed time. Problem solved! <i>Hopefully it goes without saying that servers always have the correct time thanks to NTP, although you'd be surprised... ;)</i>
 
 ```java
-  public static boolean verifyCode(String secret, int code, long timeIndex, 
-      int variance) throws Exception {
+  public static boolean verifyCode(String secret, int code, long timeIndex, int variance) 
+      throws Exception {
     byte[] secretBytes = new Base32().decode(secret);
     for (int i = -variance; i <= variance; i++) {
         if (getCode(secretBytes, timeIndex + i) == code) {
