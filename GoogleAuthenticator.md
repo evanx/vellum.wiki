@@ -159,8 +159,7 @@ Now the only problem is that the mobile's clock might be out by a minute or two 
       list.add(getCode(new Base32().decode(secret), timeIndex + i));
     }
     return list;
-  }
-    
+  }    
 ```
 
 So let's test this!
