@@ -146,6 +146,20 @@ Now the only problem is that the mobile's clock might be out by a minute or two 
     }
     return false;
   }
+  static long getCode(String secret, long timeIndex) 
+      throws NoSuchAlgorithmException, InvalidKeyException {
+    return getCode(new Base32().decode(secret), timeIndex);
+  }
+
+  static List<Long> getCodeList(String secret, long timeIndex, int variance) 
+      throws NoSuchAlgorithmException, InvalidKeyException {
+    List<Long> list = new ArrayList();
+    for (int i = -variance; i <= variance; i++) {
+      list.add(getCode(new Base32().decode(secret), timeIndex + i));
+    }
+    return list;
+  }
+    
 ```
 
 So let's test this!
