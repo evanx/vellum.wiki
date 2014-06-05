@@ -146,6 +146,7 @@ Now the only problem is that the mobile's clock might be out by a minute or two 
     }
     return false;
   }
+
   static long getCode(String secret, long timeIndex) 
       throws NoSuchAlgorithmException, InvalidKeyException {
     return getCode(new Base32().decode(secret), timeIndex);
