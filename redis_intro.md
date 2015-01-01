@@ -21,7 +21,7 @@ Incidently, there is an operation to treat a string as an integer to be incremen
 
 The whole "database" is stored in memory. This deliberate "feature" gives it fantastic performance compared to on-disk databases. But it's also its "bug" that limits the database size.
 
-Considering this limitation, trimming the data set is critical - i.e. removing older data we don't actually need in memory for our use-case. (This might be archived into a disk-based database.)
+Considering this limitation, trimming the data set is critical - i.e. removing older data we don't actually need in memory for our use-case. (Older data could be archived into a disk-based database.)
 
 Besides snapshots, Redis has an "append-only log" which is configurable to sync to disk every second, or after every write (slow). This enables one to trade off the level of performance vs durability, e.g. potentially losing the last second of writes in the event of a power failure or crash.
 
@@ -51,7 +51,7 @@ In general, web developers are increasingly finding NoSQL technologies attractiv
 
 Nevertheless if one's data is relational, with foreign key relationships that must exist, and strict ACID compliance is required, then clearly an RDBMS is an appriopriate technology.
 
-However, a mix of SQL/NoSQL technologies is increasing. Redis is good for prototyping, shared memory, messaging, caching and maximum performance. As such, it might be used orthogonally and/or complementary to your SQL relation store, and/or NoSQL document store (e.g. MongoDB, RethinkDB, ElasticSearch).
+However, a mix of SQL/NoSQL technologies is increasing. Redis is good for prototyping, shared memory, messaging, caching and maximum performance. As such, it might be used orthogonally and/or complementary to your SQL relation store, and/or NoSQL document store. For example, Redis might be used to cache dimensional aggregates of relational data for fast analytical purposes.
 
 For comparative information on various NoSQL databases, see http://kkovacs.eu/cassandra-vs-mongodb-vs-couchdb-vs-redis.
 
