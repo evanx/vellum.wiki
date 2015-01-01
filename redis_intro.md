@@ -53,6 +53,6 @@ Nevertheless if one's data is relational, with foreign key relationships that mu
 
 However, a mix of SQL/NoSQL technologies is increasingly been used. Redis is good for prototyping, shared memory, messaging, caching and maximum performance. It might be used orthogonally and/or complementary to your SQL relation store, and/or NoSQL document store (e.g. MongoDB, RethinkDB, ElasticSearch).
 
-See kkovacs.eu/cassandra-vs-mongodb-vs-couchdb-vs-redis
+See http://kkovacs.eu/cassandra-vs-mongodb-vs-couchdb-vs-redis
 
 If you want to play with Redis, it's easy to install and start without any configuration required. Then just use the `redis-cli` command-line. See http://redis.io.
