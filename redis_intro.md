@@ -39,7 +39,7 @@ An important use-case especially for microservices and distributed systems in ge
 
 Redis is typically used to share data required by microservices running in different application containers, which is like different hosts, with different filesystems.
 
-For web applications, user session state might be stored in Redis, so that it is accessible by various microservices, accessed via the session ID which might be contained in the HTTP request. (Authentication and authorisation might happen before the request reaches this service.)
+For web applications, user session state can be stored in Redis, so that it is accessible by various microservices, eg. via the session ID contained in the HTTP request. (Authentication and authorisation might happen before the request reaches this service.)
 
 <img src="http://acom.azurecomcdn.net/80C57D/cdn/images/20141229-0414-625/page/services/cache/redis.png" align="right" width="175" hspace="20"/>
 
