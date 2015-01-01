@@ -1,4 +1,3 @@
-<img src="http://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Redis_Logo.svg/500px-Redis_Logo.svg.png"/>
 
 # What is Redis?
 
@@ -18,11 +17,11 @@ Keys, and "members" of the above data types, are strings. However strings are "b
 
 Incidently, there is an operation to treat a string as an integer to be incremented - e.g. for generating sequential ids.
 
+<img src="http://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Redis_Logo.svg/500px-Redis_Logo.svg.png"/>
+
 The whole "database" is stored in memory. This deliberate "feature" gives it fantastic performance compared to on-disk databases. But it's also its "bug" that limits the database size.
 
 Considering this limitation, trimming the data set is critical - i.e. removing older data we don't actually need in memory for our use-case. (This might be archived into a disk-based database.)
-
-<img src="http://acom.azurecomcdn.net/80C57D/cdn/images/20141229-0414-625/page/services/cache/redis.png" align="left" width="150" hspace="10"/>
 
 Besides snapshots, Redis has an "append-only log" which is configurable to sync to disk every second, or after every write (slow). This enables one to trade off the level of performance vs durability, e.g. potentially losing the last second of writes in the event of a power failure or crash.
 
@@ -41,6 +40,8 @@ An important use-case especially for microservices and distributed systems in ge
 Redis is typically used to share data required by microservices running in different application containers, which is like different hosts, with different filesystems.
 
 For web applications, user session state might be stored in Redis, so that it is accessible by various microservices, accessed via the session ID which might be contained in the HTTP request. (Authentication and authorisation might happen before the request reaches this service.)
+
+<img src="http://acom.azurecomcdn.net/80C57D/cdn/images/20141229-0414-625/page/services/cache/redis.png" align="left" width="150" hspace="20"/>
 
 If not using Redis, one might use a RDBMS for persistent session state and queues. However extra management and integration effort is required when using RDBMS and SQL, compared to Redis, for such use-cases.
 
