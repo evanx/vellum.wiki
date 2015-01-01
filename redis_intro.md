@@ -1,3 +1,5 @@
+<img src="http://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Redis_Logo.svg/500px-Redis_Logo.svg.png"/>
+
 # What is Redis?
 
 Redis is a persistent in-memory key-value store. It was developed by Salvatore Sanfilippo. (Thank you so much!) 
@@ -20,7 +22,7 @@ The whole "database" is stored in memory. This deliberate "feature" gives it fan
 
 Considering this limitation, trimming the data set is critical - i.e. removing older data we don't actually need in memory for our use-case. (This might be archived into a disk-based database.)
 
-<img src="http://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Redis_Logo.svg/500px-Redis_Logo.svg.png"/>
+<img src="http://acom.azurecomcdn.net/80C57D/cdn/images/20141229-0414-625/page/services/cache/redis.png" align="left/>
 
 Besides snapshots, Redis has an "append-only log" which is configurable to sync to disk every second, or after every write (slow). This enables one to trade off the level of performance vs durability, e.g. potentially losing the last second of writes in the event of a power failure or crash.
 
