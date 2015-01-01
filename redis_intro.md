@@ -57,4 +57,4 @@ For comparative information on various NoSQL databases, see http://kkovacs.eu/ca
 
 If you want to play with Redis, it's easy to install and start without any configuration required, e.g. `apt-get install redis` and `service redis start`. Then just use the `redis-cli` command-line. See https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis for more info.
 
-See http://redis.io.
+Visit the Redis homepage at http://redis.io.
