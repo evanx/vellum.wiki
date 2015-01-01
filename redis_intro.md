@@ -51,7 +51,7 @@ In general, web developers are increasingly finding NoSQL technologies attractiv
 
 Nevertheless if one's data is relational, with foreign key relationships that must exist, and strict ACID compliance is required, then clearly an RDBMS is an appriopriate technology.
 
-However, a mix of SQL/NoSQL technologies is increasing. Redis is good for prototyping, shared memory, messaging, caching and maximum performance. As such, it might be used orthogonally and/or complementary to your SQL relational database, and/or NoSQL document store. For example, Redis might be used to cache dimensional aggregates of relational data for analytical purposes.
+A combination of SQL/NoSQL technologies is potentially advantageous. Redis is good for prototyping, shared memory, messaging, caching and maximum performance. As such, it might be used orthogonally and/or complementary to your SQL relation store, and/or NoSQL document store. For example, Redis might be used to cache dimensional aggregates of relational data for analytical purposes.
 
 For comparative information on various NoSQL databases, see http://kkovacs.eu/cassandra-vs-mongodb-vs-couchdb-vs-redis.
 
