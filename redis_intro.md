@@ -21,7 +21,7 @@ Incidently, there is an operation to treat a string as an integer to be incremen
 
 The whole "database" is stored in memory. This deliberate "feature" gives it fantastic performance compared to on-disk databases. But it's also its "bug" that limits the database size.
 
-Considering this limitation, trimming the data set is critical - i.e. removing older data we don't actually need in memory for our use-case. (Older data could be archived into a disk-based database.)
+Considering this limitation, trimming the data set is required - i.e. removing older data we don't actually need in memory for our use-case.
 
 Besides snapshots, Redis has an "append-only log" which is configurable to sync to disk every second, or after every write (slow). This enables one to trade off the level of performance vs durability, e.g. potentially losing the last second of writes in the event of a power failure or crash.
 
