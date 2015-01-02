@@ -31,7 +31,7 @@ Actually Redis has some use-cases other than as a database:
 
 An important use-case especially for microservices and distributed systems in general, is using Redis for "persistent shared memory."
 
-* "persistent" because the data is still available when our application is restarted, or indeed Redis is restarted e.g. after reboot or power failure.
+* "persistent" because the data is still available when our application is restarted, or indeed Redis is restarted e.g. after a reboot or power failure.
 
 * "shared" because it's a server which can be accessed remotely over TCP/IP by multiple application instances.
 
