@@ -11,7 +11,7 @@ The values of keys can be strings, lists, sets, sorted sets or hash tables.
 
 * Sets have unique members, i.e. no duplicates.
 
-* Sorted sets' members have a "score" which is a floating point number. Members are ranked by this score, and/or the member (string) in the case of equal scores.
+* Sorted sets' members can be given a numeric "score." Members are ranked by this score, and/or the member string in the case of equal scores.
 
 Keys, and "members" of the above data types, are strings. However strings are "binary-safe" and so can be any type of data. Often strings (as keys, values and members) are stringified ids e.g. "user:1234", or serialized objects e.g. JSON.
 
