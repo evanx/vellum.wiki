@@ -13,7 +13,7 @@ The values of keys can be strings, lists, sets, sorted sets or hash tables.
 
 * Sorted sets' members have a "score" which is a floating point number. Members are ranked by this score, and/or the member (string) in the case of equal scores. They can be fetched by rank, or a range of their scores. All scores might be set to 0 if you only wish to rank lexographically via the member string.
 
-Keys, and "members" of the above data types, are strings. However strings are "binary-safe" and so can be any type of data. Often strings (as keys, values and members) are stringified integer ids, or serialized objects e.g. JSON.
+Keys, and "members" of the above data types, are strings. However strings are "binary-safe" and so can be any type of data. Often strings (as keys, values and members) are stringified ids e.g. "user:1234", or serialized objects e.g. JSON.
 
 Incidently, there is an operation to treat a string as an integer to be incremented - e.g. for generating sequential ids.
 
