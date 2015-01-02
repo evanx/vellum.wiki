@@ -55,6 +55,6 @@ A combination of SQL/NoSQL technologies is potentially advantageous. Redis is go
 
 For comparative information on various NoSQL databases, see http://kkovacs.eu/cassandra-vs-mongodb-vs-couchdb-vs-redis.
 
-If you want to play with Redis, it's easy to install and start without any configuration required, e.g. `apt-get install redis` and `service redis start`. Then just use the `redis-cli` command-line. 
+If you want to play with Redis, it's easy to install and start without any configuration required, e.g. `apt-get install redis-server` and `service redis-server start`. Then just use the `redis-cli` command-line. 
 
 Visit the Redis homepage at http://redis.io.
