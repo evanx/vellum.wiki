@@ -25,7 +25,7 @@ Considering this limitation, trimming the data set is required - i.e. removing o
 
 Besides snapshots, Redis has an "append-only log" which is configurable to sync to disk every second, or after every write (slow). This enables one to trade off the level of performance vs durability, e.g. potentially losing the last second of writes in the event of a power failure or crash.
 
-Actually Redis has various use-cases, besides a database per se:
+Actually Redis has some use-cases other than as a database:
 
 * memory cache in place of memcached: Redis supports expiry times on keys for this purpose.
 
