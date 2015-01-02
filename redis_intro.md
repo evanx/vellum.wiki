@@ -47,7 +47,7 @@ The killer feature is that Redis might be 100x faster than an RDBMS, considering
 
 In general, web developers are increasingly finding NoSQL technologies attractive, in terms of ease of integration, performance and/or scalability.
 
-Nevertheless if one's data is relational, with foreign key relationships that must exist, and strict ACID compliance is required, then clearly an RDBMS is an appriopriate technology.
+Nevertheless if one's data is relational, with foreign key relationships that must exist, and strict ACID compliance is required e.g. for financial transactions, then clearly an RDBMS is an appriopriate technology.
 
 A combination of SQL/NoSQL technologies is potentially advantageous. Redis is good for prototyping, shared memory, messaging, caching and maximum performance. As such, it might be used orthogonally and/or complementary to your SQL relational store, and/or NoSQL document store. For example, Redis might be used to cache dimensional aggregates of relational data for analytical purposes.
 
