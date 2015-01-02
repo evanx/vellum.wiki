@@ -41,9 +41,9 @@ For web applications, user session state can be stored in Redis, so that it is a
 
 <img src="http://acom.azurecomcdn.net/80C57D/cdn/images/20141229-0414-625/page/services/cache/redis.png" align="right" width="175" hspace="20"/>
 
-If not using Redis, one might use a RDBMS for persistent session state and queues. However extra management and integration effort is required when using RDBMS and SQL, compared to Redis, for such use-cases.
+If not using Redis, one might use a RDBMS for persistent session state and queues. However Redis requires less integration and management effort than an RDBMS.
 
-The killer feature is that Redis is orders of magnitude faster than an RDBMS, considering the latency of hard disk access compared to RAM.
+Besides its convenience, Redis' killer feature is its performance, which is orders of magnitude faster than an RDBMS, considering the latency of hard disk access compared to RAM.
 
 In general, web developers are increasingly finding NoSQL technologies attractive, in terms of ease of integration, performance and/or scalability.
 
