@@ -1,3 +1,4 @@
+<img src="http://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Redis_Logo.svg/500px-Redis_Logo.svg.png"/>
 
 # What is Redis?
 
@@ -16,8 +17,6 @@ The values of keys can be strings, lists, sets, sorted sets or hash tables.
 Keys, and "members" of the above data types, are strings. However strings are "binary-safe" and so can be any type of data. Often strings (as keys, values and members) are stringified ids e.g. "user:1234", or serialized objects e.g. JSON.
 
 Incidently, there is an operation to treat a string as an integer to be incremented - e.g. for counting events, or generating sequential ids.
-
-<img src="http://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Redis_Logo.svg/500px-Redis_Logo.svg.png"/>
 
 The whole "database" is stored in memory. This gives it fantastic performance compared to on-disk databases. However, this feature limits the database size. Therefore trimming the data set is required, i.e. removing older data we don't need in memory for our use-case, perhaps even archiving it to disk.
 
