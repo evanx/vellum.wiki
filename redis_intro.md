@@ -38,7 +38,7 @@ Redis is typically used to share data required by microservices running in diffe
 
 For web applications, user session state can be stored in Redis, so that it is accessible by various microservices, eg. via the session ID contained in the HTTP request. (Authentication and authorisation could happen before the request reaches this service.)
 
-<img src="http://acom.azurecomcdn.net/80C57D/cdn/images/20141229-0414-625/page/services/cache/redis.png" align="right" width="175" hspace="20"/>
+<img src="http://www.appfirst.com/static/images/technology/integrations/logos/redis-300dpi.png" align="right" width="175" hspace="20"/>
 
 If not using Redis, one might use a RDBMS for persistent session state and queues. However Redis requires less integration and management effort than an RDBMS.
 
