@@ -1,5 +1,9 @@
 
-A script to test docker build
+In order to see try a containerized test node app, herewith my test bash script.
+
+It creates a `Dockerfile` which will pull Ubuntu 14.04 and install Node and `npm`
+
+It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we expose to the localhost. 
 
 ```shell
 which docker || exit 1
@@ -103,6 +107,25 @@ else
 fi
 ```
 
+Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important commands are the following/
+
+```shell
+  docker build -t nodetest .
+  docker run -d --name nodetest1 -p 8888:8888 nodetest 
+  docker ps -a
+  sleep 1
+  curl -s 'http://localhost:8888'; echo
+  docker rm -f nodetest1
+```
+
+where it runs the container in "detached" mode, i.e. in the background, so that the script continues to the `curl`. If we don't detach, the script blocks there, i.e. in the console of our test Node app. 
+
+Finally we hopefully cleanup by removing the container we created. Check with `docker ps` if the container is still running, stopped or removed.
+
+Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
+
+## ssh key for private repo
+
 If you need a private repo to checkout, include the following in your `Dockerfile`, to add the private key to the container.
 
 ```
@@ -117,9 +140,11 @@ and the following in your `start.sh` script.
   chmod 700 /root/.ssh
   chmod 600 /root/.ssh/*
   ssh-keyscan github.com >> /root/.ssh/known_hosts
-````
+```
 
 Then you should be able to `git clone` your private repo.
+
+## Dangerzone 
 
 The following method is in the "dangerzone" - it removes all containers from your host. This is only safe is the only container is your test one!
 
