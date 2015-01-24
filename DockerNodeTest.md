@@ -167,7 +167,9 @@ If you are using a private repo, include the following in your `Dockerfile`, to 
   ADD id_rsa /root/.ssh/
 ```
 
-and the following in your `start.sh` script.
+where you have copied the private key `id_rsa` into the directory of your `Dockerfile` e.g. `~/tmp/dockernodetest` in our example.
+
+Also add the following in your `start.sh` script to make `ssh` happy.
 
 ```shell
   touch /root/.ssh/known_hosts
