@@ -1,13 +1,15 @@
 
-OK, let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can webscale up, be resilient to failure, do continuous deployment, A/B testing, and what have you. 
+OK, so you've heard about Node, Redis, microservices and Docker. Apparently it's like a perfect storm sweeping across the interwebs.
 
-Stateless? Yes, put your state in Redis, and put your instances in Docker. To quote that guy, give unto Redis what belongs to Redis (state), and give unto Docker what belongs to Docker (stateless apps).
+So let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can webscale up, be resilient to failure, do continuous deployment, A/B testing, and what have you. 
 
-Sounds complicated? No, it's easy. "Ain't go no time for that!" Exactly, so herewith my introductory script to your apps' future way of life.
+Stateless? Yes, put your state in Redis, and put your instances in Docker. To paraphrase someone almighty, give unto Redis what belongs to Redis (state), and give unto Docker what belongs to Docker (stateless apps). (Why Redis? Because milliseconds are too slow, baby. We're talking about the interwebs, baby. Time is money.)
+
+Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introductory script to your app's future way of life.  
 
 <img src='http://tikkat.com/wp-content/uploads/2014/07/furniture-cool-stylish-small-plastic-bin-for-storage-design-ideas-with-modern-orange-lid-gorgeous-bins-for-storage.jpg'>
 
-This script creates a sample `Dockerfile` which pull Ubuntus 14.04 (about 70 megs) and installs that Node and `npm` that we love so much.
+This script creates a sample `Dockerfile` which pull Ubuntus 14.04 (about 70 megs), and installs that Node and `npm` thing that we love so much.
 
 It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.)
 
