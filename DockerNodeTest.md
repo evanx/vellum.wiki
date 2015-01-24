@@ -127,7 +127,7 @@ The test app runs on port 8888, which we publish to our host, when we run the ap
 
 So you run the above script, and then you're like, "What all just happened?" 
 
-If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost` on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. Yes that's right, some kinda magic has just happened on your Linux computer.
+If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost` on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. <i>Yes that's right, some kinda magic has just happened on your Linux computer.</i>
 
 Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the important commands in the above script are actually just the following.
 
