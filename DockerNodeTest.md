@@ -5,7 +5,7 @@ So let's get all futurized with this Docker containerization. Why? So we can spi
 
 Stateless? Yes, put your state in Redis, and put your instances in Docker. To paraphrase someone almighty, give unto Redis what belongs to Redis (your application state), and give unto Docker what belongs to Docker (your stateless microservices). 
 
-<i>(Why Redis? Because we're talking about the interwebs, baby. Time is serious money. Nobody loves you long time.)</i>
+<i>(Why Redis? Because we're talking about the interwebs, baby. RAM is fast, and response time goes straight to the bottom line. Nobody loves you long time.)</i>
 
 Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introductory script to your app's future way of life.  
 
@@ -15,7 +15,7 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that. Yeah!
 
-Before you run the script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers, which could get us both in trouble. I spun up a CoreOS droplet on Digital Ocean for a few cents - you might wanna do the same.
+Before you run the script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers, which could get us both in trouble. I spun up a CoreOS droplet on Digital Ocean for less than a cent per hour - you might wanna do the same.
 
 ```shell
 which docker || exit 1
@@ -125,7 +125,7 @@ fi
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app, and a `start.sh` script for the container to run this app. 
 
-The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is pretty rad. <i>(Yeah, now we can build us a cluster someday.)</i>
+The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is pretty rad. <i>(Yeah, now we can build us a $10 cluster.)</i>
 
 So you run the above script, and then you're like, "What all just happened?" 
 
