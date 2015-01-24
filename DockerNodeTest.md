@@ -20,6 +20,8 @@ Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu h
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 
 ```shell
+#!/bin/bash 
+
 which docker || exit 1
 
 netstat -ntlp  2>/dev/null | grep -qv 8888 || exit 1
