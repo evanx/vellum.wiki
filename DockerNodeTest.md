@@ -105,7 +105,7 @@ c0_rm_nodetest1() {
 }
 
 c0_default() {
-  c0_rm_nodetest 
+  c0_rm_nodetest1
   c0_build_nodetest 
   c0_run_detached_nodetest1
   #c0_attach_nodetest1
