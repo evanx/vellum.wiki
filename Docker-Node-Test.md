@@ -1,7 +1,7 @@
 
 A script to test docker build
 
-<pre>
+```shell
 which docker || exit 1
 
 netstat -ntlp  2>/dev/null | grep -qv 8888 || exit 1
@@ -101,7 +101,7 @@ then
 else
   c0_default
 fi
-</pre>
+```
 
 If you need a private repo to checkout, include the following in your `Dockerfile`, to add the private key to the container.
 
