@@ -15,7 +15,7 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that.
 
-Before you run the script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. (But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers!)
+Before you run the script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers, which could get us both in trouble.
 
 ```shell
 which docker || exit 1
