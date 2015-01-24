@@ -3,7 +3,7 @@ OK, let's get all futurized with this Docker containerization. Why? So we can sp
 
 Stateless? Yes, put your state in Redis, and put your instances in Docker. To quote that guy, give unto Redis what belongs to Redis (state), and give unto Docker what belongs to Docker (stateless apps).
 
-Sounds complicated? No, it's easy. "Ain't go no time for that!" Exactly, so herewith my script to get you inducted into your apps' future way of life.
+Sounds complicated? No, it's easy. "Ain't go no time for that!" Exactly, so herewith my introductory script to your apps' future way of life.
 
 <img src='http://tikkat.com/wp-content/uploads/2014/07/furniture-cool-stylish-small-plastic-bin-for-storage-design-ideas-with-modern-orange-lid-gorgeous-bins-for-storage.jpg'>
 
