@@ -168,7 +168,7 @@ Then you should be able to `git clone` your private repo.
 
 ## Dangerzone 
 
-The following method is in the "dangerzone" - it removes all containers from your host. This is only safe is the only container is your test one!
+The following method is in the "dangerzone" so beware. It removes all containers from your host. This is only safe is the only container is your test one!
 
 <pre>
 c0_rm_all() {
@@ -179,4 +179,4 @@ c0_rm_all() {
 }
 </pre>
 
-Good luck!
+Enjoy and good luck!
