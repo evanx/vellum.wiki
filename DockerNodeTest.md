@@ -71,7 +71,8 @@ c0_run_detached_nodetest1() {
   if curl -s 'http://localhost:8888' 
   then
     echo
-    echo "curl succeed! if on your locahost, try in your browser: http://localhost:8888"
+    echo "curl succeed! if on your locahost, "
+    echo "  try in your browser: http://localhost:8888"
   else 
     echo
     echo "curl failed!"
@@ -88,7 +89,8 @@ c0_attach_nodetest1() {
 }
 
 c0_exec_nodetest1_bash() {
-  echo "exec bash - press enter to see shell, ctrl-pq to detach, or type exit to stop the container"
+  echo "exec bash - press enter to see shell, ctrl-pq to detach,"
+  echo "  or type exit to stop the container"
   docker exec nodetest1 /bin/bash
   echo
   docker ps -a
