@@ -151,6 +151,13 @@ Finally we cleanup by removing the container we created. Afterwards, you should 
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
+## git checkout 
+
+If you are going to be checking out an Node app using `git`, include the following in your `Dockerfile`, to install `git`.
+```
+  RUN apt-get install -y git
+```
+
 ## ssh key for private repo
 
 If you need a private repo to checkout, include the following in your `Dockerfile`, to add the private key to the container.
