@@ -151,7 +151,7 @@ We run the container in "detached mode" via `-d`, i.e. in the background, so tha
 
 Finally we cleanup by removing the container we created. Afterwards, you should check with `docker ps` if the container is still running, stopped or removed.
 
-In the script it waits for you to "press enter," so that you can try the URL in your browser. If you are on the host e.g. your laptop, then try `http://localhost:8888` in your browser. If on a cloud server, then use its hostname.
+In the script it waits for you to "press enter," so that you can try the URL in your browser. If you are on the host e.g. your laptop, then try `http://localhost:8888` in your browser. If the host is a remote server on the cloud, then use its hostname. In this case, you might have to open port 8888 if your server is firewalled.
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
