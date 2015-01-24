@@ -123,11 +123,11 @@ fi
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app, and a `start.sh` script for the container to run this app. 
 
-The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is rad. <i>(We gonna build us a cluster, baby, one day soon, I promise.)</i>
+The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is rad. <i>(We gonna build us a cluster, baby, one day soon.)</i>
 
 So you run the above script, and then you're like, "What all just happened?" 
 
-If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost` on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. <i>Yes that's right, some kinda magic has just happened on your Linux computer.</i>
+If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost` on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. <i>Yes that's right, some kinda wonderful has just happened to your Linux computer.</i>
 
 Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the important commands in the above script are actually just the following.
 
