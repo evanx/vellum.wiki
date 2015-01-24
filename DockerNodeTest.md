@@ -135,7 +135,7 @@ So you run the above script, and then you're like, "What all just happened?"
 
 If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost` on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. <i>Yes that's right, some kinda wonderful has just happened to your Linux computer.</i>
 
-Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the important commands in the above script are actually just the following.
+Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the important commands in the above script are actually just the following, albeit as `root` e.g. `sudo -i`.
 
 ```shell
   docker build -t nodetest .
