@@ -128,7 +128,7 @@ else
 fi
 ```
 
-Yikes, what does that all do? For starters, it creates a minimal test Node web app, and a `start.sh` script for the container to run this app. 
+Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
 The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is pretty rad. <i>(Yeah, now we can build us a $10 cluster.)</i>
 
