@@ -121,7 +121,7 @@ else
 fi
 ```
 
-Jeez, what does it all do? For starters, it creates test Node app, and a `start.sh` script for the container, to run this app. 
+Yikes, what does that all do? For starters, it creates test Node app, and a `start.sh` script for the container, to run this app. 
 
 The test app runs on port 8888, which we publish to the localhost when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of the instances all running on port 80 - on the same host! We can build us a cluster, baby. One day soon.
 
