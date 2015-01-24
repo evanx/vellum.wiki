@@ -164,10 +164,9 @@ To take this further, you'll want to deploy a Node app using `git clone`. In thi
   RUN apt-get install -y git
 ```
 
-Incidently, after cloning the repo and changing into its directory, you would `npm install` your dependencies as usual.
-```
-  RUN npm install
-```
+In your `start.sh`, after cloning the repo and changing into its directory, you would `npm install` your dependencies as usual.
+
+See: http://seanmcgary.com/posts/deploying-a-nodejs-application-using-docker
 
 ## ssh key for private repo
 
