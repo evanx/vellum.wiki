@@ -121,9 +121,9 @@ else
 fi
 ```
 
-What happened? If you see "Hello, Dockerized Node World" then it worked. We `curl`'ed `localhost' on port 8888, which is bound to `docker.io` according to `netstat`, and the request was forwarded to our app inside it's container. Yes, some kinga magic has just happened on your computer system.
+What happened? If you see "Hello, Dockerized Node World" then it worked. We curl'ed `localhost' on port 8888, which is bound to `docker.io` according to `netstat`, and the request was forwarded to our test app inside its container. Yes, some kinda magic has just happened on your Linux computer.
 
-Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important commands of the above script, are actually just the following.
+Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important commands ion the above script, are actually just the following.
 
 ```shell
   docker build -t nodetest .
