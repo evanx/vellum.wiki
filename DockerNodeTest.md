@@ -5,7 +5,7 @@ So let's get all futurized with this Docker containerization. Why? So we can spi
 
 Stateless? Yes, you should put your state in Redis, and put your instances in Docker. To paraphrase someone almighty, give unto Redis what belongs to Redis (your application state) - and give unto Docker what belongs to Docker (your stateless microservices). 
 
-(Why Redis? Because milliseconds are too slow, baby. We're talking about the interwebs, baby. Time is money. But I digress.)
+<i>(Why Redis? Because milliseconds are too slow, baby. We're talking about the interwebs, baby. Time is money. But I digress.)</i>
 
 Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introductory script to your app's future way of life.  
 
@@ -13,7 +13,7 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 ## Bin Bash
 
-Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that. Now, we're talking, baby.
+Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that. <i>Now, we're talking, baby.</i>
 
 ```shell
 which docker || exit 1
@@ -123,11 +123,11 @@ fi
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app, and a `start.sh` script for the container to run this app. 
 
-The test app runs on port 8888, which we publish to the localhost when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of the instances all running on port 80 - on the same host! We can build us a cluster, baby. One day soon.
+The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is rad. <i>(We gonna build us a cluster, baby, one day soon, I promise.)</i>
 
 So you run the above script, and then you're like, "What all just happened?" 
 
-If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost' on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. Yes that's right, some kinda magic has just happened on your Linux computer.
+If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost` on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. Yes that's right, some kinda magic has just happened on your Linux computer.
 
 Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the important commands in the above script are actually just the following.
 
