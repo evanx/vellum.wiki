@@ -194,13 +194,13 @@ Then you should be able to `git clone` your private repo.
 
 The following method is in the "danger zone" so beware. It removes all containers from your host. This is only safe if the only container is your test one! So it's not included in the above script. But you might want it, so here it is.
 
-<pre>
+```shell
 c0_rm_all() {
   for name in `docker ps -a | grep -v ^CONTAINER | cut -f1 -d' '`
   do 
     docker rm -f $name
   done
 }
-</pre>
+```
 
 Enjoy and good luck! Find me at http://twitter.com/evanxsummers
