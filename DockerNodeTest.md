@@ -113,7 +113,7 @@ c0_default() {
   c0_run_detached_nodetest1
   #c0_attach_nodetest1
   #c0_exec_nodetest1_bash
-  echo "press any key to continue, to remove container"
+  echo "Press any key to continue, to remove container"
   read any
   c0_rm_nodetest1
 }
@@ -147,9 +147,11 @@ Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the
   docker rm -f nodetest1
 ```
 
-You see, it runs the container in "detached" mode, i.e. in the background, so that the script continues to the `curl`. If we don't detach, the script blocks there, i.e. in the console of our test Node app, which is cool, but then nothing else seems to happen.
+We run the container in "detached mode" via `-d`, i.e. in the background, so that the script continues to the `curl`. If we don't detach, the script blocks there, i.e. in the console of our test Node app, which is cool, but then nothing else seems to happen.
 
 Finally we cleanup by removing the container we created. Afterwards, you should check with `docker ps` if the container is still running, stopped or removed.
+
+In the script it waits for you to "press enter," so that you can try the URL in your browser. If you are on the host e.g. your laptop, then try `http://localhost:8888` in your browser. If on a cloud server, then use its hostname.
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
