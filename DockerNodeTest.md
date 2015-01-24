@@ -1,7 +1,7 @@
 
 OK, so you've heard about Node, Redis, microservices and Docker. Apparently it's like a perfect storm sweeping across the interwebs.
 
-So let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can webscale up, be resilient to failure, do continuous deployment, A/B testing, and what have you. 
+So let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can web scale out, be resilient to failure, do continuous deployment, A/B testing, and what have you. 
 
 Stateless? Yeah, you can put your state in Redis, and put your instances in Docker. (Why Redis? Because we're talking about the interwebs. RAM is fast, and response time goes straight to the bottom line. Nobody loves you long time. But I digress.)
 
