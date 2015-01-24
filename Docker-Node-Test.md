@@ -105,19 +105,19 @@ fi
 
 If you need a private repo to checkout, include the following in your `Dockerfile`, to add the private key to the container.
 
-<pre>
+```
   RUN mkdir /root/.ssh
   ADD id_rsa /root/.ssh/
-</pre>
+```
 
 and the following in your `start.sh` script.
 
-<pre>
+```shell
   touch /root/.ssh/known_hosts
   chmod 700 /root/.ssh
   chmod 600 /root/.ssh/*
   ssh-keyscan github.com >> /root/.ssh/known_hosts
-</pre>
+````
 
 Then you should be able to `git clone` your private repo.
 
