@@ -13,7 +13,7 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 ## Bin Bash
 
-Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that. <i>Now, we're talking, baby.</i>
+Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that.
 
 ```shell
 which docker || exit 1
