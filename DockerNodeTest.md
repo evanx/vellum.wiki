@@ -5,7 +5,7 @@ So let's get all futurized with this Docker containerization. Why? So we can spi
 
 Stateless? Yes, you should put your state in Redis, and put your instances in Docker. To paraphrase someone almighty, give unto Redis what belongs to Redis (your application state) - and give unto Docker what belongs to Docker (your stateless microservices). 
 
-<i>(Why Redis? Because milliseconds are too slow, baby. We're talking about the interwebs, baby. Time is money. But I digress.)</i>
+<i>(Why Redis? Because we're talking about the interwebs, baby. Time is serious money. Nobody loves you long time.)</i>
 
 Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introductory script to your app's future way of life.  
 
