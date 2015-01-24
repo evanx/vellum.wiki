@@ -164,6 +164,12 @@ If you want to deploy an Node app using `git`, include the following in your `Do
   RUN apt-get install -y git
 ```
 
+Incidently, after cloning the repo and changing into its directory, you would `npm install` your dependencies as usual.
+
+```
+  RUN npm install
+```
+
 ## ssh key for private repo
 
 If you are using a private repo, include the following in your `Dockerfile`, to add the private key to the container.
