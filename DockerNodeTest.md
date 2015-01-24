@@ -159,13 +159,12 @@ Incidently, I found that the `attach` and `exec` commands (and `--add-host` opti
 
 ## git clone 
 
-If you want to deploy an Node app using `git`, include the following in your `Dockerfile`, to install `git`.
+To take this further, you'll want to deploy a Node app using `git clone`. In this case, include the following in your `Dockerfile`, to install `git`.
 ```
   RUN apt-get install -y git
 ```
 
 Incidently, after cloning the repo and changing into its directory, you would `npm install` your dependencies as usual.
-
 ```
   RUN npm install
 ```
