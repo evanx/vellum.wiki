@@ -179,4 +179,4 @@ c0_rm_all() {
 }
 </pre>
 
-Enjoy and good luck!
+Enjoy and good luck! Find me at http://twitter.com/evanxsummers
