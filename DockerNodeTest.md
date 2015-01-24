@@ -13,9 +13,9 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 ## Bin Bash
 
-Let's create a script creates a sample `Dockerfile` which pulls Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm`. Yeah, baby.
+Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that. Now, we're talking, baby.
 
-It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.)
+It also creates a `start.sh` script for the container, which runs the "Hello World" Node app. It runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of the instances all running on port 80 - on the same host! We can build us a cluster baby, one day soon.
 
 ```shell
 which docker || exit 1
