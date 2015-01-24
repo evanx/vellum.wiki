@@ -22,9 +22,9 @@ which docker || exit 1
 
 netstat -ntlp  2>/dev/null | grep -qv 8888 || exit 1
 
-mkdir -p ~/dockernodetest 
+mkdir -p ~/tmp/dockernodetest 
 
-cd ~/dockernodetest || exit 1
+cd ~/tmp/dockernodetest || exit 1
 
 pwd
 
