@@ -153,6 +153,8 @@ The script waits for you to "press enter," so that you can try the URL in your b
 
 Finally we clean up by removing the container we created. Afterwards, you should check using `docker ps` if the container is still running, stopped or removed.
 
+## gottas
+
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
 ## git clone 
