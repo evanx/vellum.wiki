@@ -15,8 +15,6 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 Let's create a script creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that. Now, we're talking, baby.
 
-It also creates a `start.sh` script for the container, which runs the "Hello World" Node app. It runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of the instances all running on port 80 - on the same host! We can build us a cluster, baby. One day soon.
-
 ```shell
 which docker || exit 1
 
@@ -123,9 +121,15 @@ else
 fi
 ```
 
-What happened? If you see "Hello, Dockerized Node World" then it worked. We curl'ed `localhost' on port 8888, which is bound to `docker.io` according to `netstat`, and the request was forwarded to our test app inside its container. Yes, some kinda magic has just happened on your Linux computer.
+Jeez, what does it all do? For starters, it creates test Node app, and a `start.sh` script for the container, to run this app. 
 
-Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important commands ion the above script, are actually just the following.
+The test app runs on port 8888, which we publish to the localhost when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of the instances all running on port 80 - on the same host! We can build us a cluster, baby. One day soon.
+
+So you run the above script, and then you're like, "What all just happened?" 
+
+If you see "Hello, Dockerized Node World" then it worked! We curl'ed `localhost' on port 8888, which is bound to `docker.io` according to `netstat`. That there HTTP request was forwarded to our test app inside its container. Yes that's right, some kinda magic has just happened on your Linux computer.
+
+Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the important commands in the above script are actually just the following.
 
 ```shell
   docker build -t nodetest .
@@ -136,9 +140,9 @@ Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important comm
   docker rm -f nodetest1
 ```
 
-where it runs the container in "detached" mode, i.e. in the background, so that the script continues to the `curl`. If we don't detach, the script blocks there, i.e. in the console of our test Node app. 
+You see, it runs the container in "detached" mode, i.e. in the background, so that the script continues to the `curl`. If we don't detach, the script blocks there, i.e. in the console of our test Node app, which is cool, but then nothing else seems to happen.
 
-Finally we hopefully cleanup by removing the container we created. Check with `docker ps` if the container is still running, stopped or removed.
+Finally we cleanup by removing the container we created. Afterwards, you should check with `docker ps` if the container is still running, stopped or removed.
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
