@@ -13,7 +13,7 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that (40 megs). <i>Yeah!</i>
 
-Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. I spun up a CoreOS droplet on Digital Ocean for less than a cent per hour - you might wanna do the same.
+Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. I spun up a temporary CoreOS droplet on Digital Ocean - you might wanna do the same.
 
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 
