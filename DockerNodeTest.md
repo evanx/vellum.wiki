@@ -7,7 +7,7 @@ Stateless? Yeah, you can put your state in Redis, and put your instances in Dock
 
 Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introductory script to your app's future way of life.  
 
-<img src='http://tikkat.com/wp-content/uploads/2014/07/furniture-cool-stylish-small-plastic-bin-for-storage-design-ideas-with-modern-orange-lid-gorgeous-bins-for-storage.jpg'>
+<img src='http://sdtimes.com/wp-content/uploads/2014/07/Tupperware-food-plastic-c-008.jpg'>
 
 ## Bin Bash
 
