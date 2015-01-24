@@ -1,9 +1,13 @@
 
-In order to see try a containerized test node app, herewith my test bash script.
+OK, let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can go webscale up, be resilient to failure, do continuous deployment, A/B testing, and what have you. 
 
-It creates a `Dockerfile` which will pull Ubuntu 14.04 and install Node and `npm`
+Stateless? Yes, put your state in Redis, and put your instances in Docker. To quote that guy, give unto Redis what belongs to Redis (state), and give unto Docker what belongs to Docker (stateless apps).
 
-It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we expose to the localhost. 
+Sounds complicated? No, it's easy. "Ain't go no time for that!" Exactly, so herewith my script to get you inducted into your apps' future way of life.
+
+This script creates a sample `Dockerfile` which pull Ubuntus 14.04 (about 70 megs) and installs that Node and `npm` that we love so much.
+
+It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.)
 
 ```shell
 which docker || exit 1
@@ -20,7 +24,7 @@ echo "
   var http = require('http');
   http.createServer(function (req, res) {
     res.writeHead(200, {'Content-Type': 'text/plain'});
-    res.end('Hello, Dockerized Node World');
+    res.end('Hello, Dockerized Node World!');
   }).listen(8888);
   console.info('test web app started');
 " > index.js
@@ -40,6 +44,7 @@ echo "
   ADD start.sh /tmp/
   ADD index.js /tmp/
   RUN chmod +x /tmp/start.sh
+  EXPOSE 8888
   CMD /tmp/start.sh
 " > Dockerfile
 
@@ -54,6 +59,7 @@ c0_run_detached_nodetest1() {
   docker run -d --name nodetest1 -p 8888:8888 nodetest 
   docker ps -a
   sleep 1
+  echo
   if curl -s 'http://localhost:8888' 
   then
     echo
@@ -107,7 +113,9 @@ else
 fi
 ```
 
-Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important commands are the following/
+What happened? If you see "Hello, Dockerized Node World" then it worked. We `curl`'ed `localhost' on port 8888, which is bound to `docker.io` according to `netstat`, and the request was forwarded to our app inside it's container. Yes, some kinga magic has just happened on your computer system.
+
+Besides creating the `index.js`, `start.sh` and `Dockerfile`, the important commands of the above script, are actually just the following.
 
 ```shell
   docker build -t nodetest .
