@@ -77,7 +77,7 @@ c0_run_detached_nodetest1() {
     echo
     echo "curl failed!"
   fi
-  echo "if you interrrupt this script, check: docker ps -a"
+  echo "if you interrupt this script, check: docker ps -a"
   echo "and if necessary, to cleanup: docker rm -f nodetest1"
 }
 
