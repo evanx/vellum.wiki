@@ -5,7 +5,7 @@ Stateless? Yes, put your state in Redis, and put your instances in Docker. To qu
 
 Sounds complicated? No, it's easy. "Ain't go no time for that!" Exactly, so herewith my script to get you inducted into your apps' future way of life.
 
-<img src='http://www.howtocleanstuff.net/wp-content/uploads/tupperware.jpg'>
+<img src='http://tikkat.com/wp-content/uploads/2014/07/furniture-cool-stylish-small-plastic-bin-for-storage-design-ideas-with-modern-orange-lid-gorgeous-bins-for-storage.jpg'>
 
 This script creates a sample `Dockerfile` which pull Ubuntus 14.04 (about 70 megs) and installs that Node and `npm` that we love so much.
 
