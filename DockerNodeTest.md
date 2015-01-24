@@ -149,9 +149,9 @@ Besides creating the sample `index.js`, `start.sh` and `Dockerfile` for you, the
 
 We run the container in "detached mode" via `-d`, i.e. in the background, so that the script continues to the `curl`. If we don't detach, the script blocks there, i.e. in the console of our test Node app, which is cool, but then nothing else seems to happen.
 
-Finally we cleanup by removing the container we created. Afterwards, you should check with `docker ps` if the container is still running, stopped or removed.
+The script waits for you to "press enter," so that you can try the URL in your browser. If you are on the host e.g. your laptop, then try `http://localhost:8888` in your browser. If the host is a remote server on the cloud, then use its hostname. In this case, you might have to open port 8888 if your server is firewalled.
 
-In the script it waits for you to "press enter," so that you can try the URL in your browser. If you are on the host e.g. your laptop, then try `http://localhost:8888` in your browser. If the host is a remote server on the cloud, then use its hostname. In this case, you might have to open port 8888 if your server is firewalled.
+Finally we clean up by removing the container we created. Afterwards, you should check using `docker ps` if the container is still running, stopped or removed.
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
