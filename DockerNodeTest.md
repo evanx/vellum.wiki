@@ -5,6 +5,8 @@ Stateless? Yes, put your state in Redis, and put your instances in Docker. To qu
 
 Sounds complicated? No, it's easy. "Ain't go no time for that!" Exactly, so herewith my script to get you inducted into your apps' future way of life.
 
+<img src='http://www.howtocleanstuff.net/wp-content/uploads/tupperware.jpg'>
+
 This script creates a sample `Dockerfile` which pull Ubuntus 14.04 (about 70 megs) and installs that Node and `npm` that we love so much.
 
 It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.)
