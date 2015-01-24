@@ -11,7 +11,9 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 <img src='http://tikkat.com/wp-content/uploads/2014/07/furniture-cool-stylish-small-plastic-bin-for-storage-design-ideas-with-modern-orange-lid-gorgeous-bins-for-storage.jpg'>
 
-This script creates a sample `Dockerfile` which pull Ubuntus 14.04 (about 70 megs), and installs that Node and `npm` thing that we love so much.
+## Bin Bash
+
+Let's create a script creates a sample `Dockerfile` which pulls Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm`. Yeah, baby.
 
 It also creates a `start.sh` script for the container, which runs the "Hello World" Node app, which runs on port 8888, which we publish to the localhost. (Hopefully port 8888 is not used on your host.)
 
