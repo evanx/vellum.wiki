@@ -186,7 +186,7 @@ Also add the following in your `start.sh` script to make `ssh` happy.
 
 Then you should be able to `git clone` your private repo.
 
-## Dange rzone 
+## Danger zone 
 
 The following method is in the "danger zone" so beware. It removes all containers from your host. This is only safe if the only container is your test one! So it's not included in the above script. But you might want it, so here it is.
 
