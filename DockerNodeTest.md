@@ -5,7 +5,7 @@ So let's get all futurized with this Docker containerization. Why? So we can spi
 
 <img src='http://sdtimes.com/wp-content/uploads/2014/07/Tupperware-food-plastic-c-008.jpg'>
 
-## Bin Bash
+### Bin Bash
 
 Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that (40 megs).
 
@@ -149,11 +149,11 @@ The script waits for you to "press enter," so that you can try the URL in your b
 
 Finally we clean up by removing the container we created. Afterwards, you should check using `docker ps` if the container is still running, stopped or removed.
 
-## GotYa's
+### GotYa's
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
-## git clone 
+### git clone 
 
 To take this further, you'll want to deploy a Node app using `git clone`. In this case, include the following in your `Dockerfile`, to install `git`.
 ```
@@ -164,7 +164,7 @@ In your `start.sh`, after cloning the repo and changing into its directory, you 
 
 See: http://seanmcgary.com/posts/deploying-a-nodejs-application-using-docker
 
-## ssh key for private repo
+### ssh key for private repo
 
 If you are using a private repo, include the following in your `Dockerfile`, to add the private key to the container.
 
@@ -186,7 +186,7 @@ Also add the following in your `start.sh` script to make `ssh` happy.
 
 Then you should be able to `git clone` your private repo.
 
-## Danger zone 
+### Danger zone 
 
 The following method is in the "danger zone" so beware. It removes all containers from your host. This is only safe if the only container is your test one! So it's not included in the above script. But you might want it, so here it is.
 
@@ -199,7 +199,7 @@ c0_rm_all() {
 }
 ```
 
-## Furthermore
+### Furthermore
 
 Our microservices could use Redis' pubsub and message queues to collaborate. 
 
