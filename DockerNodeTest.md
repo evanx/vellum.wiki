@@ -207,4 +207,6 @@ We might use Nginx and/or build a custom router in Node, which can handle our au
 
 We should enable centralized configuration and logging.
 
-Enjoy and good luck! Find me at http://twitter.com/evanxsummers
+Enjoy and good luck! 
+
+Find me at http://twitter.com/evanxsummers
