@@ -130,19 +130,14 @@ You can copy and paste the following commands to fetch the script.
 mkdir -p ~/tmp
 cd ~/tmp
 curl -s -O https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
-less dockertest.sh
+cat dockertest.sh
+chmod +x dockertest.sh
+sudo ./dockertest.sh
 ```
 
 It fetches and runs the main script:
 
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
-
-Run the script as follows.
-
-```shell
-chmod +x dockertest.sh
-sudo ./dockertest.sh
-```
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
