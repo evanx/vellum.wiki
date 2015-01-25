@@ -1,9 +1,7 @@
 
 OK, so you've heard about Node, Redis, microservices and Docker. Apparently it's like a perfect storm sweeping across the interwebs.
 
-So let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can web scale out, be resilient to failure, do continuous deployment, A/B testing, and what have you. 
-
-We could put our shared application state in Redis, and run our microservices in Docker containers. Our microservices could use Redis' pubsub and message queues to collaborate. We might use Nginx and/or build a custom router in Node, which can handle our authentication and authorisation concerns.
+So let's get all futurized with this Docker containerization. Why? So we can spin up multiple instances of our stateless Node apps. Why? So we can web scale out, be resilient to failure, do continuous deployment, A/B testing, and what have you. We could put our shared application state in Redis. 
 
 <img src='http://sdtimes.com/wp-content/uploads/2014/07/Tupperware-food-plastic-c-008.jpg'>
 
@@ -203,6 +201,10 @@ c0_rm_all() {
 
 ## furthermore
 
-We should try Redis' pubsub and message queues, for communication and collaboration between containerized microservices. And centralized configuration and logging.
+Our microservices could use Redis' pubsub and message queues to collaborate. 
+
+We might use Nginx and/or build a custom router in Node, which can handle our authentication and authorisation concerns. 
+
+We should also enable centralized configuration and logging.
 
 Enjoy and good luck! Find me at http://twitter.com/evanxsummers
