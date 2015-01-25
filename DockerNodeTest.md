@@ -205,6 +205,6 @@ Our microservices could use Redis' pubsub and message queues to collaborate.
 
 We might use Nginx and/or build a custom router in Node, which can handle our authentication and authorisation concerns. 
 
-We should also enable centralized configuration and logging.
+We should enable centralized configuration and logging.
 
 Enjoy and good luck! Find me at http://twitter.com/evanxsummers
