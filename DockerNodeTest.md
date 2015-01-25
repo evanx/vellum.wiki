@@ -147,6 +147,8 @@ We run the container in "detached mode" via `-d`, i.e. in the background, so tha
 
 The script waits for you to "press enter," so that you can try the URL in your browser. If you are on the host e.g. your laptop, then try `http://localhost:8888` in your browser. If the host is a remote server on the cloud, then use its hostname. In this case, you might have to open port 8888 if your server is firewalled.
 
+<img src="http://i58.tinypic.com/avsis6.png" style="border: solid 1px #aaa">
+
 Finally we clean up by removing the container we created. Afterwards, you should check using `docker ps` if the container is still running, stopped or removed.
 
 ### GotYa's
