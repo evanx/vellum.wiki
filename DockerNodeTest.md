@@ -9,7 +9,7 @@ So let's get all futurized with this Docker containerization. Why? So we can spi
 
 Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that (40 megs).
 
-It has been tested on an Ubuntu 14.04 droplet (Docker 1.0), AWS CentOS 6 and a CoreOS droplet. It failed on an Ubuntu 14.10 laptop (Docker 1.2), and on my Atlantic.net Ubuntu 14.04 cloud server.
+It has been tested on an Ubuntu 14.04 droplet (Docker 1.0), AWS CentOS 6 and a CoreOS droplet. It failed on an Ubuntu 14.10 laptop (Docker 1.2), and on another Ubuntu 14.04 cloud server.
 
 Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. Perhaps spin up a temporary CoreOS droplet.
 
