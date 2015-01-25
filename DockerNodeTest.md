@@ -170,7 +170,7 @@ Finally we clean up by removing the container we created. Afterwards, you should
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of `docker` (1.3).
 
-As alluded to earlier, it failed on an Ubuntu 14.10 laptop (Docker 1.2), and on another Ubuntu 14.04 cloud server. However it worked on my Ubuntu 14.04 laptop, and my 14.04 cloud server.
+As alluded to earlier, the script failed altogether on an Ubuntu 14.10 laptop (Docker 1.2), and on another Ubuntu 14.04 cloud server. However it worked on my Ubuntu 14.04 laptop, and my 14.04 cloud server.
 
 ### git clone 
 
