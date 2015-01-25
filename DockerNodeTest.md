@@ -9,6 +9,8 @@ So let's get all futurized with this Docker containerization. Why? So we can spi
 
 Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that (40 megs).
 
+It has been tested on Ubuntu 14.04, CentOS 6 and CoreOS. However, it fails on 14.10 (`docker -v` 1.2).
+
 Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. Perhaps spin up a temporary CoreOS droplet.
 
 ```shell
@@ -129,14 +131,18 @@ mkdir -p ~/tmp
 cd ~/tmp
 curl -s -O https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 less dockertest.sh
-chmod +x dockertest.sh
-sudo ./dockertest.sh
 ```
 
 It fetches and runs the main script:
 
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 
+Run the script as follows.
+
+```shell
+chmod +x dockertest.sh
+sudo ./dockertest.sh
+```
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
