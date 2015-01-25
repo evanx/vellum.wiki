@@ -11,9 +11,9 @@ Sounds complicated. "Ain't go no time for that!" Exactly, so herewith my introdu
 
 ## Bin Bash
 
-Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that (40 megs). <i>Yeah!</i>
+Let's create a bash script that creates a sample `Dockerfile` which pulls the basic Ubuntu 14.04 Docker image (about 70 megs), then installs Node and `npm` on top of that (40 megs).
 
-Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. I spun up a temporary CoreOS droplet on Digital Ocean - you might wanna do the same.
+Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. Perhaps spin up a temporary CoreOS droplet.
 
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 
@@ -130,7 +130,7 @@ fi
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
-The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is pretty rad. <i>(Yeah, now we can build us a $10 cluster.)</i>
+The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) It can as easily run on port 80. And we can have hundreds of instances all running on port 80, on the same host, which is pretty rad.
 
 So you run the above script, and then you're like, "What all just happened?" 
 
