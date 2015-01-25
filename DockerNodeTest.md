@@ -139,6 +139,8 @@ It fetches and runs the main script:
 
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 
+### Technicalities
+
 Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
 The test app runs on port 8888, which we publish to our host, when we run the app container. (Hopefully port 8888 is not used on your host.) 
