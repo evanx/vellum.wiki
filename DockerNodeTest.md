@@ -12,16 +12,6 @@ Let's create a bash script that creates a sample `Dockerfile` which pulls the ba
 Before you `sudo` this script, `sudo apt-get install docker.io` on your Ubuntu host, or `yum install docker` and `service docker start` on your CentOS. But only try this at home on your laptop or some disposal test cloud server, and certainly not on any production servers - which could get us both in trouble. Perhaps spin up a temporary CoreOS droplet.
 
 ```shell
-  mkdir ~/tmp; cd ~/tmp && (
-    curl -s https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh -O
-    less dockertest.sh
-    sudo sh dockertest.sh
-  )
-```
-
-https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
-
-```shell
 #!/bin/bash 
 
 which docker || exit 1
@@ -131,6 +121,22 @@ else
   c0_default
 fi
 ```
+
+You can copy and paste the following commands to fetch the script.
+
+```shell
+mkdir -p ~/tmp
+cd ~/tmp
+curl -s -O https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
+less dockertest.sh
+chmod +x dockertest.sh
+sudo ./dockertest.sh
+```
+
+It fetches and runs the main script:
+
+https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
+
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
