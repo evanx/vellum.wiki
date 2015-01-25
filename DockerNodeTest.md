@@ -139,7 +139,7 @@ It fetches and runs the main script:
 
 https://raw.githubusercontent.com/evanx/docker-node-test/master/dockertest.sh
 
-### Technicalities
+### The technicalities
 
 Yikes, what does that all do? For starters, it creates a minimal test Node web app `index.js`, and a `start.sh` script for the container to run this app. 
 
@@ -168,7 +168,7 @@ Finally we clean up by removing the container we created. Afterwards, you should
 
 <img src="http://oi60.tinypic.com/ra3ert.jpg">
 
-### GotYa's
+### The gotcha's
 
 Incidently, I found that the `attach` and `exec` commands (and `--add-host` option on `run`) didn't work for me on an Ubuntu 14.04 host (with `docker -v` showing 1.0), but did work on a CoreOS droplet, which has an up to date version of Docker (1.3).
 
