@@ -35,7 +35,7 @@ From http://en.wikipedia.org/wiki/Scrypt,
 
   However, a brute force attack would likely need to perform the operation billions of times at which point the time requirements become significant and, ideally, prohibitive.</i>
 
-<a href="https://www.owasp.org/index.php/Password_Storage_Cheat_Sheet"><img src="https://www.owasp.org/skins/monobook/ologo.png"/></a>
+<a href="https://www.owasp.org/index.php/Password_Storage_Cheat_Sheet"><img src="https://www.owasp.org/skins/owasplogo.png" align="left" style="margin-right:4px"/></a>
 
 From https://www.owasp.org/index.php/Hashing_Java,
 
@@ -265,4 +265,3 @@ Finally, in "Password Cipher," we'll encrypt the password salt in our database, 
 <h4>Resources</h4>
 
 https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/Passwords.java"><tt>Passwords</tt></a>
-
