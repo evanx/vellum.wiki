@@ -35,9 +35,9 @@ From http://en.wikipedia.org/wiki/Scrypt,
 
   However, a brute force attack would likely need to perform the operation billions of times at which point the time requirements become significant and, ideally, prohibitive.</i>
 
-<a href="https://www.owasp.org/index.php/Password_Storage_Cheat_Sheet"><img src="https://www.owasp.org/skins/owasplogo.png" align="left" style="margin-right:4px"/></a>
-
 From https://www.owasp.org/index.php/Hashing_Java,
+
+<a href="https://www.owasp.org/index.php/Password_Storage_Cheat_Sheet"><img src="https://www.owasp.org/skins/owasplogo.png" align="left" style="margin-right:4px"/></a>
 
   <i>If each password is simply hashed, identical passwords will have the same hash. This has two drawbacks:
 
