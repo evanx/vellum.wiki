@@ -37,7 +37,7 @@ From http://en.wikipedia.org/wiki/Scrypt,
 
 From https://www.owasp.org/index.php/Hashing_Java,
 
-<a href="https://www.owasp.org/index.php/Password_Storage_Cheat_Sheet"><img src="https://www.owasp.org/skins/owasplogo.png" align="left" style="margin-right:8px"/></a>
+<a href="https://www.owasp.org/index.php/Password_Storage_Cheat_Sheet"><img src="https://www.owasp.org/skins/owasplogo.png" align="left" hspace="4"/></a>
 
   <i>If each password is simply hashed, identical passwords will have the same hash. This has two drawbacks:
 
