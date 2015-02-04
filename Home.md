@@ -1,10 +1,18 @@
-### Latest
+### Latest articles
 
 [Docker Node Test](DockerNodeTest) (January 2015)
 
 [What is Redis?](wiki/redis_intro) (December 2014)
 
-### Popular
+### Featured, on Java crypto
+
+[Dual Control](DualControl) (2013)
+
+[Local CA](LocalCa) (2013)
+
+[ExplicitTrustManager](ExplicitTrustManager) (2013)
+
+### Popular, on Java crypto
 
 [Password Salt](PasswordSalt) (January 2013)
 
