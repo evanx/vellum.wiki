@@ -2,7 +2,7 @@
 
 [Docker Node Test](DockerNodeTest) (January 2015)
 
-[What is Redis?](wiki/redis_intro) (December 2014)
+[Redis Intro](wiki/redis_intro) (December 2014)
 
 ### Featured: "The secret series" (Java crypto)
 
