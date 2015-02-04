@@ -28,7 +28,3 @@ The following series are published on [java.net/blogs/evanx](https://www.java.ne
 
 [Bin Bash](wiki/BinBash) - Tips and trips for shell scripts.
 
-#### Drafts
-
-Latest draft: [ExplicitTrustManager](wiki/ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
-
