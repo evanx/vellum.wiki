@@ -16,6 +16,8 @@ These were never finally published on my java.net blog. Hence the "secret series
 
 ### Popular (Java crypto)
 
+These were published on my java.net blog, with a relatively high number of reads e.g. 10k.
+
 [Password Salt](PasswordSalt) (January 2013)
 
 [Google Authenticator](GoogleAuthenticator) (November 2012)
