@@ -24,7 +24,7 @@ These were published on my [java.net blog](https://www.java.net/blogs/evanx), wi
 
 ### Series 
 
-The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
+The following series are published on [my blog](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
 [Enigma Posts](wiki/EnigmaPosts) - A trilogy in a few parts, on Java crypto.
 
