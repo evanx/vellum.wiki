@@ -6,11 +6,11 @@
 
 ### Featured: "The secret series" (Java crypto)
 
-[Dual Control](DualControl) (2013)
+[Dual Control](DualControl) (November 2013)
 
-[Local CA](LocalCa) (2013)
+[Local CA](LocalCa) (October 2013)
 
-[ExplicitTrustManager](ExplicitTrustManager) (2013)
+[ExplicitTrustManager](ExplicitTrustManager) (December 2013)
 
 ### Popular (Java crypto)
 
