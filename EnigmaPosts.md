@@ -13,8 +13,10 @@ These articles are drafted here, and published on my blog, [java.net/blogs/evanx
 Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PasswordHash.java) and its <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PBECipher.java">`PBECipher.java`</a>
 
 
-#### Unpublished drafts
+#### "Unpublished drafts"
 
-* Latest draft: [ExplicitTrustManager](ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
+These never made it to be published on my blog. As such they are "abandoned drafts." However I revised them a number of times, and the "Dual Control" code is in production, and passed PCI compliance.
+
+* [ExplicitTrustManager](ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
 * [Local CA](LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
 * [Dual Control](DualControl), [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
