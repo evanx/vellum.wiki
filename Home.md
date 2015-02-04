@@ -32,3 +32,6 @@ The following series are published on [java.net/blogs/evanx](https://www.java.ne
 
 [Bin Bash](wiki/BinBash) - Tips and trips for shell scripts.
 
+The "secret series" was not published on my java.net blogs, but was drafted and "published" here.
+
+[The Secret Series](wiki/SecretSeries) - A trilogy on Java crypto, including "Dual Control" for PCI.
