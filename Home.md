@@ -4,7 +4,7 @@
 
 [What is Redis?](wiki/redis_intro) (December 2014)
 
-### Featured, on Java crypto
+### Featured, "The Secrets Drafts" series, on Java crypto
 
 [Dual Control](DualControl) (2013)
 
