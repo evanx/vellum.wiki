@@ -24,6 +24,8 @@ These were never finally published on my java.net blog. Hence the "secret series
 
 The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
+[The Secret Series](wiki/SecretSeries) - A trilogy on Java crypto, including "Dual Control" for PCI.
+
 [Enigma Posts](wiki/EnigmaPosts) - A trilogy in a few parts, on Java crypto.
 
 [Timestamped](wiki/Timestamped) - The 2012 trilogy in a few parts, on monitoring.
