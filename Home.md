@@ -6,7 +6,7 @@
 
 ### Featured: "The secret series" (Java crypto)
 
-These were never finally published on my java.net blog. Hence the name.
+These were never finally published on my [java.net blog](https://www.java.net/blogs/evanx). Hence the name.
 
 [Dual Control](DualControl) (November 2013)
 
@@ -16,7 +16,7 @@ These were never finally published on my java.net blog. Hence the name.
 
 ### Popular (Java crypto)
 
-These were published on my java.net blog, with a relatively high number of reads e.g. 10k.
+These were published on my [java.net blog](https://www.java.net/blogs/evanx), with a relatively high number of reads e.g. 10k.
 
 [Password Salt](PasswordSalt) (January 2013)
 
