@@ -4,7 +4,7 @@
 
 [What is Redis?](wiki/redis_intro) (December 2014)
 
-### Featured, "The Secrets Drafts" series, on Java crypto
+### Featured: "The secret series" (Java crypto)
 
 [Dual Control](DualControl) (2013)
 
@@ -12,7 +12,7 @@
 
 [ExplicitTrustManager](ExplicitTrustManager) (2013)
 
-### Popular, on Java crypto
+### Popular (Java crypto)
 
 [Password Salt](PasswordSalt) (January 2013)
 
