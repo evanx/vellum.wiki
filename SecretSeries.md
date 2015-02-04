@@ -1,4 +1,4 @@
-### The secret series
+### The Secret Series
 
 These never made it as far as being published on my java.net blog. Hence the "secret series." They are somewhat "abandoned drafts," because I was too busy with a new job in 2014. However I revised them a huge number of times in 2013, and the code presented in "Dual Control" code is in production, and passed PCI compliance. And actually, this is the Java work I am most proud of.
 
