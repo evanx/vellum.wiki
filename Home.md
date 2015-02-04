@@ -1,4 +1,8 @@
+### Latest
 
+[What is Redis?](wiki/redis_intro)
+
+### Series 
 
 The following series are published on [java.net/blogs/evanx](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
