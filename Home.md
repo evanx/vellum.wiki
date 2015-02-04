@@ -6,7 +6,7 @@
 
 ### Featured: "The secret series" (Java crypto)
 
-These were never finally published on my java.net blog. Hence the "secret series."
+These were never finally published on my java.net blog. Hence the name.
 
 [Dual Control](DualControl) (November 2013)
 
