@@ -15,7 +15,9 @@ Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellumc
 
 #### "Unpublished drafts"
 
-These never made it to be published on my blog. As such they are "abandoned drafts." However I revised them a number of times, and the "Dual Control" code is in production, and passed PCI compliance.
+These never made it as far as being published on my java.net blog. As such they are "abandoned drafts," because I was too busy with a new job in 2014.
+
+However I revised them a huge number of times in 2013, and the code presented in "Dual Control" code is in production, and passed PCI compliance.
 
 * [ExplicitTrustManager](ExplicitTrustManager), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
 * [Local CA](LocalCa), [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
