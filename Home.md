@@ -6,6 +6,8 @@
 
 ### Featured: "The secret series" (Java crypto)
 
+These were never finally published on my java.net blog. Hence the "secret series."
+
 [Dual Control](DualControl) (November 2013)
 
 [Local CA](LocalCa) (October 2013)
