@@ -170,11 +170,9 @@ If our server is compromised, the attacker might inject a fraudulent client cert
 
 When we discover that our server is compromised, we must of course change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
-
 <h4>Moreover</h4>
 
-In an upcoming article, we'll introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
-
+In the sequel [Client Authentication](ClientAuthentication), we introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
 
 <h4>Resources</h4>
 
@@ -184,5 +182,4 @@ https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vel
 <h4>Other reading</h4>
 
 Also relating to Java crypto in this blog: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
-
 
