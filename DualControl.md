@@ -745,9 +745,10 @@ public class FileServer {
    ...
    public void call() throws Exception {
       SSLContext sslContext = SSLContexts.create(true, "fileserver.ssl", 
-              System.getProperties(), new MockableConsoleAdapter(System.console()));
-      SSLServerSocket serverSocket = (SSLServerSocket) sslContext.getServerSocketFactory().
-              createServerSocket(port, backlog, localAddress);
+         System.getProperties(), new MockableConsoleAdapter(System.console()));
+      SSLServerSocket serverSocket = (SSLServerSocket) 
+         sslContext.getServerSocketFactory().
+         createServerSocket(port, backlog, localAddress);
       serverSocket.setNeedClientAuth(true);
       FileInputStream stream = new FileInputStream(fileName);
       int length = (int) new File(fileName).length();
@@ -779,7 +780,8 @@ public class DualControlManager {
    private SSLContext sslContext;
    private Map<String, char[]> submissions = new TreeMap();
     
-   public DualControlManager(Properties properties, int submissionCount, String purpose) {
+   public DualControlManager(Properties properties, int submissionCount, 
+         String purpose) {
       this.properties = properties;
       this.submissionCount = submissionCount;
       this.purpose = purpose;
