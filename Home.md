@@ -1,10 +1,10 @@
 ### Latest articles
 
-[Bash Text Crypt](BashTextCrypt) (February 2015)
+[Bash Text Crypt](BashTextCrypt) (February 2015) - script to edit an openssl-encrypted text file
 
-[Docker Node Test](DockerNodeTest) (January 2015)
+[Docker Node Test](DockerNodeTest) (January 2015) - script to test Docker for Node.js
 
-[Redis Intro](wiki/redis_intro) (December 2014)
+[Redis Intro](wiki/redis_intro) (December 2014) - overview of Redis
 
 ### Featured: "The final quadrilogy" (Java crypto)
 
@@ -22,9 +22,9 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 
 These were published on my [java.net blog](https://www.java.net/blogs/evanx), with a relatively high number of reads e.g. 10k.
 
-[Password Salt](PasswordSalt) (January 2013)
+[Password Salt](PasswordSalt) (January 2013) - storing user passwords
 
-[Google Authenticator](GoogleAuthenticator) (November 2012)
+[Google Authenticator](GoogleAuthenticator) (November 2012) - multi-factor authentication for your website
 
 ### Series 
 
