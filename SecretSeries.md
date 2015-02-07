@@ -10,4 +10,6 @@ Incidently, the code presented in "Dual Control" code has been in production sin
 
 [ExplicitTrustManager](ExplicitTrustManager) (December 2013)
 
+[Client Authentication](ClientAuthentication) (November 2013)
+
 More reading: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
