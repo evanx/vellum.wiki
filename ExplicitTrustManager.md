@@ -179,7 +179,12 @@ In the sequel [Client Authentication](ClientAuthentication), we introduce a trus
 https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/ssl/ExplicitTrustManager.java">ExplicitTrustManager.java</a>.
 
 
-<h4>Other reading</h4>
+<h4>Further reading</h4>
 
-Also relating to Java crypto in this blog: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
+This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto. 
 
+Also see the previous series [The Enigma Posts](EnigmaPosts), also on Java crypto.
+
+Also relating to Java crypto, see my blog articles: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
+
+See more articles on my <a href="https://github.com/evanx/vellum/wiki">wiki</a>.
