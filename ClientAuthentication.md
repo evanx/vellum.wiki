@@ -57,12 +57,12 @@ public interface CertificateStorage {
     public void update(String commonName, X509Certificate cert) throws CertificateStorageException;
 }
 ```
-where if our storage contains a record for that common name, but has a null certificate, then isNullCert() returns true, and we can invoke setCert() to set the certificate. If the certificate exists, then we can load it, and update it i.e. if it has expired.
+where if our storage contains a record for that common name, but has a null certificate, then `isNullCert()` returns true, and we can invoke `setCert()` to set the certificate. If the certificate exists, then we can load it, and update it i.e. if it has expired.
 
 
 <h4>SSLSession</h4>
 
-When we accept a connection to our SSLServerSocket, naturally our application reads and validates the request message. At this stage, our application itself might import the peer certificate e.g. for new clients that send a valid registration message. Our application gets the client certificate via the SSLSession of the client SSLSocket, as demonstrated in the following test code.
+When we accept a connection to our `SSLServerSocket,` naturally our application reads and validates the request message. At this stage, our application itself might import the peer certificate e.g. for new clients that send a valid registration message. Our application gets the client certificate via the `SSLSession` of the client `SSLSocket,` as demonstrated in the following test code.
 ```java
     static void accept(KeyStore keyStore, char[] keyPassword, KeyStore trustStore,
             int port) throws GeneralSecurityException, IOException {
@@ -106,7 +106,7 @@ public class StorageTrustManager implements X509TrustManager {
     }
 }
 ```
-where we use this trust manager on the server to validate clients, and so the checkServerTrusted() method is not implemented.
+where we use this trust manager on the server to validate clients, and so the `checkServerTrusted()` method is not implemented.
 
 We might allow a client without a certificate to connect, e.g. to request a PKCS12 bundle to be generated on its behalf. Naturally in this case the server must not store the generated key, but does import the client certificate into its truststore. However, the certificate is perhaps initially disabled, pending manual confirmation by an administrator.
 
@@ -132,7 +132,7 @@ We check our client certificate chain as follows.
         }
     }
 ```
-where we consider only the peer certificate, and disregard its chain. (See the prequel article <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>.)
+where we consider only the peer certificate, and disregard its chain. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>.)
 ```java
     private boolean validate(String commonName, X509Certificate peerCertificate)
             throws CertificateStorageException, CertificateException {
