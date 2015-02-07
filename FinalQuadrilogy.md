@@ -8,7 +8,7 @@ Incidently, the code presented in "Dual Control" code has been in production sin
 
 [Local CA](LocalCa) (October 2013) [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca)
 
-[ExplicitTrustManager](ExplicitTrustManager) (December 2013)
+[Explicit Trust Manager](ExplicitTrustManager) (December 2013)
 
 [Client Authentication](ClientAuthentication) (November 2013)
 
