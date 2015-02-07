@@ -803,8 +803,9 @@ private final static String REMOTE_ADDRESS = "127.0.0.1";
 public void call() throws Exception {
    logger.info("purpose: " + purpose);
    SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-            getServerSocketFactory().createServerSocket(PORT, submissionCount,
-            InetAddress.getByName(HOST));
+            getServerSocketFactory().createServerSocket(
+               PORT, submissionCount, 
+               InetAddress.getByName(HOST));
    try {
       serverSocket.setNeedClientAuth(true);
       accept(serverSocket);
