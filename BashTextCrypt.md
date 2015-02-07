@@ -8,72 +8,22 @@ On a secret cloud server, with ssh key access only, I like to keep a encrypted t
 The following bash script prompts for a password for encryption using openssl, decrypts the file, lets me vi the plain text contents, and then encrypts it again.
 
 ```shell
-#!/bin/bash
-
-set -u 
-
-cd ~/tmp/.encinfo || exit 
-
-enc=info.enc
-txt=info.txt
-
-c0rm() {
-  if [ -f $txt ]
-  then
-    echo "Removing $txt"
-    rm -f $txt
-  fi
-  ls -l 
-  cat $enc
-}
-
-trap c0rm EXIT
-
-c0passwd() {
-  echo -n "Password: "
-  read -s passwd
-  echo
-}
-
-c0enc() {
-  openssl enc -aes-256-cbc -a -salt -in $txt -out $enc -k "$passwd"
-}
-
-c0dec() {
-  c0rm
-  openssl enc -d -aes-256-cbc -a -in $enc -out $txt -k "$passwd"
-}
-
-c0cat() {
-  c0dec
-  cat $txt
-}
-
-c0vi() {
-  if c0dec
-  then
-    vi $txt
-    c0enc
-  fi
-}
-
-c0passwd
-
-if [ $# -gt 0 ]
-then
-  command=$1
-  shift
-  c$#$command $@
-else
-  c0vi
-fi
 ```
 
-We use an `EXIT` signal trap to ensure that we remove the temporary plain text copy.
+Note the `EXIT` signal trap to ensure that we remove the temporary plain text copy.
 
 We use AES symmetric encryption courtesy of openssl, and also elect for the file to Base64 encoded.
 
 The shell must be run with `bash` rather than `sh` for the `read -s` to work.
+
+```shell
+$ bash edit.sh
+Password: 
+Removing info.txt
+total 4
+-rw-r--r-- 1 root root 45 Feb  7 13:02 info.enc
+U2FsdGVkX1+f85jAdlprDPcYpMVTKThgw/yKdawuX+s=
+```
 
 The next exercise is to rewrite this is Node.js, whose crypto uses openssl under the hood ;)
 
