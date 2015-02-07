@@ -185,9 +185,10 @@ We introduce a custom trust manager to enable non-authenticated connections for 
 New clients are pre-approved by an administrator according to their expected certificate names. Alternatively we might allow a new client might connect without a certificate in order to request the server to generate a PKCS12 key and certificate bundle on its behalf. We'll demonstrate this is a follow-up article.
 
 
-<h3>Credits</h3>
+<h4>Credits</h4>
 
-Thanks to my colleague Aisling Vasey at ipay.co.za, whose implementation is the basis this article.
+Thanks to my colleague Aisling Vasey at `ipay.co.za,` whose implementation is the basis this article.
+
 
 <h4>Resources</h4>
 
