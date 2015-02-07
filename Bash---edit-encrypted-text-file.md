@@ -1,6 +1,6 @@
 On a secret cloud server, with ssh key access only, I like to keep a encrypted text file with passwords that I never remember.
 
-The following bash script prompts for a password for AES symmetric encryption using `openssl`, decrypts the file, let's me `vi` the unencrypted contents, and then encrypts it again.
+The following bash script prompts for a password encryption using `openssl`, decrypts the file, let's me `vi` the unencrypted contents, and then encrypts it again.
 
 ```shell
 #!/bin/bash
@@ -19,6 +19,7 @@ c0rm() {
     rm -f $txt
   fi
   ls -l 
+  cat $enc
 }
 
 trap c0rm EXIT
@@ -62,3 +63,7 @@ else
   c0vi
 fi
 ```
+
+We use AES symmetric courtesy of `openssl`, also elected for the file to base64 encoded.
+
+The shell must be run with `bash` rather than `sh` for the `read -s` to work.
