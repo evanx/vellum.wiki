@@ -433,7 +433,8 @@ public class DualControlConsole {
    }
 
    public void init() throws Exception {
-       init(SSLContexts.create(false, "dualcontrol.ssl", properties, console));
+       init(SSLContexts.create(false, "dualcontrol.ssl", 
+          properties, console));
    }
    ...
 }
