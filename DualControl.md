@@ -57,7 +57,7 @@ Note that the `-Ddualcontrol.ssl.keyStore` property is the location of the "priv
 
 The logs produced by `DualControlGenSecKey` are as follows.
 
-```java
+```
 INFO [DualControlManager] purpose: new key dek2013
 INFO [DualControlManager] accept: 3
 INFO [DualControlManager] Received evanx
