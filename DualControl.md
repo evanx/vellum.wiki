@@ -692,7 +692,7 @@ We instantiate, initialise and call `DualControlManager` as follows.
         return manager.getDualMap().entrySet().iterator().next();
     }   
 ```
-where we read the first entry in dualMap. Actually this is the only entry in the map since we have required only two submissions.
+where we read the first entry in `dualMap.` Actually this is the only entry in the map since we have required only two submissions.
 
 Note that we are accepting custodians' existing passwords to load the key, and so we don't verify their complexity as we would for `DualControlGenSecKey.`
 
@@ -764,12 +764,12 @@ public class FileServer {
     }    
 }
 ```
-where we create an SSLServerSocket requiring client authentication, and write out the keystore file to client connections from allowed remote hosts.
+where we create an `SSLServerSocket` requiring client authentication, and write out the keystore file to client connections from allowed remote hosts.
 
 
 <h4>DualControlManager</h4>
 
-Finally, we present DualControlManager which accepts the split password submissions.
+Finally, we present `DualControlManager` which accepts the split password submissions.
 
 ```java
 public class DualControlManager {
