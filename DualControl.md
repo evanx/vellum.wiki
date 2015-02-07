@@ -694,7 +694,7 @@ We instantiate, initialise and call `DualControlManager` as follows.
 ```
 where we read the first entry in dualMap. Actually this is the only entry in the map since we have required only two submissions.
 
-Note that we are accepting custodians' existing passwords to load the key, and so we don't verify their complexity as we would for DualControlGenSecKey.
+Note that we are accepting custodians' existing passwords to load the key, and so we don't verify their complexity as we would for `DualControlGenSecKey.`
 
 
 <h4>Remote keystore</h4>
