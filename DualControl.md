@@ -365,8 +365,8 @@ where we where lookup the trusted certificate with the same common name as the p
 
 Naturally we use keytool to create our private SSL keystore, e.g. as required by `DualControlConsole,` specified by our `dualcontrol.ssl.keyStore` property.
 ```java
-$ keytool -keystore evanx.jks -genkeypair -keyalg rsa -keysize 2048 -validity 365 -alias evanx \
-    -dname "CN=evanx, OU=test"
+$ keytool -keystore evanx.jks -genkeypair -keyalg rsa -keysize 2048 \
+   -validity 365 -alias evanx -dname "CN=evanx, OU=test"
 ```
 We export our certificate as follows.
 ```java
