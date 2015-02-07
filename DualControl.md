@@ -394,7 +394,7 @@ We import the cert into the server SSL truststore as required by `DualControlMan
 $ keytool -keystore dualcontrolserver.trust.jks -alias evanx -importcert -file evanx.pem
 ```
 
-Similarly, the server cert is imported into the custodians' truststores as specified by dualcontrol.ssl.trustStore for `DualControlConsole.`
+Similarly, the server cert is imported into the custodians' truststores as specified by `dualcontrol.ssl.trustStore` for `DualControlConsole.`
 
 
 <h4>DualControlConsole</h4>
