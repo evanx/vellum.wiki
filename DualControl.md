@@ -728,9 +728,9 @@ public class DualControlKeyStores {
         return keyStore;
     }
 ```
-where if the keystore location is formatted as host:port, then we open an SSLSocket from which to read a remote keystore file. 
+where if the keystore location is formatted as host:port, then we open an `SSLSocket` from which to read a remote keystore file. 
 
-Note that we use the properties fileclient.ssl.keyStore <i>et al</i> for SSLContexts to configure this client SSL connection.
+Note that we use the properties `fileclient.ssl.keyStore` <i>et al</i> for `SSLContexts` to configure this client SSL connection.
 
 The following utility demonstrates a trivial server for a remote keystore.
 
