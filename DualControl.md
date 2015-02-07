@@ -133,26 +133,27 @@ Note that `ExtendedProperties` is a utility wrapper for `java.util.Properties` t
 
 We initialise the instance with an `SSLContext` as follows.
 ```java
-    public void init() throws Exception {
-        sslContext = SSLContexts.create(true, "dualcontrol.ssl", props, console);
-    }
+public void init() throws Exception {
+   sslContext = SSLContexts.create(true, "dualcontrol.ssl", props, console);
+}
 ```
 where we'll see further below that `SSLContexts` uses a keystore and truststore configured by properties e.g. `dualcontrol.ssl.keyStore and dualcontrol.ssl.trustStore.` These SSL keystores should not be confused with the keystore for our new secret key which we are generating.
 
 Our `main()` method below passes System properties i.e. `-D` options, and the System console.
 ```java
-    public static void main(String[] args) throws Exception {
-        DualControlGenSecKey instance = new DualControlGenSecKey(System.getProperties(),
-                new MockableConsoleAdapter(System.console()));
-        try {
-            instance.init();
-            instance.call();
-        } catch (DualControlException e) {
-            instance.console.println(e.getMessage());
-        } finally {
-            instance.clear();
-        }
-    }
+public static void main(String[] args) throws Exception {
+   DualControlGenSecKey instance = new DualControlGenSecKey(
+         System.getProperties(),
+         new MockableConsoleAdapter(System.console()));
+   try {
+      instance.init();
+      instance.call();
+   } catch (DualControlException e) {
+      instance.console.println(e.getMessage());
+   } finally {
+      instance.clear();
+   }
+}
 ```
 where we instantiate, initialise, and then call this class.
 
