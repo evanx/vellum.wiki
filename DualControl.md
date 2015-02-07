@@ -118,7 +118,8 @@ public class DualControlGenSecKey {
    private Map<String, char[]> dualMap;
    private SSLContext sslContext;
 
-   public DualControlGenSecKey(Properties properties, MockableConsole console) {
+   public DualControlGenSecKey(Properties properties, 
+            MockableConsole console) {
       this.props = new ExtendedProperties(properties);
       this.console = console;
       submissionCount = props.getInt("dualcontrol.submissions", 3);
