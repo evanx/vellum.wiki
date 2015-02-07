@@ -108,23 +108,23 @@ Let's walk through the code.
 
 ```java
 public class DualControlGenSecKey {
-    private int submissionCount;
-    private String keyAlias;
-    private String keyStoreLocation;
-    private String keyStoreType;
-    private String keyAlg;
-    private int keySize;
-    private char[] keyStorePassword;
-    private Map<String, char[]> dualMap;
-    private SSLContext sslContext;
+   private int submissionCount;
+   private String keyAlias;
+   private String keyStoreLocation;
+   private String keyStoreType;
+   private String keyAlg;
+   private int keySize;
+   private char[] keyStorePassword;
+   private Map<String, char[]> dualMap;
+   private SSLContext sslContext;
 
-    public DualControlGenSecKey(Properties properties, MockableConsole console) {
-        this.props = new ExtendedProperties(properties);
-        this.console = console;
-        submissionCount = props.getInt("dualcontrol.submissions", 3);
-        keyAlias = props.getString("alias");
-    }
-    ...
+   public DualControlGenSecKey(Properties properties, MockableConsole console) {
+      this.props = new ExtendedProperties(properties);
+      this.console = console;
+      submissionCount = props.getInt("dualcontrol.submissions", 3);
+      keyAlias = props.getString("alias");
+   }
+   ...
 }
 ```
 where we configure via `Properties` and provide a `MockableConsole` for entering keystore passwords. 
