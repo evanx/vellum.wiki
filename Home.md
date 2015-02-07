@@ -1,5 +1,7 @@
 ### Latest articles
 
+[Bash Text Crypt](BashTextCrypt) (February 2015)
+
 [Docker Node Test](DockerNodeTest) (January 2015)
 
 [Redis Intro](wiki/redis_intro) (December 2014)
