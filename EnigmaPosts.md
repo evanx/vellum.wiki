@@ -5,7 +5,7 @@ These articles are drafted here, and published on my blog, [java.net/blogs/evanx
 
 #### The Final Quadrilogy
 
-As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-and-split-knowlege-pci-compliance">"Dual Control" blog article</a> (February 2015)
+As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-and-split-knowlege-pci-compliance">blog article</a> (February 2015).
 
 [Dual Control](DualControl) (November 2013)
 
