@@ -104,5 +104,6 @@ We use AES symmetric encryption courtesy of openssl, and also elect for the file
 
 The next exercise is to rewrite this in Node.js, whose crypto uses openssl under the hood, to edit encrypted text stored in Redis ;)
 
+<iframe src="evanx.github.io/embed-tweet-hipster-node-redis.html"></iframe>
 <blockquote class="twitter-tweet" lang="en"><p>It doesn&#39;t matter what problem I&#39;m solving: I&#39;ll find a way to use node and redis to solve it!</p>&mdash; Hipster Hacker (@hipsterhacker) <a href="https://twitter.com/hipsterhacker/status/399271822379593729">November 9, 2013</a></blockquote>
 <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
