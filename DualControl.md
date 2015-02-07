@@ -2,7 +2,7 @@ Labels: Dual Control, Split Knowledge, Key Management, Encryption, PAN, PCI, key
 
 <h1>Dual Control Key Management</h1>
 
-We hereby start the new 2013 "Dual Control" quadrilogy, part of the <a href="https://github.com/evanx/vellum/wiki/EnigmaPosts">Enigma Posts</a>.
+We hereby start ["The Final Quadrilogy,"](FinalQuadrilogy), a sequel to <a href="https://github.com/evanx/vellum/wiki/EnigmaPosts">Enigma Posts</a>.
 
 
 <h4>Problem overview</h4>
