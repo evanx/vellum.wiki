@@ -8,6 +8,75 @@ On a secret cloud server, with ssh key access only, I like to keep a encrypted t
 The following bash script prompts for a password for encryption using openssl, decrypts the file, lets me vi the plain text contents, and then encrypts it again.
 
 ```shell
+#!/bin/bash
+
+if ! echo $BASH | grep -q '/bin/bash' 
+then
+  exit 1
+fi
+
+set -u 
+
+cd
+
+if [ ! -d .secret ]
+then
+  echo "Creating .secret in $HOME"
+  mkdir .secret
+fi
+
+cd .secret || exit 
+
+enc=info.enc
+txt=info.txt
+
+c0rm() {
+  if [ -f $txt ]
+  then
+    echo "Removing $txt"
+    rm -f $txt
+  fi
+  ls -l 
+  cat $enc
+}
+
+trap c0rm EXIT
+
+c0passwd() {
+  echo -n "Password: "
+  read -s passwd
+  echo
+}
+
+c0enc() {
+  openssl enc -aes-256-cbc -a -salt -in $txt -out $enc -k "$passwd"
+}
+
+c0dec() {
+  openssl enc -d -aes-256-cbc -a -in $enc -out $txt -k "$passwd"
+}
+
+c0cat() {
+  c0dec
+  cat $txt
+}
+
+c0vi() {
+  [ -f $enc ] && (c0dec || exit)
+  vi $txt
+  c0enc
+}
+
+c0passwd
+
+if [ $# -gt 0 ]
+then
+  command=$1
+  shift
+  c$#$command $@
+else
+  c0vi
+fi
 ```
 
 Note the `EXIT` signal trap to ensure that we remove the temporary plain text copy.
@@ -17,7 +86,7 @@ We use AES symmetric encryption courtesy of openssl, and also elect for the file
 The shell must be run with `bash` rather than `sh` for the `read -s` to work.
 
 ```shell
-$ bash edit.sh
+$ bash cryptox.sh
 Password: 
 Removing info.txt
 total 4
