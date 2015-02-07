@@ -5,12 +5,12 @@ We will be analysing logs in this unwinding series. Ultimately we gonna hook up 
 
 These articles are drafted here, and published on my blog, [java.net/blogs/evanx](http://www.java.net/blogs/evanx).
 
-[Counter Map](CounterMap) (June 2012)
+[Counter Map](CounterMap) (June 2012) - a map of integer counts
 
-[Timestamped Dequer](TimestampedDequer) (July 2012)
+[Timestamped Dequer](TimestampedDequer) (July 2012) - deque with timestamped entries
 
-[Deque Shredder](DequeShredder) (August 2012)
+[Deque Shredder](DequeShredder) (August 2012) - testing our timestamped deque
 
-[Millis](Millis) (November 2012)
+[Millis](Millis) (November 2012) - util class for milliseconds
 
 Appender Deque (Planned)
