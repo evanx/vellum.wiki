@@ -651,12 +651,12 @@ INFO [DualControlManager] dualAlias: evanx-henry
 INFO [DualControlSessions] dek2013-evanx-henry
 INFO [DualControlDemoApp] loaded key dek2013: alg AES
 ```
-where it accepts submissions from evanx and henry courtesy of DualControlManager, and can then load the key.
+where it accepts submissions from evanx and henry courtesy of `DualControlManager,` and can then load the key.
 
 
 <h4>DualControlSessions</h4>
 
-Our demo app above invokes the loadKey() method below to do the legwork. 
+Our demo app above invokes the `loadKey()` method below to do the legwork. 
 
 ```java
 public class DualControlSessions {
