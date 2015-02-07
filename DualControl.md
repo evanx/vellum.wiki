@@ -816,7 +816,7 @@ Our app calls `DualControlManager` to accept submissions via an `SSLServerSocket
 ```
 where we create a client-authenticated SSL server socket.
 
-Note that we have hard-wired the `SSLServerSocket` to localhost. Therefore DualControlConsole must be invoked either in a local ssh session, or a remote session using ssh port forwarding.
+Note that we have hard-wired the `SSLServerSocket` to localhost. Therefore `DualControlConsole` must be invoked either in a local ssh session, or a remote session using ssh port forwarding.
 
 ```java
     private void accept(SSLServerSocket serverSocket) throws Exception {
