@@ -235,8 +235,9 @@ public void testGenKeyStore() throws Exception {
    SecretKey key = getSecretKey(keyStore, "dek2013-brent-evanx", 
       "bbbb|eeee".toCharArray());
    Assert.assertEquals("AES", key.getAlgorithm());
-   Assert.assertTrue(Arrays.equals(key.getEncoded(), getSecretKey(keyStore, 
-      "dek2013-brent-henry", "bbbb|hhhh".toCharArray()).getEncoded()));
+   Assert.assertTrue(Arrays.equals(key.getEncoded(), 
+      getSecretKey(keyStore, "dek2013-brent-henry", 
+      "bbbb|hhhh".toCharArray()).getEncoded()));
 }
 ```
 where we build a map of sample dual submissions, and inspect the `KeyStore` returned by `buildKeyStore().`
