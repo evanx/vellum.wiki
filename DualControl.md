@@ -391,7 +391,8 @@ Certificate:
 ```
 We import the cert into the server SSL truststore as required by `DualControlManager` on behalf of `DualControlGenSecKey` and our app.
 ```java
-$ keytool -keystore dualcontrolserver.trust.jks -alias evanx -importcert -file evanx.pem
+$ keytool -keystore dualcontrolserver.trust.jks \
+   -alias evanx -importcert -file evanx.pem
 ```
 
 Similarly, the server cert is imported into the custodians' truststores as specified by `dualcontrol.ssl.trustStore` for `DualControlConsole.`
