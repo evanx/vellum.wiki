@@ -17,7 +17,7 @@ We implement a custom trust manager that authenticates existing clients, but als
 
 A new client is be pre-approved by an administrator according to its expected certificate name, and we automatically import its certificate the first time it connects. The risk is that a rogue client connects before the legitimate client. However, this requires timeous knowledge of the names of pending new clients. Moreover, our application might mitigate this risk by limiting the transactions of new clients until they have been manually confirmed.
 
-Alternatively a new client can register without a certificate, where our application generates a key on its behalf. For example, our HTTPS server responds with a content type of application/x-pkcs12, to be imported by the client's browser. 
+Alternatively a new client can register without a certificate, where our application generates a key on its behalf. For example, our HTTPS server responds with a content type of `application/x-pkcs12,` to be imported by the client's browser. 
 
  
 <h4>SQL truststore</h4>
