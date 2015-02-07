@@ -351,7 +351,7 @@ public void checkClientTrusted(X509Certificate[] chain, String authType)
 public void checkServerTrusted(X509Certificate[] chain, String authType) 
       throws CertificateException {
    checkTrusted(chain);
-}    
+}
 ```
 We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
 ```java
