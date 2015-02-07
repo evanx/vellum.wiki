@@ -1,8 +1,6 @@
 ### The Final Quadrilogy
 
-These are somewhat "abandoned drafts," because I was too busy with a new job in 2014 to finalize them to my satisfaction, despite having revised them a huge number of times in 2013.
-
-Incidently, the code presented in "Dual Control" code has been in production since late 2013, where it passed a PCI compliance assessment. 
+As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-and-split-knowlege-pci-compliance">blog article</a> (February 2015).
 
 [Dual Control](DualControl) (November 2013) [src](https://github.com/evanx/vellum/blob/master/src/dualcontrol), [test](https://github.com/evanx/vellum/blob/master/test/dualcontrol)
 
