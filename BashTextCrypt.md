@@ -82,7 +82,7 @@ fi
 
 Note the `EXIT` signal trap to ensure that we remove the temporary plain text copy.
 
-The shell must be run with `bash` rather than `sh` for the `read -s` to work.
+The script must be run with `bash` rather than `sh` for the `read -s` to work.
 
 ```shell
 $ bash cryptox.sh
