@@ -9,3 +9,4 @@ These articles are drafted here, and published on my blog, [java.net/blogs/evanx
 
 Password Cipher - preview [`PasswordHash.java`](https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PasswordHash.java) and its <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PBECipher.java">`PBECipher.java`</a>
 
+Home: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
