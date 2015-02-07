@@ -6,7 +6,7 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 
 [Local CA](LocalCa) (October 2013) [src](https://github.com/evanx/vellum/blob/master/src/localca), [test](https://github.com/evanx/vellum/blob/master/test/localca) - building a local private CA
 
-[Explicit Trust Manager](ExplicitTrustManager) (December 2013) - custom X509TrustManager for a "private" Java server
+[Explicit Trust Manager](ExplicitTrustManager) (December 2013) - custom trust manager for a "private" server
 
 [Client Authentication](ClientAuthentication) (November 2013) - SQL-based dynamic truststore
 
