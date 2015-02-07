@@ -310,9 +310,11 @@ Therefore, we should trust only certificates that are explicitly imported into o
 public class ExplicitTrustManager implements X509TrustManager {
    final private Map<String, X509Certificate> certificateMap = new HashMap();
 
-   public ExplicitTrustManager(KeyStore trustStore) throws GeneralSecurityException {
+   public ExplicitTrustManager(KeyStore trustStore) 
+         throws GeneralSecurityException {
       for (String alias : Collections.list(trustStore.aliases())) {
-         certificateMap.put(alias, (X509Certificate) trustStore.getCertificate(alias));
+         certificateMap.put(alias, (X509Certificate) 
+            trustStore.getCertificate(alias));
       }
    }
     ...
