@@ -308,13 +308,13 @@ Self-signed peer certificates in a truststore are effectively root CA certificat
 Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom `X509TrustManager`.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
-    final private Map<String, X509Certificate> certificateMap = new HashMap();
+   final private Map<String, X509Certificate> certificateMap = new HashMap();
 
-    public ExplicitTrustManager(KeyStore trustStore) throws GeneralSecurityException {
-        for (String alias : Collections.list(trustStore.aliases())) {
-            certificateMap.put(alias, (X509Certificate) trustStore.getCertificate(alias));
-        }
-    }
+   public ExplicitTrustManager(KeyStore trustStore) throws GeneralSecurityException {
+      for (String alias : Collections.list(trustStore.aliases())) {
+         certificateMap.put(alias, (X509Certificate) trustStore.getCertificate(alias));
+      }
+   }
     ...
 }
 ```
@@ -322,41 +322,41 @@ where the trusted certificates in our truststore are put into a map.
 
 We implement the methods required for an `X509TrustManager.`
 ```java
-    @Override
-    public X509Certificate[] getAcceptedIssuers() {
-        return new X509Certificate[0];
-    }
+@Override
+public X509Certificate[] getAcceptedIssuers() {
+   return new X509Certificate[0];
+}
 
-    @Override
-    public void checkClientTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        checkTrusted(chain);
-    }
+@Override
+public void checkClientTrusted(X509Certificate[] chain, String authType) 
+      throws CertificateException {
+   checkTrusted(chain);
+}
 
-    @Override
-    public void checkServerTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        checkTrusted(chain);
-    }    
+@Override
+public void checkServerTrusted(X509Certificate[] chain, String authType) 
+      throws CertificateException {
+   checkTrusted(chain);
+}    
 ```
 We check that the peer key certificate is trusted, i.e. the first certificate in the peer certificate chain.
 ```java
-    private void checkTrusted(X509Certificate[] chain) 
-            throws CertificateException {
-        if (chain.length == 0) {
-            throw new CertificateException("Invalid cert chain length");
-        }
-        X509Certificate trustedCertificate = certificateMap.get(
-                Certificates.getCN(chain[0].getSubjectDN()));
-        if (trustedCertificate == null) {
-            throw new CertificateException("Untrusted peer certificate");
-        }
-        if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
-                trustedCertificate.getPublicKey().getEncoded())) {
-            throw new CertificateException("Invalid peer certificate");
-        }
-        trustedCertificate.checkValidity();
-    }
+private void checkTrusted(X509Certificate[] chain) 
+      throws CertificateException {
+   if (chain.length == 0) {
+      throw new CertificateException("Invalid cert chain length");
+   }
+   X509Certificate trustedCertificate = certificateMap.get(
+          Certificates.getCN(chain[0].getSubjectDN()));
+   if (trustedCertificate == null) {
+      throw new CertificateException("Untrusted peer certificate");
+   }
+   if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
+          trustedCertificate.getPublicKey().getEncoded())) {
+      throw new CertificateException("Invalid peer certificate");
+   }
+   trustedCertificate.checkValidity();
+}
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
@@ -416,25 +416,25 @@ The importance of not echoing passwords to the console, so that they are not cut
 We implement the `main()` as follows.
 ```java
 public class DualControlConsole {
-    Properties properties;
-    MockableConsole console;
-    SSLContext sslContext;
+   Properties properties;
+   MockableConsole console;
+   SSLContext sslContext;
 
-    public static void main(String[] args) throws Exception {
-        DualControlConsole instance = new DualControlConsole(System.getProperties(), 
-                new MockableConsoleAdapter(System.console()));
-        try {
-            instance.init();
-            instance.call();
-        } finally {            
-            instance.clear();
-        }
-    }
+   public static void main(String[] args) throws Exception {
+      DualControlConsole instance = new DualControlConsole(System.getProperties(), 
+              new MockableConsoleAdapter(System.console()));
+      try {
+         instance.init();
+         instance.call();
+      } finally {            
+         instance.clear();
+      }
+   }
 
-    public void init() throws Exception {
-        init(SSLContexts.create(false, "dualcontrol.ssl", properties, console));
-    }
-    ...
+   public void init() throws Exception {
+       init(SSLContexts.create(false, "dualcontrol.ssl", properties, console));
+   }
+   ...
 }
 ```
 where we create an `SSLContext` from the provided properties, which must specify the requisite keystore and truststore. (Later we'll see that our unit test provides an `SSLContext` from `KeyStore`'s which it creates programmatically.)
@@ -442,42 +442,42 @@ where we create an `SSLContext` from the provided properties, which must specify
 We submit the password via SSL in the `call()` method below.
 
 ```java
-    private final static int PORT = 4444;
-    private final static String HOST = "127.0.0.1";
-    
-    public void call() throws Exception {
-        Socket socket = sslContext.getSocketFactory().createSocket(HOST, PORT);
-        DataInputStream dis = new DataInputStream(socket.getInputStream());
-        String message = dis.readUTF();
-        console.println(message);
-        String purpose = dis.readUTF();
-        if (purpose.length() == 0) {
-            return;
-        }
-        DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-        char[] password = console.readPassword(
-                "Enter passphrase for " + purpose + ": ");
-        String invalidMessage = new DualControlPassphraseVerifier(properties).
-                getInvalidMessage(password);
-        if (invalidMessage != null) {
-            console.println(invalidMessage);
-            dos.writeShort(0);
-        } else {
-            char[] pass = console.readPassword(
-                    "Re-enter passphrase: ");
-            if (!Arrays.equals(password, pass)) {
-                console.println("Passwords don't match.");
-                dos.writeShort(0);
-            } else {
-                writeChars(dos, password);
-                String message = dis.readUTF();
-                console.println(message);
-            }
-            Arrays.fill(pass, (char) 0);
-        }
-        Arrays.fill(password, (char) 0);
-        socket.close();
-    }
+private final static int PORT = 4444;
+private final static String HOST = "127.0.0.1";
+
+public void call() throws Exception {
+   Socket socket = sslContext.getSocketFactory().createSocket(HOST, PORT);
+   DataInputStream dis = new DataInputStream(socket.getInputStream());
+   String message = dis.readUTF();
+   console.println(message);
+   String purpose = dis.readUTF();
+   if (purpose.length() == 0) {
+      return;
+   }
+   DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+   char[] password = console.readPassword(
+         "Enter passphrase for " + purpose + ": ");
+   String invalidMessage = new DualControlPassphraseVerifier(properties).
+         getInvalidMessage(password);
+   if (invalidMessage != null) {
+      console.println(invalidMessage);
+      dos.writeShort(0);
+   } else {
+      char[] pass = console.readPassword(
+             "Re-enter passphrase: ");
+      if (!Arrays.equals(password, pass)) {
+         console.println("Passwords don't match.");
+         dos.writeShort(0);
+      } else {
+         writeChars(dos, password);
+         String message = dis.readUTF();
+         console.println(message);
+      }
+      Arrays.fill(pass, (char) 0);
+   }
+   Arrays.fill(password, (char) 0);
+   socket.close();
+}
 ```
 where if the re-entered password does not match, we politely send an empty password to the server, which indicates an aborted attempt. Similarly, if the server rejects our connection, it will politely send us an empty purpose, so that we can abort gracefully.
 
@@ -510,44 +510,44 @@ We ensure that the complexity and/or length of the password is sufficient to cou
 
 ```java
 public class DualControlPassphraseVerifier {
-    private final boolean verifyPassphrase;
-    private final boolean verifyPassphraseComplexity;
-    private final int minPassphraseLength;
-    private final int minWordCount;
+   private final boolean verifyPassphrase;
+   private final boolean verifyPassphraseComplexity;
+   private final int minPassphraseLength;
+   private final int minWordCount;
 
-    public DualControlPassphraseVerifier(Properties properties) {
-        ExtendedProperties props = new ExtendedProperties(properties);
-        verifyPassphrase = props.getBoolean(
-                "dualcontrol.verifyPassphrase", true);
-        verifyPassphraseComplexity = props.getBoolean(
-                "dualcontrol.verifyPassphraseComplexity", true);
-        minPassphraseLength = props.getInt(
-                "dualcontrol.minPassphraseLength", 12);
-        minWordCount = props.getInt(
-                "dualcontrol.minWordCount", 4);
-    }
-    ...
+   public DualControlPassphraseVerifier(Properties properties) {
+      ExtendedProperties props = new ExtendedProperties(properties);
+      verifyPassphrase = props.getBoolean(
+              "dualcontrol.verifyPassphrase", true);
+      verifyPassphraseComplexity = props.getBoolean(
+              "dualcontrol.verifyPassphraseComplexity", true);
+      minPassphraseLength = props.getInt(
+              "dualcontrol.minPassphraseLength", 12);
+      minWordCount = props.getInt(
+              "dualcontrol.minWordCount", 4);
+   }
+   ...
 ```
 
 We note that PCI DSS mandates alphanumeric passwords, whereas <a href="http://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act">SOX</a> requires uppercase and lowercase, and we should cover all bases.
 ```java
-    public String getInvalidMessage(char[] password) {
-        if (verifyPassphrase) {
-            if (password.length < minPassphraseLength) {
-                return "Passphrase too short";
-            }
-            if (countWords(password) < minWordCount) {
-                return "Too few words in passphrase";
-            }
-            if (verifyPassphraseComplexity) {
-                if (!containsUpperCase(password) || !containsLowerCase(password) || 
-                        !containsDigit(password) || !containsPunctuation(password)) {
-                    return "Insufficient password complexity";
-                }
-            }
-        }
-        return null;
-    }
+public String getInvalidMessage(char[] password) {
+   if (verifyPassphrase) {
+      if (password.length < minPassphraseLength) {
+         return "Passphrase too short";
+      }
+      if (countWords(password) < minWordCount) {
+         return "Too few words in passphrase";
+      }
+      if (verifyPassphraseComplexity) {
+         if (!containsUpperCase(password) || !containsLowerCase(password) || 
+                !containsDigit(password) || !containsPunctuation(password)) {
+            return "Insufficient password complexity";
+         }
+      }
+   }
+   return null;
+}
 ```
 
 Clearly passphrases are easier to remember than complex passwords, and so perhaps we should enforce passphrases with a minimum word count, rather than complexity per se. Then we don't have to write down our complex password and stick it on our monitor.
@@ -602,15 +602,15 @@ The downside of all this malarkey, is that we have to re-engineer our applicatio
 
 ```java
 public class DualControlDemoApp {
-    private SecretKey dek;     
-    ...
-    public void loadKey(String keyStoreLocation, String alias) throws Exception {
-        char[] storePass = System.console().readPassword(
-                "Enter keystore password for %s: ", alias);
-        dek = DualControlSessions.loadKey(keyStoreLocation, "JCEKS", storePass, alias,
-                "DualControlDemoApp");
-        logger.info("loaded key {}: alg {}", alias, dek.getAlgorithm());
-    }
+   private SecretKey dek;     
+   ...
+   public void loadKey(String keyStoreLocation, String alias) throws Exception {
+      char[] storePass = System.console().readPassword(
+              "Enter keystore password for %s: ", alias);
+      dek = DualControlSessions.loadKey(keyStoreLocation, "JCEKS", storePass, alias,
+              "DualControlDemoApp");
+      logger.info("loaded key {}: alg {}", alias, dek.getAlgorithm());
+   }
 }
 ```
 where we prompt for the shared keystore password to be entered on the console.
@@ -661,19 +661,19 @@ Our demo app above invokes the `loadKey()` method below to do the legwork.
 ```java
 public class DualControlSessions {
 
-    public static SecretKey loadKey(String keyStoreLocation, String keyStoreType, 
-            char[] keyStorePass, String keyAlias, String purpose) throws Exception {
-        KeyStore keyStore = DualControlKeyStores.loadKeyStore(keyStoreLocation, 
-                keyStoreType, keyStorePass);
-        purpose = "key " + keyAlias + " for " + purpose;
-        Map.Entry<String, char[]> entry = DualControlManager.readDualEntry(purpose);
-        String dualAlias = entry.getKey();
-        char[] splitPassphrase = entry.getValue();
-        keyAlias = keyAlias + "-" + dualAlias;
-        SecretKey key = (SecretKey) keyStore.getKey(keyAlias, splitPassword);
-        Arrays.fill(splitPassword, (char) 0);
-        return key;
-    }
+   public static SecretKey loadKey(String keyStoreLocation, String keyStoreType, 
+           char[] keyStorePass, String keyAlias, String purpose) throws Exception {
+      KeyStore keyStore = DualControlKeyStores.loadKeyStore(keyStoreLocation, 
+              keyStoreType, keyStorePass);
+      purpose = "key " + keyAlias + " for " + purpose;
+      Map.Entry<String, char[]> entry = DualControlManager.readDualEntry(purpose);
+      String dualAlias = entry.getKey();
+      char[] splitPassphrase = entry.getValue();
+      keyAlias = keyAlias + "-" + dualAlias;
+      SecretKey key = (SecretKey) keyStore.getKey(keyAlias, splitPassword);
+      Arrays.fill(splitPassword, (char) 0);
+      return key;
+   }
 }
 ```
 where we read the dual info using `DualControlManager,` which opens an `SSLServerSocket` and waits for split password submissions from any two custodians.
@@ -684,13 +684,13 @@ Once we have used the split password to load the key, we clear that password. Ho
 
 We instantiate, initialise and call `DualControlManager` as follows.
 ```java
-    public static Map.Entry<String, char[]> readDualEntry(String purpose) throws Exception {
-        DualControlManager manager = new DualControlManager(System.getProperties(), 2, purpose);
-        manager.setVerifyPassphrase(false);
-        manager.init(new MockableConsoleAdapter(System.console()));
-        manager.call();
-        return manager.getDualMap().entrySet().iterator().next();
-    }   
+public static Map.Entry<String, char[]> readDualEntry(String purpose) throws Exception {
+    DualControlManager manager = new DualControlManager(System.getProperties(), 2, purpose);
+    manager.setVerifyPassphrase(false);
+    manager.init(new MockableConsoleAdapter(System.console()));
+    manager.call();
+    return manager.getDualMap().entrySet().iterator().next();
+}   
 ```
 where we read the first entry in `dualMap.` Actually this is the only entry in the map since we have required only two submissions.
 
@@ -704,29 +704,29 @@ We might wish to store our keystore centrally, or internally on a more secure se
 ```java
 public class DualControlKeyStores {
 
-    public static KeyStore loadKeyStore(String keyStoreLocation, String keyStoreType,
-            char[] keyStorePassword) throws Exception {
-        KeyStore keyStore = KeyStore.getInstance(keyStoreType);
-        if (keyStoreLocation.contains(":")) {
-            String[] array = keyStoreLocation.split(":");
-            String keyStoreHost = array[0];
-            int keyStorePort = Integer.parseInt(array[1]);
-            SSLContext sslContext = SSLContexts.create(false, "fileclient.ssl", 
-                    System.getProperties(), 
-                    new MockableConsoleAdapter(System.console()));
-            Socket socket = sslContext.getSocketFactory().createSocket(
-                    keyStoreHost, keyStorePort);
-            keyStore.load(socket.getInputStream(), keyStorePassword);
-            socket.close();
-        } else if (new File(keyStoreLocation).exists()) {
-            FileInputStream fis = new FileInputStream(keyStoreLocation);
-            keyStore.load(fis, keyStorePassword);
-            fis.close();
-        } else {
-            keyStore.load(null, null);
-        }
-        return keyStore;
-    }
+   public static KeyStore loadKeyStore(String keyStoreLocation, String keyStoreType,
+           char[] keyStorePassword) throws Exception {
+      KeyStore keyStore = KeyStore.getInstance(keyStoreType);
+      if (keyStoreLocation.contains(":")) {
+         String[] array = keyStoreLocation.split(":");
+         String keyStoreHost = array[0];
+         int keyStorePort = Integer.parseInt(array[1]);
+         SSLContext sslContext = SSLContexts.create(false, "fileclient.ssl", 
+                 System.getProperties(), 
+                 new MockableConsoleAdapter(System.console()));
+         Socket socket = sslContext.getSocketFactory().createSocket(
+                 keyStoreHost, keyStorePort);
+         keyStore.load(socket.getInputStream(), keyStorePassword);
+         socket.close();
+      } else if (new File(keyStoreLocation).exists()) {
+         FileInputStream fis = new FileInputStream(keyStoreLocation);
+         keyStore.load(fis, keyStorePassword);
+         fis.close();
+      } else {
+         keyStore.load(null, null);
+      }
+      return keyStore;
+   }
 ```
 where if the keystore location is formatted as host:port, then we open an `SSLSocket` from which to read a remote keystore file. 
 
@@ -736,32 +736,32 @@ The following utility demonstrates a trivial server for a remote keystore.
 
 ```java
 public class FileServer {
-    private static Logger logger = Logger.getLogger(FileServer.class);
-    private InetAddress localAddress;
-    private int port;
-    private int backlog;
-    private Set<String> allowedHosts = new TreeSet();
-    private String fileName;
-    ...
-    public void call() throws Exception {
-        SSLContext sslContext = SSLContexts.create(true, "fileserver.ssl", 
-                System.getProperties(), new MockableConsoleAdapter(System.console()));
-        SSLServerSocket serverSocket = (SSLServerSocket) sslContext.getServerSocketFactory().
-                createServerSocket(port, backlog, localAddress);
-        serverSocket.setNeedClientAuth(true);
-        FileInputStream stream = new FileInputStream(fileName);
-        int length = (int) new File(fileName).length();
-        byte[] bytes = new byte[length];
-        stream.read(bytes);
-        while (true) {
-            Socket socket = serverSocket.accept();
-            logger.info("hostAddress " + socket.getInetAddress().getHostAddress());
-            if (allowedHosts.contains(socket.getInetAddress().getHostAddress())) {
-                socket.getOutputStream().write(bytes);
-            }
-            socket.close();
-        }        
-    }    
+   private static Logger logger = Logger.getLogger(FileServer.class);
+   private InetAddress localAddress;
+   private int port;
+   private int backlog;
+   private Set<String> allowedHosts = new TreeSet();
+   private String fileName;
+   ...
+   public void call() throws Exception {
+      SSLContext sslContext = SSLContexts.create(true, "fileserver.ssl", 
+              System.getProperties(), new MockableConsoleAdapter(System.console()));
+      SSLServerSocket serverSocket = (SSLServerSocket) sslContext.getServerSocketFactory().
+              createServerSocket(port, backlog, localAddress);
+      serverSocket.setNeedClientAuth(true);
+      FileInputStream stream = new FileInputStream(fileName);
+      int length = (int) new File(fileName).length();
+      byte[] bytes = new byte[length];
+      stream.read(bytes);
+      while (true) {
+         Socket socket = serverSocket.accept();
+         logger.info("hostAddress " + socket.getInetAddress().getHostAddress());
+         if (allowedHosts.contains(socket.getInetAddress().getHostAddress())) {
+            socket.getOutputStream().write(bytes);
+         }
+         socket.close();
+      }        
+   }    
 }
 ```
 where we create an `SSLServerSocket` requiring client authentication, and write out the keystore file to client connections from allowed remote hosts.
@@ -773,22 +773,22 @@ Finally, we present `DualControlManager` which accepts the split password submis
 
 ```java
 public class DualControlManager {
-    private Properties properties;
-    private String purpose;
-    private int submissionCount;
-    private SSLContext sslContext;
-    private Map<String, char[]> submissions = new TreeMap();
+   private Properties properties;
+   private String purpose;
+   private int submissionCount;
+   private SSLContext sslContext;
+   private Map<String, char[]> submissions = new TreeMap();
     
-    public DualControlManager(Properties properties, int submissionCount, String purpose) {
-        this.properties = properties;
-        this.submissionCount = submissionCount;
-        this.purpose = purpose;
-    }
+   public DualControlManager(Properties properties, int submissionCount, String purpose) {
+      this.properties = properties;
+      this.submissionCount = submissionCount;
+      this.purpose = purpose;
+   }
 
-    public void init(SSLContext sslContent) {
-        this.sslContext = sslContent;
-    }
-    ...
+   public void init(SSLContext sslContent) {
+      this.sslContext = sslContent;
+   }
+   ...
 }
 ```
 where we specify the required number of password submissions for some purpose e.g. the generate a key or load a key, and provide an `SSLContext` for the `SSLServerSocket.`
@@ -796,71 +796,71 @@ where we specify the required number of password submissions for some purpose e.
 Our app calls `DualControlManager` to accept submissions via an `SSLServerSocket` as follows.
 
 ```java
-    private final static int PORT = 4444;
-    private final static String HOST = "127.0.0.1";
-    private final static String REMOTE_ADDRESS = "127.0.0.1";
-    ...
-    public void call() throws Exception {
-        logger.info("purpose: " + purpose);
-        SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-                getServerSocketFactory().createServerSocket(PORT, submissionCount,
-                InetAddress.getByName(HOST));
-        try {
-            serverSocket.setNeedClientAuth(true);
-            accept(serverSocket);
-        } finally {
-            serverSocket.close();
-        }
-        buildDualMap();
-    }
+private final static int PORT = 4444;
+private final static String HOST = "127.0.0.1";
+private final static String REMOTE_ADDRESS = "127.0.0.1";
+...
+public void call() throws Exception {
+   logger.info("purpose: " + purpose);
+   SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
+            getServerSocketFactory().createServerSocket(PORT, submissionCount,
+            InetAddress.getByName(HOST));
+   try {
+      serverSocket.setNeedClientAuth(true);
+      accept(serverSocket);
+   } finally {
+      serverSocket.close();
+   }
+   buildDualMap();
+}
 ```
 where we create a client-authenticated SSL server socket.
 
 Note that we have hard-wired the `SSLServerSocket` to localhost. Therefore `DualControlConsole` must be invoked either in a local ssh session, or a remote session using ssh port forwarding.
 
 ```java
-    private void accept(SSLServerSocket serverSocket) throws Exception {
-        logger.info("accept: " + submissionCount);        
-        while (submissions.size() < submissionCount) {
-            SSLSocket socket = (SSLSocket) serverSocket.accept();
-            try {
-                if (!socket.getInetAddress().getHostAddress().equals(REMOTE_ADDRESS)) {
-                    throw new Exception("Invalid remote address: "
-                            + socket.getInetAddress().getHostAddress());
-                }
-                read(socket);
-            } finally {
-                socket.close();
-            }
-        }
-    }
+private void accept(SSLServerSocket serverSocket) throws Exception {
+   logger.info("accept: " + submissionCount);        
+   while (submissions.size() < submissionCount) {
+      SSLSocket socket = (SSLSocket) serverSocket.accept();
+      try {
+         if (!socket.getInetAddress().getHostAddress().equals(REMOTE_ADDRESS)) {
+            throw new Exception("Invalid remote address: "
+                    + socket.getInetAddress().getHostAddress());
+         }
+         read(socket);
+      } finally {
+          socket.close();
+      }
+   }
+}
 ```
 
 where we accumulate the required number of submissions in a loop, handing each socket connection as follows.
 ```java
-    private void read(SSLSocket socket) throws Exception {
-        DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-        String name = getCN(socket.getSession().getPeerPrincipal());
-        if (submissions.keySet().contains(name)) {
-            String errorMessage = "Duplicate submission from " + name;
-            dos.writeUTF(errorMessage);
-            dos.writeUTF("");
-            throw new Exception(errorMessage);
-        }
-        dos.writeUTF("Connected " + name);        
-        dos.writeUTF(purpose);
-        DataInputStream dis = new DataInputStream(socket.getInputStream());
-        char[] passphrase = readChars(dis);
-        try {
-            String resultMessage = verify(name, passphrase);
-            dos.writeUTF(resultMessage);
-            logger.info(resultMessage);
-        } catch (Exception e) {
-            dos.writeUTF(e.getMessage());
-            logger.warn(e.getMessage());
-            throw e;
-        }
-    }
+private void read(SSLSocket socket) throws Exception {
+   DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+   String name = getCN(socket.getSession().getPeerPrincipal());
+   if (submissions.keySet().contains(name)) {
+      String errorMessage = "Duplicate submission from " + name;
+      dos.writeUTF(errorMessage);
+      dos.writeUTF("");
+      throw new Exception(errorMessage);
+   }
+   dos.writeUTF("Connected " + name);        
+   dos.writeUTF(purpose);
+   DataInputStream dis = new DataInputStream(socket.getInputStream());
+   char[] passphrase = readChars(dis);
+   try {
+      String resultMessage = verify(name, passphrase);
+      dos.writeUTF(resultMessage);
+      logger.info(resultMessage);
+   } catch (Exception e) {
+      dos.writeUTF(e.getMessage());
+      logger.warn(e.getMessage());
+      throw e;
+   }
+}
 ```
 
 where the custodian's username is determined from their SSL certificate, in particular the CN field.
@@ -868,59 +868,59 @@ where the custodian's username is determined from their SSL certificate, in part
 `DualControlGenSecKey` will require `DualControlManager` to verify the length and complexity of new passphrases, but otherwise we'll set `verifyPassphrase` to `false` e.g. for existing passphrases as required to load the key into our app.
 
 ```java
-    private String verify(String name, char[] passphrase) throws Exception {
-        if (passphrase.length == 0) {
-            return "Empty submission from " + name;
-        }
-        String responseMessage = "Received " + name;
-        if (verifyPassphrase && !verifiedNames.contains(name)) {
-            String invalidMessage = new DualControlPassphraseVerifier(properties).
-                    getInvalidMessage(passphrase);
-            if (invalidMessage != null) {
-                throw new Exception(responseMessage + ": " + invalidMessage);
-            }
-        }
-        submissions.put(name, passphrase);
-        return responseMessage;
-    }
+private String verify(String name, char[] passphrase) throws Exception {
+   if (passphrase.length == 0) {
+      return "Empty submission from " + name;
+   }
+   String responseMessage = "Received " + name;
+   if (verifyPassphrase && !verifiedNames.contains(name)) {
+      String invalidMessage = new DualControlPassphraseVerifier(properties).
+              getInvalidMessage(passphrase);
+      if (invalidMessage != null) {
+         throw new Exception(responseMessage + ": " + invalidMessage);
+      }
+   }
+   submissions.put(name, passphrase);
+   return responseMessage;
+}
 ```
 where an empty passhrase is sent by `DualControlConsole` to abort if re-entered passphrase doesn't match, and we'll let the custodian retry in that case. 
 
 Finally, we compose a map of dual aliases and split passwords as follows.
 ```java
-    private void buildDualMap() {
-        for (String name : submissions.keySet()) {
-            for (String otherName : submissions.keySet()) {
-                if (name.compareTo(otherName) < 0) {
-                    String dualAlias = String.format("%s-%s", name, otherName);
-                    char[] dualPassword = combineSplitPassword(
-                            submissions.get(name), submissions.get(otherName));
-                    dualMap.put(dualAlias, dualPassword);
-                    logger.info("dualAlias: " + dualAlias);
-                }
-            }
-        }
-        for (char[] password : submissions.values()) {
-            Arrays.fill(password, (char) 0);
-        }
-    }
+private void buildDualMap() {
+   for (String name : submissions.keySet()) {
+      for (String otherName : submissions.keySet()) {
+         if (name.compareTo(otherName) < 0) {
+            String dualAlias = String.format("%s-%s", name, otherName);
+            char[] dualPassword = combineSplitPassword(
+                    submissions.get(name), submissions.get(otherName));
+            dualMap.put(dualAlias, dualPassword);
+            logger.info("dualAlias: " + dualAlias);
+         }
+      }
+   }
+   for (char[] password : submissions.values()) {
+      Arrays.fill(password, (char) 0);
+   }
+}
 ```
 where the `compareTo()` in the nested loop above ensures that we exclude the alphabetically-challenged `evanx-brent` in favour of `brent-evanx,` and the likes of `evanx-evanx,` which is just silly.
 
 Incidently, we combine the split passwords by simply concatenating them.
 ```java
-    public static char[] combineSplitPassword(char[] password, char[] other) {
-        char[] splitPassword = new char[password.length + other.length + 1];
-        int index = 0;
-        for (char ch : password) {
-            splitPassword[index++] = ch;
-        }
-        splitPassword[index++] = '|';
-        for (char ch : other) {
-            splitPassword[index++] = ch;
-        }
-        return splitPassword;
-    }
+public static char[] combineSplitPassword(char[] password, char[] other) {
+   char[] splitPassword = new char[password.length + other.length + 1];
+   int index = 0;
+   for (char ch : password) {
+      splitPassword[index++] = ch;
+   }
+   splitPassword[index++] = '|';
+   for (char ch : other) {
+      splitPassword[index++] = ch;
+   }
+   return splitPassword;
+}
 ```
 where we arbitrarily decided to delimit the two personal passwords with the vertical bar character.
 
