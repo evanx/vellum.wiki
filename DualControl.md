@@ -36,7 +36,7 @@ We propose enrolling at least three custodians, so that if one is unavailable, w
 Since the split password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere.
 
 
-<h4>`DualControlGenSecKey` demo</h4>
+<h4>DualControlGenSecKey demo</h4>
 
 Step 1 for any data security endeavour is to generate an encryption key. Whereas `keytool` prompts for a password entered by a single custodian, we introduce `DualControlGenSecKey` to handle multiple password submissions via SSL.
 
@@ -83,7 +83,7 @@ Re-enter passphrase:
 Received evanx
 ```
 
-We see that DualControlGenSecKey creates secret key entries under the following "dual aliases."
+We see that `DualControlGenSecKey` creates secret key entries under the following "dual aliases."
 
 ```java
 $ keytool -keystore keystores/dek2013.jceks -storetype JCEKS -list
@@ -102,7 +102,7 @@ dek2013-evanx-henry, 27 Sep 2013, SecretKeyEntry,
 Actually these three keys are one and the same! However each copy has a different "split password," which is a combination of a pair of personal passwords. Consequently the key password is known to no single person. The keystore password is shared, but that's just extra.
 
 
-<h4>`DualControlGenSecKey` implementation</h4>
+<h4>DualControlGenSecKey implementation</h4>
 
 Let's walk through the code.
 
@@ -139,7 +139,7 @@ We initialise the instance with an `SSLContext` as follows.
 ```
 where we'll see further below that `SSLContexts` uses a keystore and truststore configured by properties e.g. `dualcontrol.ssl.keyStore and dualcontrol.ssl.trustStore.` These SSL keystores should not be confused with the keystore for our new secret key which we are generating.
 
-Our main() method below passes System properties i.e. -D options, and the System console.
+Our `main()` method below passes System properties i.e. `-D` options, and the System console.
 ```java
     public static void main(String[] args) throws Exception {
         DualControlGenSecKey instance = new DualControlGenSecKey(System.getProperties(),
@@ -216,7 +216,7 @@ where `DualControlManager` provides a map of dual aliases and passwords, compose
 ```
 where for each duo in the map we program a keystore entry containing the same key, but protected by a different split password.
 
-Incidently, we invariably use char arrays for passwords, and clear these as soon as possible. String's are immutable and will be garbage-collected and overwritten in memory at some stage, but that is too indeterminate to alleviate our paranoia. Having said that, <a href="http://www.docjar.com/html/api/javax/crypto/spec/SecretKeySpec.java.html">SecretKeySpec</a>.getEncoded() clones the byte array, which is somewhat disconcerting. So hopefully no one can scan or "debug" our JVM memory and thereby extract our passwords, or indeed the key itself.
+Incidently, we invariably use char arrays for passwords, and clear these as soon as possible. String's are immutable and will be garbage-collected and overwritten in memory at some stage, but that is too indeterminate to alleviate our paranoia. Having said that, <a href="http://www.docjar.com/html/api/javax/crypto/spec/SecretKeySpec.java.html">`SecretKeySpec.getEncoded()`</a> clones the byte array, which is somewhat disconcerting. So hopefully no one can scan or "debug" our JVM memory and thereby extract our passwords, or indeed the key itself.
 
 Some argue that one should not write code per se, but rather tests with accompanying code, hand in glove. Indeed we observe that our implementation is well defined by the unit tests.
 ```java
@@ -236,7 +236,7 @@ Some argue that one should not write code per se, but rather tests with accompan
                 "dek2013-brent-henry", "bbbb|hhhh".toCharArray()).getEncoded()));
     }
 ```
-where we build a map of sample dual submissions, and inspect the KeyStore returned by buildKeyStore().
+where we build a map of sample dual submissions, and inspect the `KeyStore` returned by `buildKeyStore().`
 
 Note that the key passwords are concatenations of personal passwords, where we arbitrarily choose the vertical bar character as a delimiter. This is our so-called split password, which can be used to recover the key in clear-text using the following utility method.
 ```java
@@ -252,7 +252,7 @@ which invokes KeyStore.getEntry().
 
 <h4>SSLContexts</h4>
 
-Similarly to the standard -Dnet.javax.ssl.keyStore <i>et al</i> command-line options used to specify the default keystore and truststore for SSL sockets, and in order to avoid any potential conflict with those, we use -Ddualcontrol.ssl.keyStore <i>et al</i>. These properties are used to create an SSLContext as follows.
+Similarly to the standard -Dnet.javax.ssl.keyStore <i>et al</i> command-line options used to specify the default keystore and truststore for SSL sockets, and in order to avoid any potential conflict with those, we use `-Ddualcontrol.ssl.keyStore` <i>et al</i>. These properties are used to create an `SSLContext` as follows.
 ```java
 public class SSLContexts {    
 
@@ -282,11 +282,11 @@ public class SSLContexts {
     ...
 }
 ```
-where we reuse the same password for the SSL keystore, its private key, and the truststore. This password can specified on the command-line e.g. for automated test scripts, but otherwise we prompt for the SSL keystore password to be entered on the console. Moreover, we have introduced a MockableConsole for the benefit of automated unit testing.
+where we reuse the same password for the SSL keystore, its private key, and the truststore. This password can specified on the command-line e.g. for automated test scripts, but otherwise we prompt for the SSL keystore password to be entered on the console. Moreover, we have introduced a `MockableConsole` for the benefit of automated unit testing.
 
 Note that we forbid misusing the keystore as the truststore. The key certificate is naturally in the keystore, but actually is not a trusted certificate for peer connections. This thwarts an attack where our keystore is abused as a peer keystore, or is used to sign a rogue peer certificate. Thereby, rogue connections would be possible without tampering with our truststore.
 
-Ordinarily we create the SSLContext as follows.
+Ordinarily we create the `SSLContext` as follows.
 ```java
     public static SSLContext create(KeyStore keyStore, char[] keyPassword,
             KeyStore trustStore) throws Exception {
@@ -305,7 +305,7 @@ Ordinarily we create the SSLContext as follows.
 
 Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the truststore. If we are compromised, at least we should have measures in place to hamper attacks and reduce their stealth.
 
-Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom X509TrustManager.
+Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom `X509TrustManager`.
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
     final private Map<String, X509Certificate> certificateMap = new HashMap();
@@ -320,7 +320,7 @@ public class ExplicitTrustManager implements X509TrustManager {
 ```
 where the trusted certificates in our truststore are put into a map.
 
-We implement the methods required for an <tt>X509TrustManager</tt>.
+We implement the methods required for an `X509TrustManager.`
 ```java
     @Override
     public X509Certificate[] getAcceptedIssuers() {
@@ -363,7 +363,7 @@ where we where lookup the trusted certificate with the same common name as the p
 
 <h4>keytool</h4>
 
-Naturally we use keytool to create our private SSL keystore, e.g. as required by DualControlConsole, specified by our dualcontrol.ssl.keyStore property.
+Naturally we use keytool to create our private SSL keystore, e.g. as required by `DualControlConsole,` specified by our `dualcontrol.ssl.keyStore` property.
 ```java
 $ keytool -keystore evanx.jks -genkeypair -keyalg rsa -keysize 2048 -validity 365 -alias evanx \
     -dname "CN=evanx, OU=test"
@@ -389,12 +389,12 @@ Certificate:
             Public Key Algorithm: rsaEncryption
                 Public-Key: (2048 bit)
 ```
-We import the cert into the server SSL truststore as required by DualControlManager on behalf of DualControlGenSecKey and our app.
+We import the cert into the server SSL truststore as required by `DualControlManager` on behalf of `DualControlGenSecKey` and our app.
 ```java
 $ keytool -keystore dualcontrolserver.trust.jks -alias evanx -importcert -file evanx.pem
 ```
 
-Similarly, the server cert is imported into the custodians' truststores as specified by dualcontrol.ssl.trustStore for DualControlConsole.
+Similarly, the server cert is imported into the custodians' truststores as specified by dualcontrol.ssl.trustStore for `DualControlConsole.`
 
 
 <h4>DualControlConsole</h4>
