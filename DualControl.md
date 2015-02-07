@@ -824,7 +824,8 @@ private void accept(SSLServerSocket serverSocket) throws Exception {
    while (submissions.size() < submissionCount) {
       SSLSocket socket = (SSLSocket) serverSocket.accept();
       try {
-         if (!socket.getInetAddress().getHostAddress().equals(REMOTE_ADDRESS)) {
+         if (!socket.getInetAddress().getHostAddress().equals(
+               REMOTE_ADDRESS)) {
             throw new Exception("Invalid remote address: "
                     + socket.getInetAddress().getHostAddress());
          }
