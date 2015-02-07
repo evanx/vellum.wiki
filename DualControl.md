@@ -676,9 +676,9 @@ public class DualControlSessions {
     }
 }
 ```
-where we read the dual info using DualControlManager, which opens an SSLServerSocket and waits for split password submissions from any two custodians.
+where we read the dual info using `DualControlManager,` which opens an `SSLServerSocket` and waits for split password submissions from any two custodians.
 
-Note that we append the dual alias e.g. so that dek2013 becomes dek2013-evanx-henry, and get that copy of the key from the keystore.
+Note that we append the dual alias e.g. so that `dek2013` becomes `dek2013-evanx-henry,` and get that copy of the key from the keystore.
 
 Once we have used the split password to load the key, we clear that password. However the key itself is now in memory in clear-text, and we must be wary of it being compromised by our application, or extracted by attaching a debugger to the JVM, or by a malicious memory scanner.
 
