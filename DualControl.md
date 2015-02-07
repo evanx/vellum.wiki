@@ -586,7 +586,7 @@ Our keystore is unfortunately forever vulnerable to theft and/or brute-force att
 We observe that an Intel i5 can manage about 30 guesses per millisecond on a JCE keystore, using 4 threads to utilise its quad-cores.
 
 ```java
-evanx@beethoven:~$ java dualcontrol.JCEKSBruteForceTimer 4 1000000 \
+evanx@beethoven:~$ java dualcontrol.KeyStoreBruteForceTimer 4 1000000 \
   keystores/dek2013.jceks "$pass" dek2013-evanx-henry eeeehhhh
 
 threads 4, count 1000000, time 128s, avg 0.032ms
