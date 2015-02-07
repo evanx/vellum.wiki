@@ -996,7 +996,7 @@ In "Dual Control Key Rotation" we will address periodic key revision e.g. migrat
 
 You can browse the code for this exercise at <a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a> in <a href="https://github.com/evanx/vellum/blob/master/src/dualcontrol">src/dualcontrol</a> and <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/">test/dualcontrol</a>.
 
-At some stage, the code was copied to <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a>.
+At some stage, the code was copied to <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a>. It has a dependency on <a href="https://github.com/evanx/vellumcore">github.com/evanx/vellumcore</a>. 
 
 <h4>Further reading</h4>
 
