@@ -865,7 +865,7 @@ where we accumulate the required number of submissions in a loop, handing each s
 
 where the custodian's username is determined from their SSL certificate, in particular the CN field.
 
-DualControlGenSecKey will require DualControlManager to verify the length and complexity of new passphrases, but otherwise we'll set verifyPassphrase to false e.g. for existing passphrases as required to load the key into our app.
+`DualControlGenSecKey` will require `DualControlManager` to verify the length and complexity of new passphrases, but otherwise we'll set `verifyPassphrase` to false e.g. for existing passphrases as required to load the key into our app.
 
 ```java
     private String verify(String name, char[] passphrase) throws Exception {
@@ -884,7 +884,7 @@ DualControlGenSecKey will require DualControlManager to verify the length and co
         return responseMessage;
     }
 ```
-where an empty passhrase is sent by DualControlConsole to abort if re-entered passphrase doesn't match, and we'll let the custodian retry in that case. 
+where an empty passhrase is sent by `DualControlConsole` to abort if re-entered passphrase doesn't match, and we'll let the custodian retry in that case. 
 
 Finally, we compose a map of dual aliases and split passwords as follows.
 ```java
@@ -905,7 +905,7 @@ Finally, we compose a map of dual aliases and split passwords as follows.
         }
     }
 ```
-where the compareTo() in the nested loop above ensures that we exclude tehe alphabetically-challenged evanx-brent in favour of brent-evanx, and the likes of evanx-evanx, which is just silly.
+where the `compareTo()` in the nested loop above ensures that we exclude the alphabetically-challenged `evanx-brent` in favour of `brent-evanx,` and the likes of `evanx-evanx,` which is just silly.
 
 Incidently, we combine the split passwords by simply concatenating them.
 ```java
@@ -927,7 +927,7 @@ where we arbitrarily decided to delimit the two personal passwords with the vert
 
 <h4>Unit test</h4>
 
-In <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/DualControlTest.java">DualControlTest</a>, we test DualControlManager and DualControlConsole in concert, using threads, mock consoles and what-not. This will be presented in a follow-on article, as this article is already too long.
+In <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/DualControlTest.java">DualControlTest</a>, we test `DualControlManager` and `DualControlConsole` in concert, using threads, mock consoles and what-not. This will be presented in a follow-on article, as this article is already too long.
 
 
 <h4>Crypto server</h4>
