@@ -865,7 +865,7 @@ where we accumulate the required number of submissions in a loop, handing each s
 
 where the custodian's username is determined from their SSL certificate, in particular the CN field.
 
-`DualControlGenSecKey` will require `DualControlManager` to verify the length and complexity of new passphrases, but otherwise we'll set `verifyPassphrase` to false e.g. for existing passphrases as required to load the key into our app.
+`DualControlGenSecKey` will require `DualControlManager` to verify the length and complexity of new passphrases, but otherwise we'll set `verifyPassphrase` to `false` e.g. for existing passphrases as required to load the key into our app.
 
 ```java
     private String verify(String name, char[] passphrase) throws Exception {
