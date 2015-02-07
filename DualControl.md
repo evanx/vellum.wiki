@@ -874,8 +874,8 @@ private String verify(String name, char[] passphrase) throws Exception {
    }
    String responseMessage = "Received " + name;
    if (verifyPassphrase && !verifiedNames.contains(name)) {
-      String invalidMessage = new DualControlPassphraseVerifier(properties).
-              getInvalidMessage(passphrase);
+      String invalidMessage = new DualControlPassphraseVerifier(
+              properties).getInvalidMessage(passphrase);
       if (invalidMessage != null) {
          throw new Exception(responseMessage + ": " + invalidMessage);
       }
