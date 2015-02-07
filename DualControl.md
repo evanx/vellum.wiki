@@ -437,7 +437,7 @@ public class DualControlConsole {
     ...
 }
 ```
-where we create an `SSLContext` from the provided properties, which must specify the requisite keystore and truststore. (Later we'll see that our unit test provides an SSLContext from `KeyStore`'s which it creates programmatically.)
+where we create an `SSLContext` from the provided properties, which must specify the requisite keystore and truststore. (Later we'll see that our unit test provides an `SSLContext` from `KeyStore`'s which it creates programmatically.)
 
 We submit the password via SSL in the call() method below.
 
