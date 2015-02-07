@@ -661,13 +661,14 @@ Our demo app above invokes the `loadKey()` method below to do the legwork.
 ```java
 public class DualControlSessions {
 
-   public static SecretKey loadKey(String keyStoreLocation, String keyStoreType, 
-         char[] keyStorePass, String keyAlias, String purpose) 
-         throws Exception {
+   public static SecretKey loadKey(String keyStoreLocation, 
+         String keyStoreType, char[] keyStorePass, String keyAlias, 
+         String purpose) throws Exception {
       KeyStore keyStore = DualControlKeyStores.loadKeyStore(keyStoreLocation, 
          keyStoreType, keyStorePass);
       purpose = "key " + keyAlias + " for " + purpose;
-      Map.Entry<String, char[]> entry = DualControlManager.readDualEntry(purpose);
+      Map.Entry<String, char[]> entry = 
+         DualControlManager.readDualEntry(purpose);
       String dualAlias = entry.getKey();
       char[] splitPassphrase = entry.getValue();
       keyAlias = keyAlias + "-" + dualAlias;
