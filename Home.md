@@ -8,8 +8,6 @@
 
 ### Featured: "The final quadrilogy" (Java crypto)
 
-These were never finally published on my [java.net blog](https://www.java.net/blogs/evanx). Hence the name.
-
 [Dual Control](DualControl) (November 2013)
 
 [Local CA](LocalCa) (October 2013)
