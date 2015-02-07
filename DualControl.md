@@ -664,8 +664,8 @@ public class DualControlSessions {
    public static SecretKey loadKey(String keyStoreLocation, 
          String keyStoreType, char[] keyStorePass, String keyAlias, 
          String purpose) throws Exception {
-      KeyStore keyStore = DualControlKeyStores.loadKeyStore(keyStoreLocation, 
-         keyStoreType, keyStorePass);
+      KeyStore keyStore = DualControlKeyStores.loadKeyStore(
+         keyStoreLocation, keyStoreType, keyStorePass);
       purpose = "key " + keyAlias + " for " + purpose;
       Map.Entry<String, char[]> entry = 
          DualControlManager.readDualEntry(purpose);
