@@ -247,12 +247,12 @@ Note that the key passwords are concatenations of personal passwords, where we a
         return entry.getSecretKey();
     }
 ```
-which invokes KeyStore.getEntry().
+which invokes `KeyStore.getEntry().`
 
 
 <h4>SSLContexts</h4>
 
-Similarly to the standard -Dnet.javax.ssl.keyStore <i>et al</i> command-line options used to specify the default keystore and truststore for SSL sockets, and in order to avoid any potential conflict with those, we use `-Ddualcontrol.ssl.keyStore` <i>et al</i>. These properties are used to create an `SSLContext` as follows.
+Similarly to the standard `-Dnet.javax.ssl.keyStore` <i>et al</i> command-line options used to specify the default keystore and truststore for SSL sockets, and in order to avoid any potential conflict with those, we use `-Ddualcontrol.ssl.keyStore` <i>et al</i>. These properties are used to create an `SSLContext` as follows.
 ```java
 public class SSLContexts {    
 
