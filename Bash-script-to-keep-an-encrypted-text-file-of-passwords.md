@@ -1,6 +1,6 @@
-On a secret cloud server, with ssh key access only, I like to keep a encrypted text file with passwords that I never remember.
+On a secret cloud server, with ssh key access only, I like to keep a encrypted text file with passwords that I can never remember e.g. because I seldom use some of them, or have too many of them. 
 
-The following bash script prompts for a password encryption using `openssl`, decrypts the file, let's me `vi` the unencrypted contents, and then encrypts it again.
+The following bash script prompts for a password for encryption using `openssl`, decrypts the file, lets me `vi` the plain text contents, then encrypts it again.
 
 ```shell
 #!/bin/bash
@@ -64,6 +64,8 @@ else
 fi
 ```
 
-We use AES symmetric courtesy of `openssl`, also elected for the file to base64 encoded.
+We use an `EXIT` signal trap to ensure that we remove the temporary plain text copy.
+
+We use AES symmetric encryption courtesy of `openssl`, and also elect for the file to Base64 encoded.
 
 The shell must be run with `bash` rather than `sh` for the `read -s` to work.
