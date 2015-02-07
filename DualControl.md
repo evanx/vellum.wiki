@@ -243,8 +243,8 @@ where we build a map of sample dual submissions, and inspect the `KeyStore` retu
 
 Note that the key passwords are concatenations of personal passwords, where we arbitrarily choose the vertical bar character as a delimiter. This is our so-called split password, which can be used to recover the key in clear-text using the following utility method.
 ```java
-    private static SecretKey getSecretKey(KeyStore keyStore, String keyAlias, char[] keyPass) 
-            throws GeneralSecurityException {
+    private static SecretKey getSecretKey(KeyStore keyStore, String keyAlias, 
+           char[] keyPass) throws GeneralSecurityException {
         KeyStore.SecretKeyEntry entry = (KeyStore.SecretKeyEntry) 
            keyStore.getEntry(keyAlias, 
            new KeyStore.PasswordProtection(keyPass));
