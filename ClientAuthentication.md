@@ -189,7 +189,6 @@ New clients are pre-approved by an administrator according to their expected cer
 
 Thanks to my colleague Aisling Vasey at ipay.co.za, whose implementation is the basis this article.
 
-
 <h4>Resources</h4>
 
 You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">https://github.com/evanx/vellum</a>.
@@ -197,6 +196,15 @@ You can browse the code for this exercise on <a href="https://github.com/evanx/v
 <h4>Further reading</h4>
 
 This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto. 
+
+
+<h4>Moreover</h4>
+
+In the sequel [Client Authentication](ClientAuthentication), we introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
+
+In [Explicit Trust Manager](ExplicitTrustManager), we present a custom X509TrustManager that only trusts client certificates that are explicitly imported into our truststore, for a secure "private network" of clients connecting to a "private" Java server.
+
+In [Local CA](LocalCa), we discuss how one could setup a local private CA facility to issue client certificates.
 
 Also see the previous series, [The Enigma Posts](EnigmaPosts).
 
