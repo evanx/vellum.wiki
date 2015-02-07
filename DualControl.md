@@ -682,7 +682,7 @@ Note that we append the dual alias e.g. so that `dek2013` becomes `dek2013-evanx
 
 Once we have used the split password to load the key, we clear that password. However the key itself is now in memory in clear-text, and we must be wary of it being compromised by our application, or extracted by attaching a debugger to the JVM, or by a malicious memory scanner.
 
-We instantiate, initialise and call DualControlManager as follows.
+We instantiate, initialise and call `DualControlManager` as follows.
 ```java
     public static Map.Entry<String, char[]> readDualEntry(String purpose) throws Exception {
         DualControlManager manager = new DualControlManager(System.getProperties(), 2, purpose);
