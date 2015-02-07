@@ -643,7 +643,7 @@ Re-enter passphrase:
 Received henry
 ```
 
-We observe the following logs from DualControlDemoApp.
+We observe the following logs from `DualControlDemoApp.`
 ```java
 INFO [DualControlManager] Received evanx
 INFO [DualControlManager] Received henry
