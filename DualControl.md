@@ -157,31 +157,31 @@ Our `main()` method below passes System properties i.e. `-D` options, and the Sy
 where we instantiate, initialise, and then call this class.
 
 ```java
-    public void call() throws Exception {
-        keyStoreLocation = props.getString("keystore");
-        if (new File(keyStoreLocation).exists()) {
-            throw new Exception("Keystore file already exists: " + keyStoreLocation);
-        }
-        keyStorePassword = props.getPassword("storepass", null);
-        if (keyStorePassword == null) {
-            keyStorePassword = console.readPassword(
-                    "Enter passphrase for keystore for new key %s: ", keyAlias);
-            if (keyStorePassword == null) {
-                throw new Exception("No keystore passphrase from console");
-            }
-        }
-        KeyStore keyStore = createKeyStore();
-        keyStore.store(new FileOutputStream(keyStoreLocation), keyStorePassword);
-    }
+public void call() throws Exception {
+   keyStoreLocation = props.getString("keystore");
+   if (new File(keyStoreLocation).exists()) {
+      throw new Exception("Keystore file already exists: " + keyStoreLocation);
+   }
+   keyStorePassword = props.getPassword("storepass", null);
+   if (keyStorePassword == null) {
+      keyStorePassword = console.readPassword(
+              "Enter passphrase for keystore for new key %s: ", keyAlias);
+      if (keyStorePassword == null) {
+          throw new Exception("No keystore passphrase from console");
+      }
+   }
+   KeyStore keyStore = createKeyStore();
+   keyStore.store(new FileOutputStream(keyStoreLocation), keyStorePassword);
+}
 
-    public KeyStore createKeyStore() throws Exception {
-        String purpose = "new key " + keyAlias;
-        DualControlManager manager = new DualControlManager(properties, 
-                submissionCount, purpose);
-        manager.init(sslContext);
-        manager.call();
-        return buildKeyStore(manager.getDualMap());
-    }
+public KeyStore createKeyStore() throws Exception {
+   String purpose = "new key " + keyAlias;
+   DualControlManager manager = new DualControlManager(properties, 
+          submissionCount, purpose);
+   manager.init(sslContext);
+   manager.call();
+   return buildKeyStore(manager.getDualMap());
+}
 ```
 where `DualControlManager` provides a map of dual aliases and passwords, composed from submissions via SSL. We pass this map to the `buildKeyStore()` method below.
 ```java
