@@ -791,9 +791,9 @@ public class DualControlManager {
     ...
 }
 ```
-where we specify the required number of password submissions for some purpose e.g. the generate a key or load a key, and provide an SSLContext for the SSLServerSocket.
+where we specify the required number of password submissions for some purpose e.g. the generate a key or load a key, and provide an `SSLContext` for the `SSLServerSocket.`
 
-Our app calls DualControlManager to accept submissions via an SSLServerSocket as follows.
+Our app calls `DualControlManager` to accept submissions via an `SSLServerSocket` as follows.
 
 ```java
     private final static int PORT = 4444;
@@ -816,7 +816,7 @@ Our app calls DualControlManager to accept submissions via an SSLServerSocket as
 ```
 where we create a client-authenticated SSL server socket.
 
-Note that we have hard-wired the SSLServerSocket to localhost. Therefore DualControlConsole must be invoked either in a local ssh session, or a remote session using ssh port forwarding.
+Note that we have hard-wired the `SSLServerSocket` to localhost. Therefore DualControlConsole must be invoked either in a local ssh session, or a remote session using ssh port forwarding.
 
 ```java
     private void accept(SSLServerSocket serverSocket) throws Exception {
