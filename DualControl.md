@@ -220,21 +220,24 @@ Incidently, we invariably use char arrays for passwords, and clear these as soon
 
 Some argue that one should not write code per se, but rather tests with accompanying code, hand in glove. Indeed we observe that our implementation is well defined by the unit tests.
 ```java
-    @Test
-    public void testGenKeyStore() throws Exception {
-        dualMap.put("brent-evanx", "bbbb|eeee".toCharArray());
-        dualMap.put("brent-henry", "bbbb|hhhh".toCharArray());
-        dualMap.put("evanx-henry", "eeee|hhhh".toCharArray());
-        MockConsole appConsole = new MockConsole("app", keyStorePass);
-        DualControlGenSecKey instance = new DualControlGenSecKey(properties, appConsole);
-        KeyStore keyStore = instance.buildKeyStore(dualMap);
-        Assert.assertEquals(3, Collections.list(keyStore.aliases()).size());
-        Assert.assertEquals("dek2013-brent-evanx", asSortedSet(keyStore.aliases()).first());
-        SecretKey key = getSecretKey(keyStore, "dek2013-brent-evanx", "bbbb|eeee".toCharArray());
-        Assert.assertEquals("AES", key.getAlgorithm());
-        Assert.assertTrue(Arrays.equals(key.getEncoded(), getSecretKey(keyStore, 
-                "dek2013-brent-henry", "bbbb|hhhh".toCharArray()).getEncoded()));
-    }
+@Test
+public void testGenKeyStore() throws Exception {
+   dualMap.put("brent-evanx", "bbbb|eeee".toCharArray());
+   dualMap.put("brent-henry", "bbbb|hhhh".toCharArray());
+   dualMap.put("evanx-henry", "eeee|hhhh".toCharArray());
+   MockConsole appConsole = new MockConsole("app", keyStorePass);
+   DualControlGenSecKey instance = new DualControlGenSecKey(properties, 
+      appConsole);
+   KeyStore keyStore = instance.buildKeyStore(dualMap);
+   Assert.assertEquals(3, Collections.list(keyStore.aliases()).size());
+   Assert.assertEquals("dek2013-brent-evanx", 
+      asSortedSet(keyStore.aliases()).first());
+   SecretKey key = getSecretKey(keyStore, "dek2013-brent-evanx", 
+      "bbbb|eeee".toCharArray());
+   Assert.assertEquals("AES", key.getAlgorithm());
+   Assert.assertTrue(Arrays.equals(key.getEncoded(), getSecretKey(keyStore, 
+      "dek2013-brent-henry", "bbbb|hhhh".toCharArray()).getEncoded()));
+}
 ```
 where we build a map of sample dual submissions, and inspect the `KeyStore` returned by `buildKeyStore().`
 
@@ -242,8 +245,9 @@ Note that the key passwords are concatenations of personal passwords, where we a
 ```java
     private static SecretKey getSecretKey(KeyStore keyStore, String keyAlias, char[] keyPass) 
             throws GeneralSecurityException {
-        KeyStore.SecretKeyEntry entry = (KeyStore.SecretKeyEntry) keyStore.getEntry(
-                keyAlias, new KeyStore.PasswordProtection(keyPass));
+        KeyStore.SecretKeyEntry entry = (KeyStore.SecretKeyEntry) 
+           keyStore.getEntry(keyAlias, 
+           new KeyStore.PasswordProtection(keyPass));
         return entry.getSecretKey();
     }
 ```
