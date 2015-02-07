@@ -61,18 +61,18 @@ The logs produced by `DualControlGenSecKey` are as follows.
 INFO [DualControlManager] purpose: new key dek2013
 INFO [DualControlManager] accept: 3
 INFO [DualControlManager] Received evanx
-INFO [DualControlManager] Received henty
+INFO [DualControlManager] Received henry
 INFO [DualControlManager] Received brent
 INFO [DualControlManager] dualAlias: brent-evanx
-INFO [DualControlManager] dualAlias: brent-henty
-INFO [DualControlManager] dualAlias: evanx-henty
+INFO [DualControlManager] dualAlias: brent-henry
+INFO [DualControlManager] dualAlias: evanx-henry
 INFO [DualControlGenSecKey] alias: dek2013-brent-evanx
-INFO [DualControlGenSecKey] alias: dek2013-brent-henty
-INFO [DualControlGenSecKey] alias: dek2013-evanx-henty
+INFO [DualControlGenSecKey] alias: dek2013-brent-henry
+INFO [DualControlGenSecKey] alias: dek2013-evanx-henry
 ```
-where DualControlManager does the leg work of receiving passwords from custodians.
+where `DualControlManager` does the leg work of receiving passwords from custodians.
 
-For this demo, three custodians submit their passwords via SSL sockets, using DualControlConsole as shown below, where they are identified as evanx, henty and brent by their SSL client certificate's common name (CN).
+For this demo, three custodians submit their passwords via SSL sockets, using `DualControlConsole` as shown below, where they are identified as evanx, henry and brent by their SSL client certificate's common name (CN).
 
 ```java
 evanx$ java -Ddualcontrol.ssl.keyStore=keystores/evanx.jks dualcontrol.DualControlConsole
@@ -94,15 +94,15 @@ Keystore provider: SunJCE
 
 Your keystore contains 3 entries
 
-dek2013-brent-henty, 27 Sep 2013, SecretKeyEntry, 
+dek2013-brent-henry, 27 Sep 2013, SecretKeyEntry, 
 dek2013-brent-evanx, 27 Sep 2013, SecretKeyEntry, 
-dek2013-evanx-henty, 27 Sep 2013, SecretKeyEntry, 
+dek2013-evanx-henry, 27 Sep 2013, SecretKeyEntry, 
 ```
 
 Actually these three keys are one and the same! However each copy has a different "split password," which is a combination of a pair of personal passwords. Consequently the key password is known to no single person. The keystore password is shared, but that's just extra.
 
 
-<h4>DualControlGenSecKey implementation</h4>
+<h4>`DualControlGenSecKey` implementation</h4>
 
 Let's walk through the code.
 
@@ -127,17 +127,17 @@ public class DualControlGenSecKey {
     ...
 }
 ```
-where we configure via Properties and provide a MockableConsole for entering keystore passwords. 
+where we configure via `Properties` and provide a `MockableConsole` for entering keystore passwords. 
 
-Note that ExtendedProperties is a utility wrapper for java.util.Properties that will throw an exception if the property is not found and no default is provided.
+Note that `ExtendedProperties` is a utility wrapper for `java.util.Properties` that will throw an exception if the property is not found and no default is provided.
 
-We initialise the instance with an SSLContext as follows.
+We initialise the instance with an `SSLContext` as follows.
 ```java
     public void init() throws Exception {
         sslContext = SSLContexts.create(true, "dualcontrol.ssl", props, console);
     }
 ```
-where we'll see further below that SSLContexts uses a keystore and truststore configured by properties e.g. dualcontrol.ssl.keyStore and dualcontrol.ssl.trustStore. These SSL keystores should not be confused with the keystore for our new secret key which we are generating.
+where we'll see further below that `SSLContexts` uses a keystore and truststore configured by properties e.g. `dualcontrol.ssl.keyStore and dualcontrol.ssl.trustStore.` These SSL keystores should not be confused with the keystore for our new secret key which we are generating.
 
 Our main() method below passes System properties i.e. -D options, and the System console.
 ```java
@@ -183,7 +183,7 @@ where we instantiate, initialise, and then call this class.
         return buildKeyStore(manager.getDualMap());
     }
 ```
-where DualControlManager provides a map of dual aliases and passwords, composed from submissions via SSL. We pass this map to the buildKeyStore() method below.
+where `DualControlManager` provides a map of dual aliases and passwords, composed from submissions via SSL. We pass this map to the `buildKeyStore()` method below.
 ```java
     public KeyStore buildKeyStore(Map<String, char[]> dualMap) throws Exception {
         keyAlias = props.getString("alias");
@@ -223,8 +223,8 @@ Some argue that one should not write code per se, but rather tests with accompan
     @Test
     public void testGenKeyStore() throws Exception {
         dualMap.put("brent-evanx", "bbbb|eeee".toCharArray());
-        dualMap.put("brent-henty", "bbbb|hhhh".toCharArray());
-        dualMap.put("evanx-henty", "eeee|hhhh".toCharArray());
+        dualMap.put("brent-henry", "bbbb|hhhh".toCharArray());
+        dualMap.put("evanx-henry", "eeee|hhhh".toCharArray());
         MockConsole appConsole = new MockConsole("app", keyStorePass);
         DualControlGenSecKey instance = new DualControlGenSecKey(properties, appConsole);
         KeyStore keyStore = instance.buildKeyStore(dualMap);
@@ -233,7 +233,7 @@ Some argue that one should not write code per se, but rather tests with accompan
         SecretKey key = getSecretKey(keyStore, "dek2013-brent-evanx", "bbbb|eeee".toCharArray());
         Assert.assertEquals("AES", key.getAlgorithm());
         Assert.assertTrue(Arrays.equals(key.getEncoded(), getSecretKey(keyStore, 
-                "dek2013-brent-henty", "bbbb|hhhh".toCharArray()).getEncoded()));
+                "dek2013-brent-henry", "bbbb|hhhh".toCharArray()).getEncoded()));
     }
 ```
 where we build a map of sample dual submissions, and inspect the KeyStore returned by buildKeyStore().
@@ -569,7 +569,7 @@ We observe that an Intel i5 can manage about 30 guesses per millisecond on a JCE
 
 ```java
 evanx@beethoven:~$ java dualcontrol.JCEKSBruteForceTimer 4 1000000 \
-  keystores/dek2013.jceks "$pass" dek2013-evanx-henty eeeehhhh
+  keystores/dek2013.jceks "$pass" dek2013-evanx-henry eeeehhhh
 
 threads 4, count 1000000, time 128s, avg 0.032ms
 31 guesses per millisecond
@@ -635,23 +635,23 @@ Received evanx
 ```
 where we specify the keystore for the SSL socket, which can double up as our truststore.
 ```java
-henty$ java -Ddualcontrol.ssl.keyStore=henty.jks dualcontrol.DualControlConsole
+henry$ java -Ddualcontrol.ssl.keyStore=henry.jks dualcontrol.DualControlConsole
 Enter passphrase for dualcontrol.ssl:
-Connected henty
+Connected henry
 Enter passphrase for key dek2013 for DualControlDemoApp: 
 Re-enter passphrase:
-Received henty
+Received henry
 ```
 
 We observe the following logs from DualControlDemoApp.
 ```java
 INFO [DualControlManager] Received evanx
-INFO [DualControlManager] Received henty
-INFO [DualControlManager] dualAlias: evanx-henty
-INFO [DualControlSessions] dek2013-evanx-henty
+INFO [DualControlManager] Received henry
+INFO [DualControlManager] dualAlias: evanx-henry
+INFO [DualControlSessions] dek2013-evanx-henry
 INFO [DualControlDemoApp] loaded key dek2013: alg AES
 ```
-where it accepts submissions from evanx and henty courtesy of DualControlManager, and can then load the key.
+where it accepts submissions from evanx and henry courtesy of DualControlManager, and can then load the key.
 
 
 <h4>DualControlSessions</h4>
@@ -678,7 +678,7 @@ public class DualControlSessions {
 ```
 where we read the dual info using DualControlManager, which opens an SSLServerSocket and waits for split password submissions from any two custodians.
 
-Note that we append the dual alias e.g. so that dek2013 becomes dek2013-evanx-henty, and get that copy of the key from the keystore.
+Note that we append the dual alias e.g. so that dek2013 becomes dek2013-evanx-henry, and get that copy of the key from the keystore.
 
 Once we have used the split password to load the key, we clear that password. However the key itself is now in memory in clear-text, and we must be wary of it being compromised by our application, or extracted by attaching a debugger to the JVM, or by a malicious memory scanner.
 
