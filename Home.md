@@ -10,13 +10,13 @@
 
 As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-and-split-knowlege-pci-compliance">blog article</a> (February 2015).
 
-[Dual Control](DualControl) (November 2013)
+[Dual Control](DualControl) (November 2013) - protecting data-encrypting keys
 
-[Local CA](LocalCa) (October 2013)
+[Local CA](LocalCa) (October 2013) - building a local private CA
 
-[Explicit Trust Manager](ExplicitTrustManager) (December 2013)
+[Explicit Trust Manager](ExplicitTrustManager) (December 2013) - custom trust manager for a "private" server
 
-[Client Authentication](ClientAuthentication) (November 2013)
+[Client Authentication](ClientAuthentication) (November 2013) - SQL-based dynamic truststore
 
 ### Popular (Java crypto)
 
