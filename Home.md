@@ -6,7 +6,7 @@
 
 [Redis Intro](wiki/redis_intro) (December 2014)
 
-### Featured: "The secret series" (Java crypto)
+### Featured: "The final quadrilogy" (Java crypto)
 
 These were never finally published on my [java.net blog](https://www.java.net/blogs/evanx). Hence the name.
 
@@ -14,7 +14,9 @@ These were never finally published on my [java.net blog](https://www.java.net/bl
 
 [Local CA](LocalCa) (October 2013)
 
-[ExplicitTrustManager](ExplicitTrustManager) (December 2013)
+[Explicit Trust Manager](ExplicitTrustManager) (December 2013)
+
+[Client Authentication](ClientAuthentication) (November 2013)
 
 ### Popular (Java crypto)
 
