@@ -10,4 +10,4 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 
 [Client Authentication](ClientAuthentication) (November 2013)
 
-More reading: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
+Home: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
