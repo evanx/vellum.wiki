@@ -172,11 +172,6 @@ We check that we have a record for this common name. We ensure that it is enable
 We might automatically insert that client's certificate into our SQL truststore if it does not exist. In this case, the newly inserted certificate is initially disabled, pending validation of the client's request message by our application, or alternatively requiring manual approval by an administrator.
 
 
-<h4>To be continued</h4>
-
-We'll delve into the unit testing of our custom trust manager in a follow-up article.
-
-
 <h4>Conclusion</h4>
 
 We want the enhanced security of client-authenticated SSL, with the convenience of non-authenticated SSL, via automated certificate enrollment.
