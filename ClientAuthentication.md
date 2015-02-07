@@ -198,7 +198,7 @@ You can browse the code for this exercise on <a href="https://github.com/evanx/v
 
 This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto. 
 
-Also see the previous series [The Enigma Posts](EnigmaPosts.)
+Also see the previous series [The Enigma Posts](EnigmaPosts).
 
 Also relating to Java crypto, see my blog articles: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
 
