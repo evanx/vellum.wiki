@@ -289,14 +289,16 @@ Note that we forbid misusing the keystore as the truststore. The key certificate
 Ordinarily we create the `SSLContext` as follows.
 ```java
     public static SSLContext create(KeyStore keyStore, char[] keyPassword,
-            KeyStore trustStore) throws Exception {
-        KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
+           KeyStore trustStore) throws Exception {
+        KeyManagerFactory keyManagerFactory = 
+           KeyManagerFactory.getInstance("SunX509");
         keyManagerFactory.init(keyStore, keyPassword);
-        TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("SunX509");
+        TrustManagerFactory trustManagerFactory = 
+           TrustManagerFactory.getInstance("SunX509");
         trustManagerFactory.init(trustStore);
         SSLContext sslContext = SSLContext.getInstance("TLS");
         sslContext.init(keyManagerFactory.getKeyManagers(),
-                trustManagerFactory.getTrustManagers(), new SecureRandom());
+           trustManagerFactory.getTrustManagers(), new SecureRandom());
         return sslContext;
     }
 ```
