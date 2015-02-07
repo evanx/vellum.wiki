@@ -662,7 +662,8 @@ Our demo app above invokes the `loadKey()` method below to do the legwork.
 public class DualControlSessions {
 
    public static SecretKey loadKey(String keyStoreLocation, String keyStoreType, 
-           char[] keyStorePass, String keyAlias, String purpose) throws Exception {
+           char[] keyStorePass, String keyAlias, String purpose) 
+           throws Exception {
       KeyStore keyStore = DualControlKeyStores.loadKeyStore(keyStoreLocation, 
               keyStoreType, keyStorePass);
       purpose = "key " + keyAlias + " for " + purpose;
@@ -684,8 +685,10 @@ Once we have used the split password to load the key, we clear that password. Ho
 
 We instantiate, initialise and call `DualControlManager` as follows.
 ```java
-public static Map.Entry<String, char[]> readDualEntry(String purpose) throws Exception {
-    DualControlManager manager = new DualControlManager(System.getProperties(), 2, purpose);
+public static Map.Entry<String, char[]> readDualEntry(String purpose) 
+       throws Exception {
+    DualControlManager manager = new DualControlManager(
+       System.getProperties(), 2, purpose);
     manager.setVerifyPassphrase(false);
     manager.init(new MockableConsoleAdapter(System.console()));
     manager.call();
@@ -704,7 +707,8 @@ We might wish to store our keystore centrally, or internally on a more secure se
 ```java
 public class DualControlKeyStores {
 
-   public static KeyStore loadKeyStore(String keyStoreLocation, String keyStoreType,
+   public static KeyStore loadKeyStore(String keyStoreLocation, 
+           String keyStoreType,
            char[] keyStorePassword) throws Exception {
       KeyStore keyStore = KeyStore.getInstance(keyStoreType);
       if (keyStoreLocation.contains(":")) {
@@ -745,7 +749,8 @@ public class FileServer {
    ...
    public void call() throws Exception {
       SSLContext sslContext = SSLContexts.create(true, "fileserver.ssl", 
-         System.getProperties(), new MockableConsoleAdapter(System.console()));
+         System.getProperties(), new MockableConsoleAdapter(
+         System.console()));
       SSLServerSocket serverSocket = (SSLServerSocket) 
          sslContext.getServerSocketFactory().
          createServerSocket(port, backlog, localAddress);
