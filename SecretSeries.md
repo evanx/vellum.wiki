@@ -1,8 +1,6 @@
 ### The Secret Series
 
-These never made it as far as being published on my java.net blog. Hence the "secret series." They are somewhat "abandoned drafts," because I was too busy with a new job in 2014. 
-
-However I revised them a huge number of times in 2013, and busy doing some final revisions in Feb 2015. 
+These never made it as far as being published on my java.net blog. Hence the "secret series." They are somewhat "abandoned drafts," because I was too busy with a new job in 2014 to finalize them to my satisfaction, despite having revised them a huge number of times in 2013.
 
 Incidently, the code presented in "Dual Control" code has been in production since late 2013, where it passed a PCI compliance assessment. 
 
