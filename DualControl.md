@@ -1,6 +1,5 @@
 Labels: Dual Control, Split Knowledge, Key Management, Encryption, PAN, PCI, keytool, Java
 
-
 <h1>Dual Control Key Management</h1>
 
 We hereby start the new 2013 "Dual Control" quadrilogy, part of the <a href="https://github.com/evanx/vellum/wiki/EnigmaPosts">Enigma Posts</a>.
@@ -37,9 +36,9 @@ We propose enrolling at least three custodians, so that if one is unavailable, w
 Since the split password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere.
 
 
-<h4>DualControlGenSecKey demo</h4>
+<h4>`DualControlGenSecKey` demo</h4>
 
-Step 1 for any data security endeavour is to generate an encryption key. Whereas keytool prompts for a password entered by a single custodian, we introduce DualControlGenSecKey to handle multiple password submissions via SSL.
+Step 1 for any data security endeavour is to generate an encryption key. Whereas `keytool` prompts for a password entered by a single custodian, we introduce `DualControlGenSecKey` to handle multiple password submissions via SSL.
 
 ```java
 $ java -Ddualcontrol.submissions=3 -Ddualcontrol.minPassphraseLength=8 \
@@ -52,11 +51,11 @@ $ java -Ddualcontrol.submissions=3 -Ddualcontrol.minPassphraseLength=8 \
 Enter passphrase for dualcontrol.ssl:
 Enter passphrase for keystore for new key dek2013: 
 ```
-where we have requested a new 256bit AES secret key, aliased as dek2013.
+where we have requested a new 256bit AES secret key, aliased as `dek2013`.
 
-Note that the -Ddualcontrol.ssl.keyStore property is the location of the "private keystore" for SSL. This contains the <i>private</i> key and its public certificate for RSA assymmetric encryption to establish an SSL connection. This should not be confused with our "secret keystore" which contains an AES or DESede <i>secret</i> key for symmetric encryption of our data.
+Note that the `-Ddualcontrol.ssl.keyStore` property is the location of the "private keystore" for SSL. This contains the <i>private</i> key and its public certificate for RSA assymmetric encryption to establish an SSL connection. This should not be confused with our "secret keystore" which contains an AES or DESede <i>secret</i> key for symmetric encryption of our data.
 
-The logs produced by DualControlGenSecKey are as follows.
+The logs produced by `DualControlGenSecKey` are as follows.
 
 ```java
 INFO [DualControlManager] purpose: new key dek2013
