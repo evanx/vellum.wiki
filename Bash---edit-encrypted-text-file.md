@@ -1,0 +1,64 @@
+On a secret cloud server, with ssh key access only, I like to keep a encrypted text file with passwords that I never remember.
+
+The following bash script prompts for a password for AES symmetric encryption using `openssl`, decrypts the file, let's me `vi` the unencrypted contents, and then encrypts it again.
+
+```shell
+#!/bin/bash
+
+set -u 
+
+cd ~/tmp/.encinfo || exit 
+
+enc=info.enc
+txt=info.txt
+
+c0rm() {
+  if [ -f $txt ]
+  then
+    echo "Removing $txt"
+    rm -f $txt
+  fi
+  ls -l 
+}
+
+trap c0rm EXIT
+
+c0passwd() {
+  echo -n "Password: "
+  read -s passwd
+  echo
+}
+
+c0enc() {
+  openssl enc -aes-256-cbc -a -salt -in $txt -out $enc -k "$passwd"
+}
+
+c0dec() {
+  c0rm
+  openssl enc -d -aes-256-cbc -a -in $enc -out $txt -k "$passwd"
+}
+
+c0cat() {
+  c0dec
+  cat $txt
+}
+
+c0vi() {
+  if c0dec
+  then
+    vi $txt
+    c0enc
+  fi
+}
+
+c0passwd
+
+if [ $# -gt 0 ]
+then
+  command=$1
+  shift
+  c$#$command $@
+else
+  c0vi
+fi
+```
