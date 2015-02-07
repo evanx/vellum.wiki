@@ -226,3 +226,5 @@ In an upcoming article, we'll build a sample site using a <a href="http://twitte
 https://github.com/evanx/vellum/wiki - see the <a href="https://github.com/evanx/vellum/blob/master/src/vellumdemo/totp"><tt>vellumdemo.totp</tt></a> package.
 
 More reading: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
+
+<a href="https://twitter.com/evanxsummers" class="twitter-follow-button" data-show-count="false">@evanxsummers</a>
