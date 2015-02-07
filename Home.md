@@ -35,7 +35,3 @@ The following series are published on my [java.net blog](https://www.java.net/bl
 [Timestamped](wiki/Timestamped) - The 2012 trilogy in a few parts, on monitoring.
 
 [Bin Bash](wiki/BinBash) - Tips and trips for shell scripts.
-
-The following "secret series" was not published on my java.net blog, but was drafted here, and is now "published" here.
-
-[The Secret Series](wiki/SecretSeries) - A trilogy on Java crypto, including "Dual Control" for PCI.
