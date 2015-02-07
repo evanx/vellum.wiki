@@ -409,7 +409,7 @@ Enter passphrase for new key dek2013:
 Re-enter passphrase: 
 Received evanx
 ```
-where SSLContexts prompts for the SSL keystore password first. We then enter a passphrase for the new key.
+where `SSLContexts` prompts for the SSL keystore password first. We then enter a passphrase for the new key.
 
 The importance of not echoing passwords to the console, so that they are not cut and pasted by mistake, is illustrated above ;)
 
