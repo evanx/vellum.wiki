@@ -624,7 +624,7 @@ INFO [DualControlManager] purpose: key dek2013 for DualControlDemoApp
 INFO [DualControlManager] accept: 2
 ```
 
-The application's execution is then blocked whilst we are waiting on the SSLServerSocket for two custodians to submit their passwords using DualControlConsole.
+The application's execution is then blocked whilst we are waiting on the `SSLServerSocket` for two custodians to submit their passwords using `DualControlConsole.`
 ```java
 evanx$ java -Ddualcontrol.ssl.keyStore=evanx.jks dualcontrol.DualControlConsole
 Enter passphrase for dualcontrol.ssl:
