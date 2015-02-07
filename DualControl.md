@@ -256,8 +256,8 @@ Similarly to the standard `-Dnet.javax.ssl.keyStore` <i>et al</i> command-line o
 ```java
 public class SSLContexts {    
 
-    public static SSLContext create(boolean strict, String sslPrefix, Properties properties,
-            MockableConsole console) throws Exception {
+    public static SSLContext create(boolean strict, String sslPrefix, 
+           Properties properties, MockableConsole console) throws Exception {
         ExtendedProperties props = new ExtendedProperties(properties);
         sslPrefix = props.getString(sslPrefix, sslPrefix);
         String keyStoreLocation = props.getString(sslPrefix + ".keyStore");
@@ -273,9 +273,12 @@ public class SSLContexts {
         if (keyStoreLocation.equals(trustStoreLocation)) {
             throw new KeyStoreException("Require separate truststore");
         }
-        KeyStore keyStore = KeyStores.loadKeyStore("JKS", keyStoreLocation, pass);
-        KeyStore trustStore = KeyStores.loadKeyStore("JKS", trustStoreLocation, pass);
-        SSLContext sslContext = create(keyStore, pass, createTrustManager(trustStore));
+        KeyStore keyStore = KeyStores.loadKeyStore("JKS", 
+           keyStoreLocation, pass);
+        KeyStore trustStore = KeyStores.loadKeyStore("JKS", 
+           trustStoreLocation, pass);
+        SSLContext sslContext = create(keyStore, pass, 
+           createTrustManager(trustStore));
         Arrays.fill(pass, (char) 0);
         return sslContext;
     }
