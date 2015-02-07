@@ -19,16 +19,17 @@ set -u
 
 cd
 
-if [ ! -d .secret ]
-then
-  echo "Creating .secret in $HOME"
-  mkdir .secret
-fi
-
-cd .secret || exit 
-
+dir=.secret
 enc=info.enc
 txt=info.txt
+
+if [ ! -d $dir ]
+then
+  echo "Creating $dir in $HOME"
+  mkdir $dir
+fi
+
+cd $dir || exit
 
 c0rm() {
   if [ -f $txt ]
