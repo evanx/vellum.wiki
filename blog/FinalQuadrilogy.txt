@@ -1,0 +1,41 @@
+In 2013,  I was a Linux sysadmin, PostreSQL DBA, and erstwhile Java developer for a "payment gateway" company, who was preparing for for their first PCI assessment. Besides securing and virtualising their infrastructure - with KVM, virtual firewalls, and ssh forced commands - which kept me quite busy,  there was this PCI requirement for "dual control" and "split knowledge" which was a show-stopper. 
+
+<img align="left" style="margin-right: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png"/>
+
+"Dual Control" requires that your sysadmin cannot access the keys used to encrypt credit card numbers. Because otherwise the sysadmin could "go rogue" and decrypt all the credit card numbers into plain text for nefarious purposes. I guess it must have happened a few times, hence the requirement.
+
+The general solution seems to be expensive "key management servers," but we decided to roll up our sleeves and put a minimal solution in place that would satisfy this PCI requirement. 
+
+For this I developed an opensource <a href="https://github.com/evanx/dualcontrol">dualcontrol</a> package. We used this code and passed our PCI assessment - yay! In conjunction with developing and testing the code, I drafted the article <a href="https://github.com/evanx/vellum/wiki/DualControl">"Dual Control"</a> on my <a href="https://github.com/evanx/vellum/wiki">github wiki</a>.
+
+But the problem with the "Dual Control" draft article, is that I got carried away with it, and it became too long, with various tangential ventures in aspects of Java crypto. So I began breaking it up into a series. I split out two smaller articles, namely <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a> and <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a>. The Dual Control article was still a bit too long, and I wanted to subdivide it further, but I never got around to that. Now, after a year, I decided to name and publicise this series...
+
+<h2>The Final Quadrilogy</h2>
+
+And so, ladies and gentleman, I give you, in one fell swoop, <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">The Final Quadrilogy</a> with its four articles <a href="https://github.com/evanx/vellum/wiki/DualControl">Dual Control</a>, <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a>, <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> and <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, and hope that you never have need to read any of it, as it's very dry crypto stuff, and rather drawn out.
+
+In brief, the four articles are as follows:
+
+<a href="https://github.com/evanx/vellum/wiki/DualControl">"Dual Control"</a> presents our <a href="https://github.com/evanx/dualcontrol">"dualcontrol"</a> package for satisfying the PCI DSS requirements for "dual control" and "split knowledge" with respect to protecting data-encrypting keys.
+
+<a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">"Explicit Trust Manager"</a> presents a custom X509TrustManager that only trusts client certificates that are explicitly imported into our truststore, for a secure "private network" of clients connecting to a "private" Java server.
+
+In <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">"Client Authentication,"</a> we propose a dynamic trust manager to automate certificate enrollment, e.g. where new clients' certificates are imported into an SQL-based dynamic truststore.
+
+Finally, <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA"</a> discusses how one could setup a local private CA facility to issue client certificates.
+
+These four articles are listed on the wiki page: <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">The Final Quadrilogy.</a>
+
+<h2>Move over Java, here comes Angular and Node</h2>
+
+<img src="http://innofied.com/wp-content/uploads/2014/04/nodejs.png" align="right" style="margin-left: 8px"/>
+
+Having completed that PCI project by the end of 2013, I got another job in 2014, and had a very busy year, introducing myself to various new technologies, notably AngularJS, Node.js, and Redis, and trying to reinvent myself as a "web developer" of sorts.
+
+Consequently I guess my love affair with Java has ended after 15 great years. These days I'm immensely enjoying developing Node microservices, and using shiny new toys like Redis and Nginx, not to mention AngularJS. And I'm looking forward to using Docker for our next project. 
+
+For me. there's probably no more Java, no more Tomcat, and maybe even no more SQL. On the upside, I feel positively rejuvenated. I'm excited about learning TypeScript this month, and looking forward to AtScript and Angular2 in future.
+
+As a follow up to this posting, I might share some of my opinions on Node.js and containerized microservices, as soon as I figure out what these things are, and contrast them with my Java experience. Not least because I don't bear to think that this is my last posting on this blog. If so, then hopefully I saved the best for last, with this crypto quadrilogy.
+
+Until then, find me on twitter: <a href="http://twitter.com/evanxsummers">@evanxsummers</a>
