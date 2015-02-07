@@ -172,7 +172,7 @@ When we discover that our server is compromised, we must of course change our se
 
 In the sequel [Client Authentication](ClientAuthentication), we introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
 
-In the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA,"</a> we discuss how one could setup a local private CA facility to issue client certificates.
+In the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA,</a> we discuss how one could setup a local private CA facility to issue client certificates.
 
 <h4>Resources</h4>
 
