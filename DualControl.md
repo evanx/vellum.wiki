@@ -413,7 +413,7 @@ where SSLContexts prompts for the SSL keystore password first. We then enter a p
 
 The importance of not echoing passwords to the console, so that they are not cut and pasted by mistake, is illustrated above ;)
 
-We implement the main() as follows.
+We implement the `main()` as follows.
 ```java
 public class DualControlConsole {
     Properties properties;
