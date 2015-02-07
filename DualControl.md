@@ -399,7 +399,7 @@ Similarly, the server cert is imported into the custodians' truststores as speci
 
 <h4>DualControlConsole</h4>
 
-Let's try our DualControlConsole app, e.g. to submit a password to DualControlGenSecKey.
+Let's try our `DualControlConsole` app, e.g. to submit a password to `DualControlGenSecKey.`
 
 ```java
 evanx$ java -Ddualcontrol.ssl.keyStore=keystores/evanx.jks dualcontrol.DualControlConsole
