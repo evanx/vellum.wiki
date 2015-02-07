@@ -683,7 +683,7 @@ In [Client Authentication](ClientAuthentication), we introduce a trust manager t
 
 In [Explicit Trust Manager](ExplicitTrustManager), we present a custom X509TrustManager that only trusts client certificates that are explicitly imported into our truststore, for a secure "private network" of clients connecting to a "private" Java server.
 
-In [Dual Control](DualControl), we present our "dualcontrol" package for satisfying the PCI DSS requirements for "dual control" and "split knowledge" with respect to protecting data-encrypting keys.
+In [Dual Control](DualControl), we present our <a href="https://github.com/evanx/dualcontrol">dualcontrol</a> package for satisfying the PCI DSS requirements for "dual control" and "split knowledge" with respect to protecting data-encrypting keys.
 
 Also see the previous series, [The Enigma Posts](EnigmaPosts).
 
