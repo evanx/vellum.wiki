@@ -8,6 +8,8 @@
 
 ### Featured: "The final quadrilogy" (Java crypto)
 
+As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-and-split-knowlege-pci-compliance">"Dual Control" blog article</a> (February 2015)
+
 [Dual Control](DualControl) (November 2013)
 
 [Local CA](LocalCa) (October 2013)
