@@ -185,34 +185,34 @@ where we instantiate, initialise, and then call this class.
 ```
 where `DualControlManager` provides a map of dual aliases and passwords, composed from submissions via SSL. We pass this map to the `buildKeyStore()` method below.
 ```java
-    public KeyStore buildKeyStore(Map<String, char[]> dualMap) throws Exception {
-        keyAlias = props.getString("alias");
-        keyStoreType = props.getString("storetype");
-        keyAlg = props.getString("keyalg");
-        keySize = props.getInt("keysize");
-        KeyGenerator keyGenerator = KeyGenerator.getInstance(keyAlg);
-        keyGenerator.init(keySize);
-        SecretKey secretKey = keyGenerator.generateKey();
-        KeyStore keyStore = KeyStore.getInstance(keyStoreType);
-        keyStore.load(null, null);
-        setEntries(keyStore, secretKey, keyAlias, dualMap);
-        return keyStore;
-    }
+public KeyStore buildKeyStore(Map<String, char[]> dualMap) throws Exception {
+   keyAlias = props.getString("alias");
+   keyStoreType = props.getString("storetype");
+   keyAlg = props.getString("keyalg");
+   keySize = props.getInt("keysize");
+   KeyGenerator keyGenerator = KeyGenerator.getInstance(keyAlg);
+   keyGenerator.init(keySize);
+   SecretKey secretKey = keyGenerator.generateKey();
+   KeyStore keyStore = KeyStore.getInstance(keyStoreType);
+   keyStore.load(null, null);
+   setEntries(keyStore, secretKey, keyAlias, dualMap);
+   return keyStore;
+}
 
-    private static void setEntries(KeyStore keyStore, SecretKey secretKey,
-            String keyAlias, Map<String, char[]> dualMap) throws Exception {
-        KeyStore.Entry entry = new KeyStore.SecretKeyEntry(secretKey);
-        for (String dualAlias : dualMap.keySet()) {
-            char[] dualPassword = dualMap.get(dualAlias);
-            String alias = keyAlias + "-" + dualAlias;
-            logger.info("alias: " + alias);
-            KeyStore.PasswordProtection passwordProtection =
-                    new KeyStore.PasswordProtection(dualPassword);
-            keyStore.setEntry(alias, entry, passwordProtection);
-            passwordProtection.destroy();
-            Arrays.fill(dualPassword, (char) 0);
-        }
-    }
+private static void setEntries(KeyStore keyStore, SecretKey secretKey,
+         String keyAlias, Map<String, char[]> dualMap) throws Exception {
+   KeyStore.Entry entry = new KeyStore.SecretKeyEntry(secretKey);
+   for (String dualAlias : dualMap.keySet()) {
+      char[] dualPassword = dualMap.get(dualAlias);
+      String alias = keyAlias + "-" + dualAlias;
+      logger.info("alias: " + alias);
+      KeyStore.PasswordProtection passwordProtection =
+            new KeyStore.PasswordProtection(dualPassword);
+      keyStore.setEntry(alias, entry, passwordProtection);
+      passwordProtection.destroy();
+      Arrays.fill(dualPassword, (char) 0);
+   }
+}
 ```
 where for each duo in the map we program a keystore entry containing the same key, but protected by a different split password.
 
