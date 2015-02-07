@@ -63,7 +63,10 @@ c0cat() {
 }
 
 c0vi() {
-  [ -f $enc ] && (c0dec || exit)
+  if [ -f $enc ] 
+  then
+    c0dec || exit
+  fi
   vi $txt
   c0enc
 }
