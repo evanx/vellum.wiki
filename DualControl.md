@@ -606,9 +606,9 @@ public class DualControlDemoApp {
    ...
    public void loadKey(String keyStoreLocation, String alias) throws Exception {
       char[] storePass = System.console().readPassword(
-              "Enter keystore password for %s: ", alias);
-      dek = DualControlSessions.loadKey(keyStoreLocation, "JCEKS", storePass, alias,
-              "DualControlDemoApp");
+         "Enter keystore password for %s: ", alias);
+      dek = DualControlSessions.loadKey(keyStoreLocation, "JCEKS", storePass, 
+         alias, "DualControlDemoApp");
       logger.info("loaded key {}: alg {}", alias, dek.getAlgorithm());
    }
 }
@@ -662,10 +662,10 @@ Our demo app above invokes the `loadKey()` method below to do the legwork.
 public class DualControlSessions {
 
    public static SecretKey loadKey(String keyStoreLocation, String keyStoreType, 
-           char[] keyStorePass, String keyAlias, String purpose) 
-           throws Exception {
+         char[] keyStorePass, String keyAlias, String purpose) 
+         throws Exception {
       KeyStore keyStore = DualControlKeyStores.loadKeyStore(keyStoreLocation, 
-              keyStoreType, keyStorePass);
+         keyStoreType, keyStorePass);
       purpose = "key " + keyAlias + " for " + purpose;
       Map.Entry<String, char[]> entry = DualControlManager.readDualEntry(purpose);
       String dualAlias = entry.getKey();
