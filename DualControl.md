@@ -421,8 +421,9 @@ public class DualControlConsole {
    SSLContext sslContext;
 
    public static void main(String[] args) throws Exception {
-      DualControlConsole instance = new DualControlConsole(System.getProperties(), 
-              new MockableConsoleAdapter(System.console()));
+      DualControlConsole instance = new DualControlConsole(
+         System.getProperties(), 
+         new MockableConsoleAdapter(System.console()));
       try {
          instance.init();
          instance.call();
