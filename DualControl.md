@@ -161,7 +161,8 @@ where we instantiate, initialise, and then call this class.
 public void call() throws Exception {
    keyStoreLocation = props.getString("keystore");
    if (new File(keyStoreLocation).exists()) {
-      throw new Exception("Keystore file already exists: " + keyStoreLocation);
+      throw new Exception("Keystore file already exists: " + 
+         keyStoreLocation);
    }
    keyStorePassword = props.getPassword("storepass", null);
    if (keyStorePassword == null) {
