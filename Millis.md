@@ -181,3 +181,4 @@ At some stage we should gloss over that unrepentant <a href="http://docs.oracle.
 
 https://github.com/evanx/vellum/wiki - see the <a href="https://github.com/evanx/vellumcore/blob/master/src/vellum/datatype/Millis.java"><tt>Millis</tt></a> class.
 
+More reading: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
