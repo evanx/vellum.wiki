@@ -1,8 +1,6 @@
 
 Say we intend to deploy hundreds of devices that connect to our private Java server to perform online transactions. So we want client-authenticated SSL sockets. The question is, should we buy CA-signed certificates, or use self-signed certificates?
 
-<!--break-->
-
 <img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
 
 <h4>Server</h4>
@@ -183,7 +181,7 @@ https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vel
 
 This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto. 
 
-Also see the previous series [The Enigma Posts](EnigmaPosts), also on Java crypto.
+Also see the previous series, [The Enigma Posts](EnigmaPosts).
 
 Also relating to Java crypto, see my blog articles: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
 
