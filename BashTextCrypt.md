@@ -81,8 +81,6 @@ fi
 
 Note the `EXIT` signal trap to ensure that we remove the temporary plain text copy.
 
-We use AES symmetric encryption courtesy of openssl, and also elect for the file to Base64 encoded.
-
 The shell must be run with `bash` rather than `sh` for the `read -s` to work.
 
 ```shell
@@ -92,6 +90,12 @@ Removing info.txt
 total 4
 -rw-r--r-- 1 root root 45 Feb  7 13:02 info.enc
 U2FsdGVkX1+f85jAdlprDPcYpMVTKThgw/yKdawuX+s=
+```
+
+We use AES symmetric encryption courtesy of openssl, and also elect for the file to Base64 encoded via the `-a` option.
+
+```shell
+  openssl enc -aes-256-cbc -a -salt -in $txt -out $enc -k "$passwd"
 ```
 
 The next exercise is to rewrite this is Node.js, whose crypto uses openssl under the hood ;)
