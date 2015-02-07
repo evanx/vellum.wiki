@@ -200,9 +200,9 @@ This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto.
 
 Also see the previous series [The Enigma Posts](EnigmaPosts), also on Java crypto.
 
-See my other articles on my <a href="https://gitbub.com/evanx/wiki">wiki</a>
-
 Also relating to Java crypto, see my blog articles: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
+
+See more other articles on my <a href="https://gitbub.com/evanx/wiki">wiki</a>.
 
 <h3>Credits</h3>
 
