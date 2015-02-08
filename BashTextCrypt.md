@@ -12,7 +12,8 @@ The following bash script prompts for a password for encryption using openssl, d
 You can fetch as follows.
 
 ```shell
-mkdir -p scripts
+cd
+mkdir -p ~/scripts
 cd ~/scripts && 
   [ ! -f edit-secret.sh ] &&
   curl -s -O https://raw.githubusercontent.com/evanx/vellum/master/src/scripts/edit-secret.sh &&
