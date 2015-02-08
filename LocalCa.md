@@ -374,7 +374,7 @@ public class RevocableTrustManager implements X509TrustManager {
    ...
    @Override
    public void checkClientTrusted(X509Certificate[] chain, 
-         String authType) throws CertificateException {
+            String authType) throws CertificateException {
       if (chain.length < 2) {
          throw new CertificateException(
             "Invalid certificate chain length");
