@@ -577,7 +577,7 @@ keytool error: java.lang.Exception: Failed to establish chain from reply
 
 <img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
 
-Incidently, in a follow-up article we will create keystores programmatically for our unit tests, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, to emulate the manual procedure presented here.
+Incidently, in unit tests we create keystores programmatically, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, to emulate the manual procedure presented here.
 
 
 <h4>Client certificate management</h4>
