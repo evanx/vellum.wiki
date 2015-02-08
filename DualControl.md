@@ -188,7 +188,8 @@ public KeyStore createKeyStore() throws Exception {
 ```
 where `DualControlManager` provides a map of dual aliases and passwords, composed from submissions via SSL. We pass this map to the `buildKeyStore()` method below.
 ```java
-public KeyStore buildKeyStore(Map<String, char[]> dualMap) throws Exception {
+public KeyStore buildKeyStore(Map<String, char[]> dualMap) 
+         throws Exception {
    keyAlias = props.getString("alias");
    keyStoreType = props.getString("storetype");
    keyAlg = props.getString("keyalg");
