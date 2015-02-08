@@ -142,7 +142,7 @@ public void checkClientTrusted(X509Certificate[] chain, String authType)
    }
 }
 ```
-where we consider only the peer certificate, and disregard its chain.
+where we consider only the peer certificate, and disregard its chain. (See the [Explicit Trust Manager](ExplicitTrustManager) companion article in this [series](FinalQuadrilogy).)
 ```java
 private boolean validate(String commonName, 
       X509Certificate peerCertificate)
