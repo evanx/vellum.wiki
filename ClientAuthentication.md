@@ -4,11 +4,11 @@ Labels: Java, SSL, TrustManager
 
 <img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
 
+Consider that our application manages client devices connecting via client-authenticated SSL sockets, where we want to automate certificate management for operational convenience.
+
 Client-authenticated SSL connections require client certificate generation, enrollment, and renewal. Enrollment typically involves a manual process, either certificate signing, or importing into our truststore. Moreover certificate expiry requires this process to be repeated at some stage. 
 
 (Consequently browser certificates are not widely used for consumer sites i.e. for client-authenticated HTTPS. Typically cookies are used to record authenticated sessions. Unfortunately these might be hijacked using <a href="http://en.wikipedia.org/wiki/Cross-site_scripting">cross-site scripting</a> attacks, in order to mount a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> as an authenticated client.)
-
-Our application manages client devices connecting via client-authenticated SSL sockets, where we want to automate certificate management for operational convenience.
 
 <h4>Solution overview</h4>
 
