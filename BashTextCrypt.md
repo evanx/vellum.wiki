@@ -16,6 +16,12 @@ then
   exit 1
 fi
 
+if ! which openssl 
+then
+  echo "Please isntall openssl"
+  exit 1
+fi
+
 set -u 
 
 cd
@@ -110,12 +116,15 @@ Note the `EXIT` signal trap to ensure that we remove the temporary plain text co
 The script must be run with `bash` rather than `sh` for the `read -s` to work.
 
 ```shell
-$ bash cryptox.sh
+evan@boromir:~$ bash scripts/edit.sh 
+/usr/bin/openssl
 Password: 
+Invoking vim info.txt
 Removing info.txt
+/home/evans/.secret
 total 4
--rw-r--r-- 1 root root 45 Feb  7 13:02 info.enc
-U2FsdGVkX1+f85jAdlprDPcYpMVTKThgw/yKdawuX+s=
+-rw-rw-r-- 1 evans evans 65 Feb  8 16:10 info.enc
+U2FsdGVkX18oarmZ89xPJqE37ho7ZW6hpNOqKEAXB3FSmuP4ZNwAV2Rw9vEL/E6q
 ```
 
 We use AES symmetric encryption courtesy of openssl, and also elect for the file to Base64 encoded via the `-a` option.
