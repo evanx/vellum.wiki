@@ -177,7 +177,8 @@ Naturally the common name of a server certificate is its domain name. This is va
 
 We export a certificate signing request (CSR) using -certreq.
 ```java
-$ keytool -keystore server.jks -alias server -certreq -rfc -file server.csr
+$ keytool -keystore server.jks -alias server -certreq -rfc \
+  -file server.csr
 ```
 
 We can sign the CSR using using -gencert which is introduced by Java7's keytool.
