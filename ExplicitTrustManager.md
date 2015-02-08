@@ -105,8 +105,8 @@ If we intend to use our trust manager on the server only, we might implement <tt
 
 ```java
 @Override
-public void checkServerTrusted(X509Certificate[] certs, String authType)
-         throws CertificateException {
+public void checkServerTrusted(X509Certificate[] certs, 
+         String authType) throws CertificateException {
    throw new CertificateException("Server authentication not supported");
 }
 ```
