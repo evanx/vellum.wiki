@@ -309,8 +309,8 @@ Clearly we would have to generate a new intermediate CA key, and re-sign all our
 
 Incidently, <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, as used by the <a href="http://docs.oracle.com/javase/7/docs/technotes/tools/solaris/keytool.html">keytool</a> command-line utility, generates a random serial number as follows.
 ```java
-        info.set(X509CertInfo.SERIAL_NUMBER, new CertificateSerialNumber(
-            new java.util.Random().nextInt() & 0x7fffffff));
+   info.set(X509CertInfo.SERIAL_NUMBER, new CertificateSerialNumber(
+         new java.util.Random().nextInt() & 0x7fffffff));
 ```
 
 We see that <a href="http://www.docjar.org/html/api/java/security/cert/X509Certificate.java.html">X509Certificate</a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/x509/X509CertImpl.java.html">X509CertImpl</a>) returns a BigInteger for the certificate serial number, which should be unique, and can be used for revocation.
