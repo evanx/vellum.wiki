@@ -99,7 +99,7 @@ dek2013-brent-evanx, 27 Sep 2013, SecretKeyEntry,
 dek2013-evanx-henry, 27 Sep 2013, SecretKeyEntry, 
 ```
 
-Actually these three keys are one and the same! However each copy has a different "split password," which is a combination of a pair of personal passwords. Consequently the key password is known to no single person. The keystore password is shared, but that's just extra.
+Actually these three keys are one and the same! However each copy has a different "dual password," which is a combination of a pair of personal passwords. Consequently the key password is known to no single person. The keystore password is shared, but that's just extra.
 
 
 <h4>DualControlGenSecKey implementation</h4>
@@ -140,7 +140,7 @@ public void init() throws Exception {
 ```
 where we'll see further below that `SSLContexts` uses a keystore and truststore configured by properties e.g. `dualcontrol.ssl.keyStore and dualcontrol.ssl.trustStore.` These SSL keystores should not be confused with the keystore for our new secret key which we are generating.
 
-Our `main()` method below passes System properties i.e. `-D` options, and the System console.
+Our `main()` method below passes `System` properties i.e. `-D` options, and the `System` console.
 ```java
 public static void main(String[] args) throws Exception {
    DualControlGenSecKey instance = new DualControlGenSecKey(
