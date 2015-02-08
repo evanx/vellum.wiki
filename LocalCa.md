@@ -601,7 +601,7 @@ Interestingly, we sign our client certificates to avoid having such a truststore
 
 If our local CA key is compromised by a breach, or abused by an administrator, rogue certificates can might be created. So we prefer self-signed client certificates which are explicitly imported into our server truststore where they can be reviewed. 
 
-However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using `keytool -gencert.` So we implement a custom `ExplicitTrustManager,` where the key certificate must be in the truststore. (See the companion [ExplicitTrustManager](ExplicitTrustManager) article in this [series](FinalQuadrilogy).)
+However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using `keytool -gencert.` So we implement a custom `ExplicitTrustManager,` where the key certificate must be in the truststore. (See the companion [Explicit Trust Manager](ExplicitTrustManager) article in this [series](FinalQuadrilogy).)
 
 If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, hopefully we know when our server has been compromised. In this event, we should generate a new server key, and update each client's truststore appropriately, which might be quite a burden.
 
