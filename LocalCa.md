@@ -612,9 +612,7 @@ Note that it does not help to buy a server certificate from a public CA, as our 
 
 <h4>Furthermore</h4>
 
-We'll delve into the unit testing of our custom trust managers in a follow-up article. 
-
-Thereafter, we might implement a local CA management tool that records issued certificates, and supports standard CRLs, if not a local CA server that supports the <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">Online Certificate Status Protocol</a>.
+We might implement a local CA management tool that records issued certificates, and supports standard CRLs, if not a local CA server that supports the <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">Online Certificate Status Protocol</a>.
 
 
 <h4>Conclusion</h4>
