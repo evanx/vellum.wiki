@@ -62,7 +62,7 @@ c0cat() {
   cat $txt
 }
 
-c0vi() {
+c0edit() {
   if [ -f $enc ] 
   then
     c0dec || exit
@@ -79,7 +79,7 @@ then
   shift
   c$#$command $@
 else
-  c0vi
+  c0edit
 fi
 ```
 
