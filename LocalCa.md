@@ -19,19 +19,19 @@ An SSLServerSocket is created using an SSLContext, which we create with a keysto
 
 ```java
 public class LocalCaTest {
-    ...
-    static void accept(KeyStore keyStore, char[] keyPassword, KeyStore trustStore,
-            int port) throws GeneralSecurityException, IOException {
-        SSLContext sslContext = SSLContexts.create(keyStore, keyPassword, trustStore);
-        SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-                getServerSocketFactory().createServerSocket(port);
-        try {
-            serverSocket.setNeedClientAuth(true);
-            handle(serverSocket.accept());
-        } finally {
-            serverSocket.close();
-        }
-    }    
+   ...
+   static void accept(KeyStore keyStore, char[] keyPassword, KeyStore trustStore,
+          int port) throws GeneralSecurityException, IOException {
+      SSLContext sslContext = SSLContexts.create(keyStore, keyPassword, trustStore);
+      SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
+              getServerSocketFactory().createServerSocket(port);
+      try {
+         serverSocket.setNeedClientAuth(true);
+         handle(serverSocket.accept());
+      } finally {
+         serverSocket.close();
+      }
+   }    
 }
 ```
 where we create an SSL context for our server socket, and accept a client connection. We'll present our SSLContexts utility further below.

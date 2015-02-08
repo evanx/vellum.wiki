@@ -31,17 +31,17 @@ So for a private server, we should trust only client certificates that are expli
 
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
-    final private Map<String, X509Certificate> certificateMap = new HashMap();
+   final private Map<String, X509Certificate> certificateMap = new HashMap();
 
-    public ExplicitTrustManager(KeyStore trustStore) throws GeneralSecurityException {
-        this.delegate = KeyStores.findX509TrustManager(trustStore);
-        for (String alias : Collections.list(trustStore.aliases())) {
-            X509Certificate certificate = (X509Certificate) trustStore.getCertificate(alias);
-            String commonName = Certificates.getCommonName(certificate.getSubjectDN());
-            certificateMap.put(commonName, certificate);
-        }
-    }
-    ...
+   public ExplicitTrustManager(KeyStore trustStore) throws GeneralSecurityException {
+      this.delegate = KeyStores.findX509TrustManager(trustStore);
+      for (String alias : Collections.list(trustStore.aliases())) {
+         X509Certificate certificate = (X509Certificate) trustStore.getCertificate(alias);
+         String commonName = Certificates.getCommonName(certificate.getSubjectDN());
+         certificateMap.put(commonName, certificate);
+      }
+   }
+   ...
 }
 ```
 
@@ -71,21 +71,22 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
 where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
 
 ```java
-    private void checkTrusted(X509Certificate[] chain) throws CertificateException {
-        if (chain.length == 0) {
-            throw new CertificateException("Invalid cert chain length");
-        }
-        X509Certificate trustedCertificate = certificateMap.get(
-                Certificates.getCommonName(chain[0].getSubjectDN()));
-        if (trustedCertificate == null) {
-            throw new CertificateException("Untrusted peer certificate");
-        }
-        if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
-                trustedCertificate.getPublicKey().getEncoded())) {
-            throw new CertificateException("Invalid peer certificate");
-        }
-        trustedCertificate.checkValidity();
-    }
+   private void checkTrusted(X509Certificate[] chain) 
+         throws CertificateException {
+       if (chain.length == 0) {
+          throw new CertificateException("Invalid cert chain length");
+       }
+       X509Certificate trustedCertificate = certificateMap.get(
+             Certificates.getCommonName(chain[0].getSubjectDN()));
+       if (trustedCertificate == null) {
+          throw new CertificateException("Untrusted peer certificate");
+       }
+       if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
+             trustedCertificate.getPublicKey().getEncoded())) {
+          throw new CertificateException("Invalid peer certificate");
+       }
+       trustedCertificate.checkValidity();
+   }
 ```
 
 where we lookup the trusted certificate with the same common name as the peer's <i>key</i> certificate, i.e. the first certificate in the chain. We check the equality of this peer certificate to our trusted certificate, via its public key. This prevents a <a href="http://en.wikipedia.org/wiki/Spoofing_attack">spoofing attack</a> using a rogue certificate with the same common name.
@@ -100,11 +101,11 @@ Disclaimer: This trust manager is an untested prototype and should not be used i
 If we intend to use our trust manager on the server only, we might implement <tt>checkServerTrusted</tt> as follows.
 
 ```java
-    @Override
-    public void checkServerTrusted(X509Certificate[] certs, String authType)
-            throws CertificateException {
-        throw new CertificateException("Server authentication not supported");
-    }
+@Override
+public void checkServerTrusted(X509Certificate[] certs, String authType)
+         throws CertificateException {
+   throw new CertificateException("Server authentication not supported");
+}
 ```
 
 where we reject all server certificates, so that this trust manager is unusable by a client.
@@ -117,20 +118,20 @@ Incidently, we extract the common name as follows.
 ```java
 public class Certificates {
 
-    public static String getCommonName(Principal principal) throws CertificateException {
-        String dname = principal.getName();
-        try {
-            LdapName ln = new LdapName(dname);
-            for (Rdn rdn : ln.getRdns()) {
-                if (rdn.getType().equalsIgnoreCase("CN")) {
-                    return rdn.getValue().toString();
-                }
+   public static String getCommonName(Principal principal) throws CertificateException {
+      String dname = principal.getName();
+      try {
+         LdapName ln = new LdapName(dname);
+         for (Rdn rdn : ln.getRdns()) {
+            if (rdn.getType().equalsIgnoreCase("CN")) {
+               return rdn.getValue().toString();
             }
-            throw new InvalidNameException("no CN: " + dname);
-        } catch (Exception e) {
-            throw new CertificateException(e.getMessage());
-        }
-    }
+         }
+         throw new InvalidNameException("no CN: " + dname);
+      } catch (Exception e) {
+         throw new CertificateException(e.getMessage());
+      }
+   }
 }
 ```
 
@@ -144,7 +145,8 @@ When we discover that our server has been compromised, we must generate a new se
 We want a server key change to not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA."</a>)
 
 ```shell
-$ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
+$ keytool -keystore ca.jks -alias ca -gencert -infile server.csr \
+    -dname "CN=server.com" \
     -validity 365 -rfc -outfile server.signed.pem \
     -ext BasicConstraints:critical=ca:false,pathlen:0 \
     -ext KeyUsage:critical=keyEncipherment \
@@ -182,6 +184,10 @@ https://github.com/evanx/vellum/wiki - see <a href="https://github.com/evanx/vel
 <h4>Further reading</h4>
 
 This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto. 
+
+In [Client Authentication](ClientAuthentication), we introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
+
+In [Local CA](LocalCa), we discuss how one could setup a local private CA facility to issue client certificates.
 
 Also see the previous series, [The Enigma Posts](EnigmaPosts).
 
