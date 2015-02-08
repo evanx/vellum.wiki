@@ -619,7 +619,7 @@ We might implement a local CA management tool that records issued certificates, 
 
 Public CA certificates are typically used for public server authentication. However, we are primarily concerned with client authentication for access to a private server. 
 
-As an experiment, we sign client certificates using a local CA root certificate. In this case, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revo cation list.
+As an experiment, we sign client certificates using a local CA root certificate. In this case, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revocation list.
 
 <img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
 
