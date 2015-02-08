@@ -629,7 +629,7 @@ Our clients should trust only our server, and not any server certificate issued 
 
 If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that eventuality, and also the burden of signing client certificates, we prefer self-signed client certificates.
 
-However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we present an explicit trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
+However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we implement an "explicit" trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
 
 
 <h4>Moreover</h4>
