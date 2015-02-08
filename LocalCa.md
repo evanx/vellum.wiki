@@ -632,11 +632,6 @@ If we have an offline root CA certificate, we could create an intermediate CA ce
 However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we implement an "explicit" trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
 
 
-<h4>Moreover</h4>
-
-In an upcoming article, we'll introduce a trust manager to automate certificate enrollment, e.g. new clients' certificates are imported into a dynamic truststore when they connect for the first time.
-
-
 <h4>Resources</h4>
 
 You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a>.
