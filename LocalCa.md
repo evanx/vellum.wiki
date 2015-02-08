@@ -348,7 +348,8 @@ So we create an `SSLContext` with a set of revoked names, as follows.
 public class RevocableNameSSLContexts {
    //...
    public static SSLContext create(KeyStore keyStore, char[] keyPass,
-            KeyStore trustStore, Set<String> revokedNames) throws Exception {
+            KeyStore trustStore, Set<String> revokedNames) 
+            throws Exception {
       KeyManagerFactory keyManagerFactory = 
             KeyManagerFactory.getInstance("SunX509");
       keyManagerFactory.init(keyStore, keyPass);
