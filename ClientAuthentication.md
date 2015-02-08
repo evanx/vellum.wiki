@@ -77,7 +77,7 @@ static void accept(KeyStore keyStore, char[] keyPassword,
    SSLContext sslContext = SSLContexts.create(keyStore, keyPassword, 
          trustStore);
    SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-            getServerSocketFactory().createServerSocket(port);
+         getServerSocketFactory().createServerSocket(port);
    try {
       serverSocket.setNeedClientAuth(true);
       SSLSocket clientSocket = (SSLSocket) serverSocket.accept();
