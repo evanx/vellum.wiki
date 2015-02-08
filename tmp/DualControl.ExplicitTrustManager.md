@@ -1,5 +1,7 @@
 <h4>ExplicitTrustManager</h4>
 
+See the [Explicit Trust Manager](ExplicitTrustManager) article in this [series](FinalQuadrilogy). For the completeness of this article, we include the `ExplicitTrustManager` implementation here.  
+
 Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate. The rogue certificate is trusted by virtue of being signed by a trusted certificate. This enables an attack without having to tamper with the truststore. If we are compromised, at least we should have measures in place to hamper attacks and reduce their stealth.
 
 Therefore, we should trust only certificates that are explicitly imported into our truststore, irrespective of their certificate chain. For this purpose, we implement a custom `X509TrustManager`.
@@ -59,5 +61,4 @@ private void checkTrusted(X509Certificate[] chain)
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
-(See the [Explicit Trust Manager](ExplicitTrustManager) article in this [series](FinalQuadrilogy).)
 
