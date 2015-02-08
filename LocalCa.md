@@ -447,9 +447,11 @@ public class ServerThread extends Thread {
    static void handle(SSLSocket socket) throws IOException {
       logger.info("handle: " + socket.getSession().getPeerPrincipal());
       try {
-         DataInputStream dis = new DataInputStream(socket.getInputStream());
+         DataInputStream dis = 
+            new DataInputStream(socket.getInputStream());
          Assert.assertEquals("clienthello", dis.readUTF());
-         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+         DataOutputStream dos = 
+            new DataOutputStream(socket.getOutputStream());
          dos.writeUTF("serverhello");
          logger.info("ok");
       } finally {
