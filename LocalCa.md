@@ -120,7 +120,7 @@ Incidently, our testing using Java SSL sockets indicates that these CA constrain
 
 <h4>Testing</h4>
 
-Having created our keystores and truststores using keytool, where both our client and server certificates are signed by our local CA, we will test an SSL socket connection as follows.
+Having created our keystores and truststores using `keytool,` where both our client and server certificates are signed by our local CA, we will test an SSL socket connection as follows.
 ```java
     private void connect(String serverKeyStoreLocation, String serverTrustStoreLocation,
             String clientKeyStoreLocation, String clientTrustStoreLocation,
