@@ -467,8 +467,8 @@ public class ServerThread extends Thread {
 
 Let's create the private keystore for a test client..
 ```shell
-$ keytool -keystore client.jks -genkeypair -keyalg rsa -keysize 2048 -validity 365 \
-    -alias client -dname "CN=client"
+$ keytool -keystore client.jks -genkeypair -keyalg rsa -keysize 2048 \
+      -validity 365 -alias client -dname "CN=client"
 ```
 We print our certificate as PEM text using -exportcert -rfc.
 ```shell
