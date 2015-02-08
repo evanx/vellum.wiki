@@ -194,7 +194,8 @@ where we set the X509v3 extensions to restrict the key usage for good measure, a
 
 We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, `keytool` will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
 ```java
-$ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
+$ keytool -keystore server.jks -alias server -importcert \
+      -file server.signed.pem
 Enter keystore password:
 keytool error: java.lang.Exception: Failed to establish chain from reply
 ```
@@ -206,7 +207,8 @@ $ keytool -keystore server.jks -alias ca -importcert -file ca.pem
 ```
 An "intermediate" certificate would be next, if we have one. Finally we import the signed certificate reply.
 ```java
-$ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
+$ keytool -keystore server.jks -alias server -importcert \
+      -file server.signed.pem
 ```
 
 
@@ -235,7 +237,8 @@ Note that the first certificate of the chain is our key certificate, and the las
 
 Our server truststore should contain the CA certificate which signs our client certficates.
 ```java
-$ keytool -keystore server.trust.jks -alias ca -importcert -noprompt -file ca.pem
+$ keytool -keystore server.trust.jks -alias ca -importcert -noprompt \
+      -file ca.pem
 ```
 
 If we use an intermediate CA certificate to sign our client certificates, then that would be imported into the truststore rather than the root CA certificate.
