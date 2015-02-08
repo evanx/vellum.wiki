@@ -33,7 +33,7 @@ We'll split the knowledge of the key-protection password between two custodians,
 
 We propose enrolling at least three custodians, so that if one is unavailable, we're still good to go with two others. For each duo, we'll store a copy of the key protected by the concatenation of their two personal passwords. 
 
-Since this combined password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere. We'll refer to such a "split-knowledge password" as a "split password." 
+Since this combined password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere. We'll refer to such a "split-knowledge password" as a "dual password." 
 
 
 <h4>DualControlGenSecKey demo</h4>
@@ -217,7 +217,7 @@ private static void setEntries(KeyStore keyStore, SecretKey secretKey,
    }
 }
 ```
-where for each duo in the map we program a keystore entry containing the same key, but protected by a different split password.
+where for each duo in the map we program a keystore entry containing the same key, but protected by a different dual password.
 
 Incidently, we invariably use char arrays for passwords, and clear these as soon as possible. String's are immutable and will be garbage-collected and overwritten in memory at some stage, but that is too indeterminate to alleviate our paranoia. Having said that, <a href="http://www.docjar.com/html/api/javax/crypto/spec/SecretKeySpec.java.html">`SecretKeySpec.getEncoded()`</a> clones the byte array, which is somewhat disconcerting. So hopefully no one can scan or "debug" our JVM memory and thereby extract our passwords, or indeed the key itself.
 
@@ -245,7 +245,7 @@ public void testGenKeyStore() throws Exception {
 ```
 where we build a map of sample dual submissions, and inspect the `KeyStore` returned by `buildKeyStore().`
 
-Note that the key passwords are concatenations of personal passwords, where we arbitrarily choose the vertical bar character as a delimiter. This is our so-called split password, which can be used to recover the key in clear-text using the following utility method.
+Note that the key passwords are concatenations of personal passwords, where we arbitrarily choose the vertical bar character as a delimiter. This is our so-called dual password, which can be used to recover the key in clear-text using the following utility method.
 ```java
 private static SecretKey getSecretKey(KeyStore keyStore, String keyAlias, 
       char[] keyPass) throws GeneralSecurityException {
@@ -609,7 +609,7 @@ Considering that the most common 100 words make up a half of all written materia
 8 days
 ```
 
-Note that our mandatory minimums apply to each custodian's passphrase, to protect against a rogue custodian perpetrating the brute-force attack on the other half of the split password.
+Note that our mandatory minimums apply to each custodian's passphrase, to protect against a rogue custodian perpetrating the brute-force attack on the other half of the dual password.
 
 A follow-up article will discuss this further, and conclude that we might want an even stronger KeyStore implementation than JCEKS, in particular with a stronger KeyProtector using PBKDF2 or even scrypt. Then we would specify huge number of iterations e.g. 500k, so that it takes a few seconds to load the key. That is still a tolerable startup delay in our production environment, but would thwart brute-force attacks.
 
@@ -688,19 +688,19 @@ public class DualControlSessions {
       Map.Entry<String, char[]> entry = 
          DualControlManager.readDualEntry(purpose);
       String dualAlias = entry.getKey();
-      char[] splitPassphrase = entry.getValue();
+      char[] dualPassword = entry.getValue();
       keyAlias = keyAlias + "-" + dualAlias;
-      SecretKey key = (SecretKey) keyStore.getKey(keyAlias, splitPassword);
-      Arrays.fill(splitPassword, (char) 0);
+      SecretKey key = (SecretKey) keyStore.getKey(keyAlias, dualPassword);
+      Arrays.fill(dualPassword, (char) 0);
       return key;
    }
 }
 ```
-where we read the dual info using `DualControlManager,` which opens an `SSLServerSocket` and waits for split password submissions from any two custodians.
+where we read the dual info using `DualControlManager,` which opens an `SSLServerSocket` and waits for dual password submissions from any two custodians.
 
 Note that we append the dual alias e.g. so that `dek2013` becomes `dek2013-evanx-henry,` and get that copy of the key from the keystore.
 
-Once we have used the split password to load the key, we clear that password. However the key itself is now in memory in clear-text, and we must be wary of it being compromised by our application, or extracted by attaching a debugger to the JVM, or by a malicious memory scanner.
+Once we have used the dual password to load the key, we clear that password. However the key itself is now in memory in clear-text, and we must be wary of it being compromised by our application, or extracted by attaching a debugger to the JVM, or by a malicious memory scanner.
 
 We instantiate, initialise and call `DualControlManager` as follows.
 ```java
@@ -794,7 +794,7 @@ where we create an `SSLServerSocket` requiring client authentication, and write 
 
 <h4>DualControlManager</h4>
 
-Finally, we present `DualControlManager` which accepts the split password submissions.
+Finally, we present `DualControlManager` which accepts the dual password submissions.
 
 ```java
 public class DualControlManager {
@@ -914,14 +914,14 @@ private String verify(String name, char[] passphrase) throws Exception {
 ```
 where an empty passhrase is sent by `DualControlConsole` to abort if re-entered passphrase doesn't match, and we'll let the custodian retry in that case. 
 
-Finally, we compose a map of dual aliases and split passwords as follows.
+Finally, we compose a map of dual aliases and dual passwords as follows.
 ```java
 private void buildDualMap() {
    for (String name : submissions.keySet()) {
       for (String otherName : submissions.keySet()) {
          if (name.compareTo(otherName) < 0) {
             String dualAlias = String.format("%s-%s", name, otherName);
-            char[] dualPassword = combineSplitPassword(
+            char[] dualPassword = combineDualPassword(
                     submissions.get(name), submissions.get(otherName));
             dualMap.put(dualAlias, dualPassword);
             logger.info("dualAlias: " + dualAlias);
@@ -935,19 +935,19 @@ private void buildDualMap() {
 ```
 where the `compareTo()` in the nested loop above ensures that we exclude the alphabetically-challenged `evanx-brent` in favour of `brent-evanx,` and the likes of `evanx-evanx,` which is just silly.
 
-Incidently, we combine the split passwords by simply concatenating them.
+Incidently, we combine the dual passwords by simply concatenating them.
 ```java
-public static char[] combineSplitPassword(char[] password, char[] other) {
-   char[] splitPassword = new char[password.length + other.length + 1];
+public static char[] combineDualPassword(char[] password, char[] other) {
+   char[] dualPassword = new char[password.length + other.length + 1];
    int index = 0;
    for (char ch : password) {
-      splitPassword[index++] = ch;
+      dualPassword[index++] = ch;
    }
-   splitPassword[index++] = '|';
+   dualPassword[index++] = '|';
    for (char ch : other) {
-      splitPassword[index++] = ch;
+      dualPassword[index++] = ch;
    }
-   return splitPassword;
+   return dualPassword;
 }
 ```
 where we arbitrarily decided to delimit the two personal passwords with the vertical bar character.
@@ -973,11 +973,11 @@ The problem with encryption is secure key management. We shouldn't leave the key
 
 PCI requires that "split knowledge and dual control" be used to protect our data-encryption key so that no single person can extract the data in clear-text, not even our most trustworthy employee today, rogue tomorrow. Or victim of blackmail, or government coercion ;)
 
-We introduce our `DualControlGenSecKey` utility for generating a new secret key. We protect this key using password-based encryption, courtesy of `JceKeyStore.` We enforce split knowledge of the key password, so that dual control is required to load the key. Each split password is effectively a key-encryption key split between two custodians, and so known to no single person.
+We introduce our `DualControlGenSecKey` utility for generating a new secret key. We protect this key using password-based encryption, courtesy of `JceKeyStore.` We enforce split knowledge of the key password, so that dual control is required to load the key. Each dual password is effectively a key-encryption key split between two custodians, and so known to no single person.
 
 We propose keeping at least three copies of the same key, but where each copy is password-protected by a different duo of custodians. Then when any one custodian is on vacation or otherwise indisposed, the other two custodians can restart our app.
 
-We note that we require two shared passwords (server SSL keystore/truststore and secret keystore), and as well two private passwords per custodian (client SSL keystore/truststore and secret key split password), and thereby hopefully keep our secret key, erm, secret.
+We note that we require two shared passwords (server SSL keystore/truststore and secret keystore), and as well two private passwords per custodian (client SSL keystore/truststore and secret key dual password), and thereby hopefully keep our secret key, erm, secret.
 
 
 <h4>Furthermore</h4>
