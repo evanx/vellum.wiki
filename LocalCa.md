@@ -143,22 +143,22 @@ private void connect(String serverKeyStoreLocation,
 ```
 where we create SSL contexts for the server socket and the client, using the provided keystores and truststores, and try to connect. We test the client connection to the server socket as follows.
 ```java
-    static String connect(SSLContext context, int port) 
-            throws GeneralSecurityException, IOException {
-        SSLSocket socket = (SSLSocket) context.getSocketFactory().
-                createSocket("localhost", port);
-        try {
-            DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-            dos.writeUTF("clienthello");
-            DataInputStream dis = new DataInputStream(socket.getInputStream());
-            Assert.assertEquals("serverhello", dis.readUTF());
-            return null;
-        } catch (Exception e) {
-            return e.getMessage();
-        } finally {
-            socket.close();
-        }
-    }
+static String connect(SSLContext context, int port) 
+         throws GeneralSecurityException, IOException {
+   SSLSocket socket = (SSLSocket) context.getSocketFactory().
+         createSocket("localhost", port);
+   try {
+      DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+      dos.writeUTF("clienthello");
+      DataInputStream dis = new DataInputStream(socket.getInputStream());
+      Assert.assertEquals("serverhello", dis.readUTF());
+      return null;
+   } catch (Exception e) {
+      return e.getMessage();
+   } finally {
+      socket.close();
+   }
+}
 ```
 where we return an error message, otherwise null which indicates success.
 
