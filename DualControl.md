@@ -549,7 +549,7 @@ Considering that the most common 100 words make up a half of all written materia
 
 Note that our mandatory minimums apply to each custodian's passphrase, to protect against a rogue custodian perpetrating the brute-force attack on the other half of the dual password.
 
-A follow-up article will discuss this further, and conclude that we might want an even stronger KeyStore implementation than JCEKS, in particular with a stronger KeyProtector using PBKDF2 or even scrypt. Then we would specify huge number of iterations e.g. 500k, so that it takes a few seconds to load the key. That is still a tolerable startup delay in our production environment, but would thwart brute-force attacks.
+A follow-up article will discuss this further, and conclude that we might want an even stronger `KeyStore` implementation than JCEKS, in particular with a stronger `KeyProtector` using PBKDF2 or even scrypt. Then we would specify huge number of iterations e.g. 500k, so that it takes a few seconds to load the key. That is still a tolerable startup delay in our production environment, but would thwart brute-force attacks.
 
 
 <h4>DualControlDemoApp</h4>
