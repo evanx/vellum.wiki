@@ -168,8 +168,8 @@ where we return an error message, otherwise `null` which indicates success.
 
 We create a keystore containing a private key and its self-signed certificate (for starters) using `keytool -genkeypair.`
 ```java
-$ keytool -keystore server.jks -genkeypair -alias server -dname "CN=server.com" \
-  -keyalg rsa -keysize 2048 -validity 365 -noprompt
+$ keytool -keystore server.jks -genkeypair -alias server -noprompt \
+  -dname "CN=server.com" -keyalg rsa -keysize 2048 -validity 365
 ```
 where we specify a validity period of 365 days. 
 
