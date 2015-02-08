@@ -295,7 +295,7 @@ public class SSLContexts {
 ```
 where we reuse the same password for the SSL keystore, its private key, and the truststore. This password can specified on the command-line e.g. for automated test scripts, but otherwise we prompt for the SSL keystore password to be entered on the console. Moreover, we have introduced a `MockableConsole` for the benefit of automated unit testing.
 
-Note that we forbid misusing the keystore as the truststore. The key certificate is naturally in the keystore, but actually is not a trusted certificate for peer connections. This thwarts an attack where our keystore is abused as a peer keystore, or is used to sign a rogue peer certificate. Thereby, rogue connections would be possible without tampering with our truststore.
+Note that we forbid misusing the keystore as the truststore. The key certificate is naturally in the keystore, but actually is not a trusted certificate for peer connections. This thwarts an attack where our keystore is abused as a peer keystore, or is used to sign a rogue peer certificate. Thereby, rogue connections would be possible without tampering with our truststore. (See our companion [Explicit Trust Store](ExplicitTrustStore).)
 
 Ordinarily we create the `SSLContext` as follows.
 ```java
@@ -375,6 +375,7 @@ private void checkTrusted(X509Certificate[] chain)
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
+(See the [Explicit Trust Store](ExplicitTrustStore) article in this [FinalQuadrilogy](series).)
 
 <h4>keytool</h4>
 
