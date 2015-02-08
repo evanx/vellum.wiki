@@ -186,7 +186,7 @@ $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=serv
 ```
 where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA. In this case, if our server key is compromised, it cannot be used to issue rogue certificates.
 
-We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
+We now wish to import this signed certificate reply into our server keystore. As mentioned earlier, `keytool` will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
 ```java
 $ keytool -keystore server.jks -alias server -importcert -file server.signed.pem
 Enter keystore password:
@@ -236,9 +236,10 @@ If we use an intermediate CA certificate to sign our client certificates, then t
 
 Note that by definition, any remote peer certificate whose chain contains a certificate in the truststore, is trusted. Therefore since each client certificate chain contains this trusted certificate (as it root certificate), it will be trusted. In fact, any certificate issued by our CA is trusted, according to this truststore.
 
+
 <h4>openssl</h4>
 
-We can use openssl to connect to the SSLServerSocket and inspect its key certificate chain as follows.
+We can use `openssl` to connect to the `SSLServerSocket` and inspect its key certificate chain as follows.
 ```java
 $ openssl s_client -connect localhost:4444
 ...
@@ -327,67 +328,67 @@ public class SSLContexts {
     }
 }
 ```
-where we provide the keystore and truststore for this SSL context, which can be used to create an SSLServerSocket, or client SSLSocket.
+where we provide the keystore and truststore for this SSL context, which can be used to create an `SSLServerSocket,` or client `SSLSocket.`
 
 Since we wish to support a local CA for client certificates, we should enable local certificate revocation in order to retain access control. For convenience, we'll revoke certificates by their common name, which must be unique.
 
-So we create an SSLContext with a set of revoked names, as follows.
+So we create an `SSLContext` with a set of revoked names, as follows.
 ```java
 public class RevocableNameSSLContexts {
-    //...
-    public static SSLContext create(KeyStore keyStore, char[] keyPass,
+   //...
+   public static SSLContext create(KeyStore keyStore, char[] keyPass,
             KeyStore trustStore, Set<String> revokedNames) throws Exception {
-        KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
-        keyManagerFactory.init(keyStore, keyPass);
-        SSLContext sslContext = SSLContext.getInstance("TLS");
-        TrustManager revocableTrustManager = new RevocableTrustManager(
-                KeyStores.findSoleTrustedCertificate(trustStore),
-                KeyStores.findX509TrustManager(trustStore),
-                revokedNames);
-        sslContext.init(keyManagerFactory.getKeyManagers(),
-                new TrustManager[] {revocableTrustManager},
-                new SecureRandom());
-        return sslContext;
-    }
+      KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
+      keyManagerFactory.init(keyStore, keyPass);
+      SSLContext sslContext = SSLContext.getInstance("TLS");
+      TrustManager revocableTrustManager = new RevocableTrustManager(
+            KeyStores.findSoleTrustedCertificate(trustStore),
+            KeyStores.findX509TrustManager(trustStore),
+            revokedNames);
+      sslContext.init(keyManagerFactory.getKeyManagers(),
+            new TrustManager[] {revocableTrustManager},
+            new SecureRandom());
+      return sslContext;
+   }
 }
 ```
-where we initialise a custom RevocableTrustManager with our client certificate issuer and a set of revoked names.
+where we initialise a custom `RevocableTrustManager` with our client certificate issuer and a set of revoked names.
 ```java
 public class RevocableTrustManager implements X509TrustManager {
-    X509Certificate issuerCertificate;
-    X509TrustManager delegate;
-    Set<String> revokedNames;
-    ...
-    @Override
-    public void checkClientTrusted(X509Certificate[] chain, String authType) 
+   X509Certificate issuerCertificate;
+   X509TrustManager delegate;
+   Set<String> revokedNames;
+   ...
+   @Override
+   public void checkClientTrusted(X509Certificate[] chain, String authType) 
             throws CertificateException {
-        if (chain.length < 2) {
-            throw new CertificateException("Invalid certificate chain length");
-        }
-        if (!chain[0].getIssuerX500Principal().equals(
-                issuerCertificate.getSubjectX500Principal())) {
-            throw new CertificateException("Untrusted issuer");
-        }
-        if (!Arrays.equals(chain[1].getPublicKey().getEncoded(),
-                issuerCertificate.getPublicKey().getEncoded())) {
-            throw new CertificateException("Untrusted issuer public key");
-        }
-        if (revokedNames.contains(Certificates.getCN(chain[0].getSubjectDN()))) {
-            throw new CertificateException("Certificate CN revoked");
-        }
-        delegate.checkClientTrusted(chain, authType);
-    }
+      if (chain.length < 2) {
+         throw new CertificateException("Invalid certificate chain length");
+      }
+      if (!chain[0].getIssuerX500Principal().equals(
+            issuerCertificate.getSubjectX500Principal())) {
+         throw new CertificateException("Untrusted issuer");
+      }
+      if (!Arrays.equals(chain[1].getPublicKey().getEncoded(),
+            issuerCertificate.getPublicKey().getEncoded())) {
+         throw new CertificateException("Untrusted issuer public key");
+      }
+      if (revokedNames.contains(Certificates.getCN(chain[0].getSubjectDN()))) {
+         throw new CertificateException("Certificate CN revoked");
+      }
+      delegate.checkClientTrusted(chain, authType);
+   }
 }
 ```
 where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html">X509TrustManager</a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html">X509TrustManagerImpl</a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html">PKIXValidator</a>).
 
 Since we use this trust manager on the server to validate clients, we know its checkServerTrusted() method is not needed.
 ```java
-    @Override
-    public void checkServerTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        throw new CertificateException("Server authentication not supported");
-    }    
+@Override
+public void checkServerTrusted(X509Certificate[] chain, String authType) 
+      throws CertificateException {
+   throw new CertificateException("Server authentication not supported");
+}    
 ```
 
 <h4>Dynamic revocation</h4>
@@ -395,29 +396,30 @@ Since we use this trust manager on the server to validate clients, we know its c
 The set of revoked certificates' identifiers might be read from a file, URL or database. This could be a synchronized Set that can be updated concurrently, and so enables a dynamic truststore, which we test as follows.
 ```java
 public class LocalCaTest {
-    ...
-    private void testDynamicNameRevocation(KeyStore serverKeyStore, KeyStore serverTrustStore,
-            KeyStore clientKeyStore, KeyStore clientTrustStore, String revokedName) 
-            throws Exception {
-        Set<String> revokedNames = new ConcurrentSkipListSet();
-        SSLContext serverSSLContext = RevocableNameSSLContexts.create(
-                serverKeyStore, pass, serverTrustStore, revokedNames);
-        SSLContext clientSSLContext = SSLContexts.create(clientKeyStore, pass, clientTrustStore);
-        ServerThread serverThread = new ServerThread();
-        try {
-            serverThread.start(serverSSLContext, port, 2);
-            Assert.assertNull(connect(clientSSLContext, port));
-            Assert.assertNull(serverThread.getErrorMessage());
-            revokedNames.add(revokedName);
-            Thread.sleep(1000);
-            Assert.assertNotNull(connect(clientSSLContext, port));
-            Assert.assertNotNull(serverThread.getErrorMessage());
-        } finally {
-            serverThread.close();
-            serverThread.join(1000);
-        }
-    }
-    ...
+   ...
+   private void testDynamicNameRevocation(KeyStore serverKeyStore, 
+         KeyStore serverTrustStore, KeyStore clientKeyStore, 
+         KeyStore clientTrustStore, String revokedName) 
+         throws Exception {
+      Set<String> revokedNames = new ConcurrentSkipListSet();
+      SSLContext serverSSLContext = RevocableNameSSLContexts.create(
+            serverKeyStore, pass, serverTrustStore, revokedNames);
+      SSLContext clientSSLContext = SSLContexts.create(clientKeyStore, pass, clientTrustStore);
+      ServerThread serverThread = new ServerThread();
+      try {
+         serverThread.start(serverSSLContext, port, 2);
+         Assert.assertNull(connect(clientSSLContext, port));
+         Assert.assertNull(serverThread.getErrorMessage());
+         revokedNames.add(revokedName);
+         Thread.sleep(1000);
+         Assert.assertNotNull(connect(clientSSLContext, port));
+         Assert.assertNotNull(serverThread.getErrorMessage());
+      } finally {
+         serverThread.close();
+         serverThread.join(1000);
+      }
+   }
+   ...
 ```
 where we create a concurrent Set for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
 
@@ -425,20 +427,20 @@ Incidently, we find that the SSL session is cached, and so we must either recrea
 
 ```java
 public class ServerThread extends Thread {
-    ...
-    static void handle(SSLSocket socket) throws IOException {
-        logger.info("handle: " + socket.getSession().getPeerPrincipal());
-        try {
-            DataInputStream dis = new DataInputStream(socket.getInputStream());
-            Assert.assertEquals("clienthello", dis.readUTF());
-            DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
-            dos.writeUTF("serverhello");
-            logger.info("ok");
-        } finally {
-            socket.getSession().getSessionContext().setSessionTimeout(1);
-            socket.close();
-        }
-    }
+   ...
+   static void handle(SSLSocket socket) throws IOException {
+      logger.info("handle: " + socket.getSession().getPeerPrincipal());
+      try {
+         DataInputStream dis = new DataInputStream(socket.getInputStream());
+         Assert.assertEquals("clienthello", dis.readUTF());
+         DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+         dos.writeUTF("serverhello");
+         logger.info("ok");
+      } finally {
+         socket.getSession().getSessionContext().setSessionTimeout(1);
+         socket.close();
+      }
+   }
 }
 ```
 
