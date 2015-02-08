@@ -31,7 +31,8 @@ So for a private server, we should trust only client certificates that are expli
 
 ```java
 public class ExplicitTrustManager implements X509TrustManager {
-   final private Map<String, X509Certificate> certificateMap = new HashMap();
+   final private Map<String, X509Certificate> certificateMap = 
+         new HashMap();
 
    public ExplicitTrustManager(KeyStore trustStore) 
             throws GeneralSecurityException {
