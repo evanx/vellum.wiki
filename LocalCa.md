@@ -122,23 +122,24 @@ Incidently, our testing using Java SSL sockets indicates that these CA constrain
 
 Having created our keystores and truststores using `keytool,` where both our client and server certificates are signed by our local CA, we will test an SSL socket connection as follows.
 ```java
-    private void connect(String serverKeyStoreLocation, String serverTrustStoreLocation,
-            String clientKeyStoreLocation, String clientTrustStoreLocation,
-            char[] pass) throws Exception {
-        SSLContext serverSSLContext = SSLContexts.create(
-                serverKeyStoreLocation, pass, serverTrustStoreLocation);
-        SSLContext clientSSLContext = SSLContexts.create(
-                clientKeyStoreLocation, pass, clientTrustStoreLocation);        
-        ServerThread serverThread = new ServerThread();
-        try {
-            serverThread.start(serverSSLContext, PORT);
-            Assert.assertNull(connect(clientSSLContext, PORT));
-            Assert.assertNull(serverThread.getErrorMessage());
-        } finally {
-            serverThread.close();
-            serverThread.join(1000);
-        }        
-    }
+private void connect(String serverKeyStoreLocation, 
+         String serverTrustStoreLocation, String clientKeyStoreLocation, 
+         String clientTrustStoreLocation, char[] pass) 
+         throws Exception {
+   SSLContext serverSSLContext = SSLContexts.create(
+         serverKeyStoreLocation, pass, serverTrustStoreLocation);
+   SSLContext clientSSLContext = SSLContexts.create(
+         clientKeyStoreLocation, pass, clientTrustStoreLocation);        
+   ServerThread serverThread = new ServerThread();
+   try {
+      serverThread.start(serverSSLContext, PORT);
+      Assert.assertNull(connect(clientSSLContext, PORT));
+      Assert.assertNull(serverThread.getErrorMessage());
+   } finally {
+      serverThread.close();
+      serverThread.join(1000);
+   }        
+}
 ```
 where we create SSL contexts for the server socket and the client, using the provided keystores and truststores, and try to connect. We test the client connection to the server socket as follows.
 ```java
