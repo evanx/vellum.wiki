@@ -171,11 +171,6 @@ If our server is compromised, the attacker might inject a fraudulent client cert
 
 When we discover that our server is compromised, we must of course change our server key. Since our clients specifically trust our server's certificate, we must update every client's truststore. To avoid this burden, we should use an offline CA key to sign our server certificate. Our clients trust this local CA certificate, and so are unaffected by a server key change.
 
-<h4>Moreover</h4>
-
-In the sequel [Client Authentication](ClientAuthentication), we introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
-
-In the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA,</a> we discuss how one could setup a local private CA facility to issue client certificates.
 
 <h4>Resources</h4>
 
