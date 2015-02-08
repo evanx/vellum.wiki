@@ -7,7 +7,7 @@ On a secret cloud server, with ssh key access only, I like to keep a encrypted t
 
 The following bash script prompts for a password for encryption using openssl, decrypts the file, lets me vi the plain text contents, and then encrypts it again.
 
-[github.com/evanx/vellum/scripts/edit-secret.sh](https://github.com/evanx/vellum/blob/master/src/scripts/edit-secret.sh)
+[github.com/evanx/vellum/blob/master/src/scripts/edit-secret.sh](https://github.com/evanx/vellum/blob/master/src/scripts/edit-secret.sh)
 
 ```shell
 #!/bin/bash
