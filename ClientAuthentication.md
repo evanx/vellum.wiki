@@ -36,9 +36,9 @@ where the certificate name is unique. Incidently, the certificate itself would b
 
 <img align="left" style="margin-left: 4px" src="http://upload.wikimedia.org/wikipedia/commons/4/40/Crystal_Clear_app_database.png" />
 
-We might import certificates for new clients where these are disabled until validated by our application, and perhaps their access is restricted pending confirmation by an administrator. In this case, we might be vulnerable to a denial of service attack whereby our server is flooded with new clients. We could counter this limiting the number of new clients that are recorded from the same source IP number, limiting the rate in general, and enforcing a cutoff where we disable any new clients for some period.
+We might import certificates for new clients where these are disabled until validated by our application, and perhaps their access is restricted pending confirmation by an administrator. In this case, are vulnerable to a denial of service attack whereby our server is flooded with new clients. We can counter this limiting the number of new clients that are recorded from the same source IP number, limiting the rate in general, and enforcing a cutoff where we disable any new clients for some period.
 
-We pre-approve a new client by inserting a record with its expected certificate name, but with a null entry for the actual certificate. The certificate is then set when the client connects for the first time. Initially, the expiry_date column is used to limit the enrollment period. This mitigates the risk of a rogue client, especially if the legitimate client never enrolls for some reason.
+We pre-approve a new client by inserting a record with its expected certificate name, but with a `null` entry for the actual certificate. The certificate is then set when the client connects for the first time. Initially, the expiry_date column is used to limit the enrollment period. This mitigates the risk of a rogue client, especially if the legitimate client never enrolls for some reason.
 
 Incidently, we can "revoke" a client certificate by setting its enabled column to false. However in this case the certificate name cannot be reused, because of our uniqueness constraint.
 
