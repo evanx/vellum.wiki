@@ -122,25 +122,25 @@ We might allow a client without a certificate to connect, e.g. to request a PKCS
 
 We check our client certificate chain as follows.
 ```java
-    @Override
-    public void checkClientTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        if (chain.length == 0) {
-            if (!allowWithoutCertificate) {
-                throw new CertificateException("No certificate");
-            }
-        } else {
-            try {
-                X509Certificate peerCertificate = chain[0];
-                if (!validate(Certificates.getCommonName(peerCertificate.getSubjectDN()),
-                        peerCertificate)) {
-                    throw new CertificateException("Certificate rejected");
-                }
-            } catch (CertificateStorageException e) {
-                throw new CertificateException(e);
-            }
-        }
-    }
+@Override
+public void checkClientTrusted(X509Certificate[] chain, String authType) 
+      throws CertificateException {
+   if (chain.length == 0) {
+      if (!allowWithoutCertificate) {
+         throw new CertificateException("No certificate");
+      }
+   } else {
+      try {
+         X509Certificate peerCertificate = chain[0];
+         if (!validate(Certificates.getCommonName(
+               peerCertificate.getSubjectDN()), peerCertificate)) {
+            throw new CertificateException("Certificate rejected");
+         }
+      } catch (CertificateStorageException e) {
+         throw new CertificateException(e);
+      }
+   }
+}
 ```
 where we consider only the peer certificate, and disregard its chain. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA."</a>)
 ```java
