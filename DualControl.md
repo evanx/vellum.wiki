@@ -375,7 +375,7 @@ private void checkTrusted(X509Certificate[] chain)
 ```
 where we where lookup the trusted certificate with the same common name as the peer certificate. We check the equality of the peer certificate via its public key. This thwarts a spoofing attack using a rogue certificate crafted with the same common name.
 
-(See the [Explicit Trust Store](ExplicitTrustStore) article in this [FinalQuadrilogy](series).)
+(See the [Explicit Trust Store](ExplicitTrustStore) article in this [series](FinalQuadrilogy).)
 
 <h4>keytool</h4>
 
