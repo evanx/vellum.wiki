@@ -588,7 +588,8 @@ In order to review access, we clearly require a perfect record of all issued cer
 
 We might record our signed certificates into a keystore file as follows.
 ```shell
-$ keytool -keystore server.issued.jks -importcert -alias client -file client.pem 
+$ keytool -keystore server.issued.jks -importcert -alias client \
+      -file client.pem 
 Certificate was added to keystore
 ```
 where this is not a truststore per se, but just a database of issued certificates. 
