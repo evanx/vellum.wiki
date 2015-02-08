@@ -271,8 +271,8 @@ This demonstrates why the keystore requires a certificate chain, i.e. to send to
 In practice we might have multiple servers with different sets of clients, where we generate a CA certificate that is used to sign client certificates for a specific server.
 
 ```java
-$ keytool -keystore server-ca.jks -genkeypair -noprompt -keyalg rsa -keysize 2048 \
-    -alias server-ca -dname "CN=server-ca" -validity 365     
+$ keytool -keystore server-ca.jks -genkeypair -noprompt -keyalg rsa \
+      -keysize 2048 -alias server-ca -dname "CN=server-ca" -validity 365     
 ```
 where the server's truststore would contain this CA certificate.
 
