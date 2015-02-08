@@ -497,7 +497,8 @@ Certificate:
 ```
 We might import the client's self-signed certificate into our server truststore.
 ```shell
-$ keytool -keystore server.trust.jks -alias client -importcert -file client.pem
+$ keytool -keystore server.trust.jks -alias client -importcert \
+      -file client.pem
 ```
 Similarly, our server's certificate is imported into this client's truststore.
 
