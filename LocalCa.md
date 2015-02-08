@@ -376,7 +376,8 @@ public class RevocableTrustManager implements X509TrustManager {
    public void checkClientTrusted(X509Certificate[] chain, 
          String authType) throws CertificateException {
       if (chain.length < 2) {
-         throw new CertificateException("Invalid certificate chain length");
+         throw new CertificateException(
+            "Invalid certificate chain length");
       }
       if (!chain[0].getIssuerX500Principal().equals(
             issuerCertificate.getSubjectX500Principal())) {
@@ -386,7 +387,8 @@ public class RevocableTrustManager implements X509TrustManager {
             issuerCertificate.getPublicKey().getEncoded())) {
          throw new CertificateException("Untrusted issuer public key");
       }
-      if (revokedNames.contains(Certificates.getCN(chain[0].getSubjectDN()))) {
+      if (revokedNames.contains(Certificates.getCN(
+            chain[0].getSubjectDN()))) {
          throw new CertificateException("Certificate CN revoked");
       }
       delegate.checkClientTrusted(chain, authType);
