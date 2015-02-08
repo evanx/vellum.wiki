@@ -75,7 +75,8 @@ where `DualControlManager` does the leg work of receiving passwords from custodi
 For this demo, three custodians submit their passwords via SSL sockets, using `DualControlConsole` as shown below, where they are identified as evanx, henry and brent by their SSL client certificate's common name (CN).
 
 ```java
-evanx$ java -Ddualcontrol.ssl.keyStore=keystores/evanx.jks dualcontrol.DualControlConsole
+evanx$ java -Ddualcontrol.ssl.keyStore=keystores/evanx.jks \
+      dualcontrol.DualControlConsole
 Enter passphrase for dualcontrol.ssl:
 Connected evanx
 Enter passphrase for new key dek2013:
