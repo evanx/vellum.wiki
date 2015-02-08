@@ -401,7 +401,7 @@ Since we use this trust manager on the server to validate clients, we know its `
 ```java
 @Override
 public void checkServerTrusted(X509Certificate[] chain, String authType) 
-      throws CertificateException {
+         throws CertificateException {
    throw new CertificateException("Server authentication not supported");
 }    
 ```
@@ -413,9 +413,9 @@ The set of revoked certificates' identifiers might be read from a file, URL or d
 public class LocalCaTest {
    ...
    private void testDynamicNameRevocation(KeyStore serverKeyStore, 
-         KeyStore serverTrustStore, KeyStore clientKeyStore, 
-         KeyStore clientTrustStore, String revokedName) 
-         throws Exception {
+            KeyStore serverTrustStore, KeyStore clientKeyStore, 
+            KeyStore clientTrustStore, String revokedName) 
+            throws Exception {
       Set<String> revokedNames = new ConcurrentSkipListSet();
       SSLContext serverSSLContext = RevocableNameSSLContexts.create(
          serverKeyStore, pass, serverTrustStore, revokedNames);
