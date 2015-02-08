@@ -140,9 +140,9 @@ evan@boromir:~$ bash scripts/edit.sh
 Password: 
 Invoking vim info.txt
 Removing info.txt
-/home/evans/.secret
+/home/evan/.secret
 total 4
--rw-rw-r-- 1 evans evans 65 Feb  8 16:10 info.enc
+-rw-rw-r-- 1 evan  evan  65 Feb  8 16:10 info.enc
 U2FsdGVkX18oarmZ89xPJqE37ho7ZW6hpNOqKEAXB3FSmuP4ZNwAV2Rw9vEL/E6q
 ```
 
