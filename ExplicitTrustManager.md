@@ -145,9 +145,9 @@ where we use `javax.naming.ldap.LdapName.`
 
 <h4>Server key change</h4>
 
-When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically anyway.
+When we discover that our server has been compromised, we must generate a new server key. If our clients trust the server certificate specifically, then we must update each client's truststore accordingly. This might be quite a burden. Moreover, we might wish to change our server key periodically.
 
-We want a server key change to not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA."</a>)
+We want a server key change to not affect its clients. So we sign its certificate using an offline CA key, which we create for this purpose. Our private clients trust this CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate reply, via USB key. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a> in this [series](FinalQuadrilogy].)
 
 ```shell
 $ keytool -keystore ca.jks -alias ca -gencert -infile server.csr \
