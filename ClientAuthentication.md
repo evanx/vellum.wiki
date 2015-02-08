@@ -142,7 +142,7 @@ public void checkClientTrusted(X509Certificate[] chain, String authType)
    }
 }
 ```
-where we consider only the peer certificate, and disregard its chain. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA."</a>)
+where we consider only the peer certificate, and disregard its chain.
 ```java
 private boolean validate(String commonName, 
       X509Certificate peerCertificate)
