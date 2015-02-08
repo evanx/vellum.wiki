@@ -71,22 +71,24 @@ where if our storage contains a record for that common name, but has a null cert
 
 When we accept a connection to our `SSLServerSocket,` naturally our application reads and validates the request message. At this stage, our application itself might import the peer certificate e.g. for new clients that send a valid registration message. Our application gets the client certificate via the `SSLSession` of the client `SSLSocket,` as demonstrated in the following test code.
 ```java
-    static void accept(KeyStore keyStore, char[] keyPassword, KeyStore trustStore,
-            int port) throws GeneralSecurityException, IOException {
-        SSLContext sslContext = SSLContexts.create(keyStore, keyPassword, trustStore);
-        SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-                getServerSocketFactory().createServerSocket(port);
-        try {
-            serverSocket.setNeedClientAuth(true);
-            SSLSocket clientSocket = (SSLSocket) serverSocket.accept();
-            javax.security.cert.X509Certificate peer = 
-                    clientSocket.getSession().getPeerCertificateChain()[0];
-            logger.info("peer: " + peer.getSubjectDN().getName());
-            ServerThread.handle(clientSocket);
-        } finally {
-            serverSocket.close();
-        }
-    }
+static void accept(KeyStore keyStore, char[] keyPassword, 
+         KeyStore trustStore, int port) throws GeneralSecurityException, 
+         IOException {
+   SSLContext sslContext = SSLContexts.create(keyStore, keyPassword, 
+         trustStore);
+   SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
+            getServerSocketFactory().createServerSocket(port);
+   try {
+      serverSocket.setNeedClientAuth(true);
+      SSLSocket clientSocket = (SSLSocket) serverSocket.accept();
+      javax.security.cert.X509Certificate peer = 
+            clientSocket.getSession().getPeerCertificateChain()[0];
+      logger.info("peer: " + peer.getSubjectDN().getName());
+      ServerThread.handle(clientSocket);
+   } finally {
+      serverSocket.close();
+  }
+}
 ```
 
 In this case, our trust manager would allow connections by new clients whose certificates are not yet in our truststore, where these are imported by our application.
