@@ -437,7 +437,7 @@ public class LocalCaTest {
    }
    ...
 ```
-where we create a concurrent Set for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
+where we create a concurrent `Set` for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
 
 Incidently, we find that the SSL session is cached, and so we must either recreate the client `SSLContext` instance, or set a session timeout on the client socket. We set the timeout to its minimum of 1 second, and we sleep for the same so that the client session times out. This forces re-authentication by the server, so that our trust manager is actually invoked and rejects our newly revoked certificate. 
 
