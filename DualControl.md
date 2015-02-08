@@ -264,33 +264,36 @@ Similarly to the standard `-Dnet.javax.ssl.keyStore` <i>et al</i> command-line o
 ```java
 public class SSLContexts {    
 
-    public static SSLContext create(boolean strict, String sslPrefix, 
-           Properties properties, MockableConsole console) throws Exception {
-        ExtendedProperties props = new ExtendedProperties(properties);
-        sslPrefix = props.getString(sslPrefix, sslPrefix);
-        String keyStoreLocation = props.getString(sslPrefix + ".keyStore");
-        if (keyStoreLocation == null) {
-            throw new Exception("Missing keystore property for " + sslPrefix);
-        }
-        char[] pass = props.getPassword(sslPrefix + ".pass", null);
-        if (pass == null) {
-            pass = console.readPassword("Enter passphrase for %s: ", sslPrefix);
-        }
-        String trustStoreLocation = props.getString(sslPrefix + ".trustStore", 
-                keyStoreLocation);
-        if (keyStoreLocation.equals(trustStoreLocation)) {
-            throw new KeyStoreException("Require separate truststore");
-        }
-        KeyStore keyStore = KeyStores.loadKeyStore("JKS", 
-           keyStoreLocation, pass);
-        KeyStore trustStore = KeyStores.loadKeyStore("JKS", 
-           trustStoreLocation, pass);
-        SSLContext sslContext = create(keyStore, pass, 
-           createTrustManager(trustStore));
-        Arrays.fill(pass, (char) 0);
-        return sslContext;
-    }
-    ...
+   public static SSLContext create(boolean strict, String sslPrefix, 
+            Properties properties, MockableConsole console) throws 
+            Exception {
+      ExtendedProperties props = new ExtendedProperties(properties);
+      sslPrefix = props.getString(sslPrefix, sslPrefix);
+      String keyStoreLocation = props.getString(sslPrefix + ".keyStore");
+      if (keyStoreLocation == null) {
+         throw new Exception("Missing keystore property for " + 
+               sslPrefix);
+      }
+      char[] pass = props.getPassword(sslPrefix + ".pass", null);
+      if (pass == null) {
+         pass = console.readPassword("Enter passphrase for %s: ", 
+               sslPrefix);
+      }
+      String trustStoreLocation = props.getString(sslPrefix + 
+            ".trustStore", keyStoreLocation);
+      if (keyStoreLocation.equals(trustStoreLocation)) {
+         throw new KeyStoreException("Require separate truststore");
+      }
+      KeyStore keyStore = KeyStores.loadKeyStore("JKS", 
+         keyStoreLocation, pass);
+      KeyStore trustStore = KeyStores.loadKeyStore("JKS", 
+         trustStoreLocation, pass);
+      SSLContext sslContext = create(keyStore, pass, 
+         createTrustManager(trustStore));
+      Arrays.fill(pass, (char) 0);
+      return sslContext;
+   }
+   ...
 }
 ```
 where we reuse the same password for the SSL keystore, its private key, and the truststore. This password can specified on the command-line e.g. for automated test scripts, but otherwise we prompt for the SSL keystore password to be entered on the console. Moreover, we have introduced a `MockableConsole` for the benefit of automated unit testing.
