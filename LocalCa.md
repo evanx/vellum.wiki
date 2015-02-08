@@ -397,7 +397,7 @@ public class RevocableTrustManager implements X509TrustManager {
 ```
 where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html">X509TrustManager</a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html">X509TrustManagerImpl</a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html">PKIXValidator</a>).
 
-Since we use this trust manager on the server to validate clients, we know its checkServerTrusted() method is not needed.
+Since we use this trust manager on the server to validate clients, we know its `checkServerTrusted()` method is not needed.
 ```java
 @Override
 public void checkServerTrusted(X509Certificate[] chain, String authType) 
