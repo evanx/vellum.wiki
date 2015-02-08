@@ -601,60 +601,7 @@ Interestingly, we sign our client certificates to avoid having such a truststore
 
 If our local CA key is compromised by a breach, or abused by an administrator, rogue certificates can might be created. So we prefer self-signed client certificates which are explicitly imported into our server truststore where they can be reviewed. 
 
-However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using keytool -gencert. So we use an explicit trust manager as below, where the key certificate must be in the truststore.
-```java
-public class ExplicitTrustManager implements X509TrustManager {
-    Map<String, X509Certificate> certificateMap = new HashMap();
-    X509TrustManager delegate;
-    
-    public ExplicitTrustManager(KeyStore trustStore) 
-        throws GeneralSecurityException {
-        this.delegate = KeyStores.findX509TrustManager(trustStore);
-        for (String alias : Collections.list(trustStore.aliases())) {
-            certificateMap.put(alias, (X509Certificate) 
-                    trustStore.getCertificate(alias));
-        }
-    }
-    ...
-```
-where we build a map of the certificates in our truststore. 
-
-We validate peer certificate chains as follows.
-```java
-    private void checkTrusted(X509Certificate[] chain) 
-            throws CertificateException {
-        if (chain.length == 0) {
-            throw new CertificateException("No certificate");
-        }
-        X509Certificate trustedCertificate = certificateMap.get(
-                X509Certificates.getCN(chain[0].getSubjectDN()));
-        if (trustedCertificate == null) {
-            throw new CertificateException("Untrusted peer certificate");
-        }
-        if (!Arrays.equals(chain[0].getPublicKey().getEncoded(),
-                trustedCertificate.getPublicKey().getEncoded())) {
-            throw new CertificateException("Invalid peer certificate");
-        }
-    }
-```
-where we check that the first certificate in the chain sent by the peer, i.e. the key certificate, is contained in our map. It's chain is disregarded, and so our certificates can be self-signed.
-
-We could use this trust manager equally on a client, as well as our server.
-```java
-    @Override
-    public void checkClientTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        checkTrusted(chain);
-        delegate.checkClientTrusted(chain, authType);
-    }
-
-    @Override
-    public void checkServerTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
-        checkTrusted(chain);
-        delegate.checkServerTrusted(chain, authType);
-    }    
-```
+However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using `keytool -gencert.` So we implement a custom `ExplicitTrustManager,` where the key certificate must be in the truststore. (See the companion [ExplicitTrustManager](ExplicitTrustManager) article in this [series](FinalQuadrilogy).)
 
 If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, hopefully we know when our server has been compromised. In this event, we should generate a new server key, and update each client's truststore appropriately, which might be quite a burden.
 
