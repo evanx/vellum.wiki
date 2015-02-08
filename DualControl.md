@@ -176,7 +176,8 @@ public void call() throws Exception {
       }
    }
    KeyStore keyStore = createKeyStore();
-   keyStore.store(new FileOutputStream(keyStoreLocation), keyStorePassword);
+   keyStore.store(new FileOutputStream(keyStoreLocation), 
+         keyStorePassword);
 }
 
 public KeyStore createKeyStore() throws Exception {
