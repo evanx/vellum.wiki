@@ -148,7 +148,8 @@ static String connect(SSLContext context, int port)
    SSLSocket socket = (SSLSocket) context.getSocketFactory().
          createSocket("localhost", port);
    try {
-      DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+      DataOutputStream dos = 
+         new DataOutputStream(socket.getOutputStream());
       dos.writeUTF("clienthello");
       DataInputStream dis = new DataInputStream(socket.getInputStream());
       Assert.assertEquals("serverhello", dis.readUTF());
