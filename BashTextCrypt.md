@@ -12,6 +12,8 @@ The following bash script prompts for a password for encryption using openssl, d
 ```shell
 #!/bin/bash
 
+# Source https://github.com/evanxvellum by @evanxsummers
+
 if ! echo $BASH | grep -q '/bin/bash' 
 then
   echo "Please invoke this using bash"
