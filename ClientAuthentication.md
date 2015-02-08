@@ -124,7 +124,7 @@ We check our client certificate chain as follows.
 ```java
 @Override
 public void checkClientTrusted(X509Certificate[] chain, String authType) 
-      throws CertificateException {
+         throws CertificateException {
    if (chain.length == 0) {
       if (!allowWithoutCertificate) {
          throw new CertificateException("No certificate");
