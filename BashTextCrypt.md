@@ -12,6 +12,7 @@ The following bash script prompts for a password for encryption using openssl, d
 
 if ! echo $BASH | grep -q '/bin/bash' 
 then
+  echo "Please invoke this using bash"
   exit 1
 fi
 
@@ -29,14 +30,18 @@ then
   mkdir $dir
 fi
 
-cd $dir || exit
+cd $dir 
 
 c0rm() {
   if [ -f $txt ]
   then
-    echo "Removing $txt"
+    if [ `stat -c %s $txt` -gt 0 ]
+    then
+      echo "Removing $txt"
+    fi
     rm -f $txt
   fi
+  pwd
   ls -l 
   cat $enc
 }
@@ -65,20 +70,37 @@ c0cat() {
 c0edit() {
   if [ -f $enc ] 
   then
-    c0dec || exit
+    if ! c0dec 
+    then
+      echo "Decryption failed: incorrect password?"
+      exit 1
+    fi
   fi
+  echo "Invoking $EDITOR $txt"
   "${EDITOR:-vi}" $txt
   c0enc
 }
 
-c0passwd
+c0delete() {
+  if [ -f $enc ]
+  then
+    cat $enc
+    echo "Deleting $enc"
+    rm -f $enc
+  fi
+}
 
 if [ $# -gt 0 ]
 then
   command=$1
   shift
+  if [ $command != 'delete' ] 
+  then
+    c0passwd
+  fi
   c$#$command $@
 else
+  c0passwd
   c0edit
 fi
 ```
