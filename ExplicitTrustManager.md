@@ -135,7 +135,7 @@ public class Certificates {
 }
 ```
 
-where we use <tt>javax.naming.ldap.LdapName</tt>.
+where we use `javax.naming.ldap.LdapName.`
 
 
 <h4>Server key change</h4>
