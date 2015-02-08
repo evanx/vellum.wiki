@@ -15,7 +15,7 @@ In the course of this exercise, we'll learn about `keytool` and Java SSL. We'll 
 
 <h4>SSLContext</h4>
 
-An SSLServerSocket is created using an SSLContext, which we create with a keystore and a truststore, as follows.
+An `SSLServerSocket` is created using an `SSLContext`, which we create with a keystore and a truststore, as follows.
 
 ```java
 public class LocalCaTest {
@@ -34,7 +34,7 @@ public class LocalCaTest {
    }    
 }
 ```
-where we create an SSL context for our server socket, and accept a client connection. We'll present our SSLContexts utility further below.
+where we create an SSL context for our server socket, and accept a client connection. We'll present our `SSLContexts` utility further below.
 
 <h4>Keystore vs truststore</h4>
 
