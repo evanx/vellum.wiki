@@ -272,7 +272,7 @@ In practice we might have multiple servers with different sets of clients, where
 
 ```java
 $ keytool -keystore server-ca.jks -genkeypair -noprompt -keyalg rsa \
-      -keysize 2048 -alias server-ca -dname "CN=server-ca" -validity 365     
+    -keysize 2048 -alias server-ca -dname "CN=server-ca" -validity 365     
 ```
 where the server's truststore would contain this CA certificate.
 
