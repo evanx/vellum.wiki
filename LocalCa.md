@@ -20,11 +20,13 @@ An `SSLServerSocket` is created using an `SSLContext`, which we create with a ke
 ```java
 public class LocalCaTest {
    ...
-   static void accept(KeyStore keyStore, char[] keyPassword, KeyStore trustStore,
-          int port) throws GeneralSecurityException, IOException {
-      SSLContext sslContext = SSLContexts.create(keyStore, keyPassword, trustStore);
+   static void accept(KeyStore keyStore, char[] keyPassword, 
+         KeyStore trustStore, int port) 
+         throws GeneralSecurityException, IOException {
+      SSLContext sslContext = 
+         SSLContexts.create(keyStore, keyPassword, trustStore);
       SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-              getServerSocketFactory().createServerSocket(port);
+         getServerSocketFactory().createServerSocket(port);
       try {
          serverSocket.setNeedClientAuth(true);
          handle(serverSocket.accept());
