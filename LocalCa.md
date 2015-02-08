@@ -169,7 +169,7 @@ where we return an error message, otherwise `null` which indicates success.
 We create a keystore containing a private key and its self-signed certificate (for starters) using `keytool -genkeypair.`
 ```java
 $ keytool -keystore server.jks -genkeypair -alias server -noprompt \
-  -dname "CN=server.com" -keyalg rsa -keysize 2048 -validity 365
+      -dname "CN=server.com" -keyalg rsa -keysize 2048 -validity 365
 ```
 where we specify a validity period of 365 days. 
 
@@ -178,16 +178,17 @@ Naturally the common name of a server certificate is its domain name. This is va
 We export a certificate signing request (CSR) using -certreq.
 ```java
 $ keytool -keystore server.jks -alias server -certreq -rfc \
-  -file server.csr
+      -file server.csr
 ```
 
 We can sign the CSR using using -gencert which is introduced by Java7's keytool.
 ```java
-$ keytool -keystore ca.jks -alias ca -gencert -infile server.csr -dname "CN=server.com" \
-    -validity 365 -rfc -outfile server.signed.pem \
-    -ext BasicConstraints:critical=ca:false,pathlen:0 \
-    -ext KeyUsage:critical=keyEncipherment \
-    -ext ExtendedKeyUsage:critical=serverAuth
+$ keytool -keystore ca.jks -alias ca -gencert -infile server.csr \
+      -dname "CN=server.com" \
+      -validity 365 -rfc -outfile server.signed.pem \
+      -ext BasicConstraints:critical=ca:false,pathlen:0 \
+      -ext KeyUsage:critical=keyEncipherment \
+      -ext ExtendedKeyUsage:critical=serverAuth
 ```
 where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA. In this case, if our server key is compromised, it cannot be used to issue rogue certificates.
 
