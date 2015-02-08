@@ -67,7 +67,7 @@ c0edit() {
   then
     c0dec || exit
   fi
-  vi $txt
+  "${EDITOR:-vi}" $txt
   c0enc
 }
 
