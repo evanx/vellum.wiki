@@ -1,0 +1,26 @@
+
+when i got switched on to Node last year, and knew there was no going back to Java for me, I said "Darn. my earning potential has just been drastically reduced!"
+
+actually one of the benefits of microservices is being language agnostic - this does free to developers to use Ruby, Python, Node, Go, etc
+
+our new CTO has come over from thoughtworks in joburg, and said he heard this from Martin Fowler himself
+
+my friend in London who works for thoughtworks said he's finishing up a big enterprise project using microservices, using C#
+
+i'm not sure if Oracle is going to be as innovative as Microsoft might be in embracing microservices and making C# relevant for the reactive/12factor containerized microservices app movement
+
+actually Microsoft themselves worked very hard to make Node run well on Windows - although Azure was probably the primary motivation for that effort
+
+having said that, Spring will keep Java relevant for microservices e.g. with Spring Boot
+
+Also historically, Spring did more for Java in the enterprise, than Sun/Oracle did?
+
+certainly Java isn't going anywhere, but it has lost its leading status in the opensource developer community - first there was then Ruby on Rails, now Node, and Go too seems like a better fit for containerized microservices
+
+in general it looks like webscale and "digital" internet companies are now leading the way in terms of "reactive systems" (fast and agile) with microservices and NoSQL, and the enterprise will follow, certainly for consumer-facing portals - i.e. when consumers start to differentiate companies based on the slickness of their online customer portals, and this becomes a determining factor in their assessment of that brand 
+
+consider Old Mututal for example, Saratoga's biggest customer - surely as more people buy insurance online rather than through brokers, then the reactiveness of their site becomes critical to their business and differentiates them in the market, either negatively or postively
+
+ps. you've heard of "Radar"? - http://www.thoughtworks.com/radar - the new one come out recently
+
+ps. a very new development is that Facebook's React.js web framework, is being applied to iOS and Android native development for "learn once, write anywhere" - which is potentially a game-changer, also for enterprise development choices. Again as one's business is differentiated by it's digital offerings direct to the customer, and one has to be mobile-first (especially in Africa, but everywhere actually), and native mobile UX trumps mobi web UX - so Facebook's React becomes very attractive to the enterprise - to have synergy between your web, iOS and Android developers - and JavaScript's proverbial shares keep rising. Node's shares then rise too, because Node all always have the best server-side integration with JavaScript, because it is JavaScript ;)
