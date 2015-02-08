@@ -566,11 +566,12 @@ The downside of all this malarkey, is that we have to re-engineer our applicatio
 public class DualControlDemoApp {
    private SecretKey dek;     
    ...
-   public void loadKey(String keyStoreLocation, String alias) throws Exception {
+   public void loadKey(String keyStoreLocation, String alias) 
+            throws Exception {
       char[] storePass = System.console().readPassword(
-         "Enter keystore password for %s: ", alias);
-      dek = DualControlSessions.loadKey(keyStoreLocation, "JCEKS", storePass, 
-         alias, "DualControlDemoApp");
+            "Enter keystore password for %s: ", alias);
+      dek = DualControlSessions.loadKey(keyStoreLocation, "JCEKS", 
+            storePass, alias, "DualControlDemoApp");
       logger.info("loaded key {}: alg {}", alias, dek.getAlgorithm());
    }
 }
