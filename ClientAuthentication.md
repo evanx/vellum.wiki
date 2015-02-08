@@ -48,13 +48,20 @@ Incidently, we can "revoke" a client certificate by setting its enabled column t
 We provide a mockable certificate storage interface for our SQL truststore.
 ```java
 public interface CertificateStorage {
-    public boolean contains(String commonName) throws CertificateStorageException;
-    public void insert(String commonName, X509Certificate cert) throws CertificateStorageException;
-    public boolean isNullCert(String commonName) throws CertificateStorageException;
-    public void setCert(String commonName, X509Certificate cert) throws CertificateStorageException;
-    public boolean isEnabled(String commonName) throws CertificateStorageException;
-    public X509Certificate load(String commonName) throws CertificateStorageException;    
-    public void update(String commonName, X509Certificate cert) throws CertificateStorageException;
+   public boolean contains(String commonName) 
+         throws CertificateStorageException;
+   public void insert(String commonName, X509Certificate cert) 
+         throws CertificateStorageException;
+   public boolean isNullCert(String commonName) 
+         throws CertificateStorageException;
+   public void setCert(String commonName, X509Certificate cert) 
+         throws CertificateStorageException;
+   public boolean isEnabled(String commonName) 
+         throws CertificateStorageException;
+   public X509Certificate load(String commonName) 
+         throws CertificateStorageException;
+   public void update(String commonName, X509Certificate cert) 
+         throws CertificateStorageException;
 }
 ```
 where if our storage contains a record for that common name, but has a null certificate, then `isNullCert()` returns true, and we can invoke `setCert()` to set the certificate. If the certificate exists, then we can load it, and update it i.e. if it has expired.
