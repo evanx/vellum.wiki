@@ -101,18 +101,18 @@ Alternatively our trust manager itself imports new certificates.
 We implement a trust manager which uses our certificate storage.
 ```java
 public class StorageTrustManager implements X509TrustManager {
-    final private CertificateStorage certificateStorage;
-    private boolean allowWithoutCertificate;
-    private boolean allowExpired;
-    private boolean insertNew;
-    private boolean updateExpired;
-    private boolean setNull;
-    ...    
-    @Override
-    public void checkServerTrusted(X509Certificate[] certs, String authType) 
-            throws CertificateException {
-        throw new CertificateException("Server authentication not supported");
-    }
+   final private CertificateStorage certificateStorage;
+   private boolean allowWithoutCertificate;
+   private boolean allowExpired;
+   private boolean insertNew;
+   private boolean updateExpired;
+   private boolean setNull;
+   ...    
+   @Override
+   public void checkServerTrusted(X509Certificate[] certs, String 
+         authType) throws CertificateException {
+       throw new CertificateException("Server authentication not supported");
+   }
 }
 ```
 where we use this trust manager on the server to validate clients, and so the `checkServerTrusted()` method is not implemented.
