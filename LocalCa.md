@@ -539,22 +539,22 @@ Certificate:
 ```
 We see that the X509v3 extensions are set as follows.
 ```shell
-         X509v3 Basic Constraints: critical
-             CA:FALSE
-         X509v3 Extended Key Usage: critical
-             TLS Web Client Authentication
-         X509v3 Key Usage: critical
-             Digital Signature
+      X509v3 Basic Constraints: critical
+          CA:FALSE
+      X509v3 Extended Key Usage: critical
+          TLS Web Client Authentication
+      X509v3 Key Usage: critical
+          Digital Signature
 ```
 We compare these settings to a certificate bought from GoDaddy.com, for example.
 ```shell
-     X509v3 extensions:
-         X509v3 Basic Constraints: critical
-             CA:FALSE
-         X509v3 Extended Key Usage: 
-             TLS Web Server Authentication, TLS Web Client Authentication
-         X509v3 Key Usage: critical
-             Digital Signature, Key Encipherment
+  X509v3 extensions:
+      X509v3 Basic Constraints: critical
+          CA:FALSE
+      X509v3 Extended Key Usage: 
+          TLS Web Server Authentication, TLS Web Client Authentication
+      X509v3 Key Usage: critical
+          Digital Signature, Key Encipherment
 ```
 where our tests indicate that the "Digital Signature" usage is required for client authentication, and "Key Encipherment" is required for server authentication.
 
