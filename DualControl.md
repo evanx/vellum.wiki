@@ -672,7 +672,7 @@ We might wish to store our keystore centrally, or internally on a more secure se
 ```java
 public class DualControlKeyStores {
 
-   public static KeyStore loadKeyStore(String keyStoreLocation, 
+   public static KeyStore loadKeyStore(String keyStoreLocation,
            String keyStoreType,
            char[] keyStorePassword) throws Exception {
       KeyStore keyStore = KeyStore.getInstance(keyStoreType);
@@ -680,8 +680,8 @@ public class DualControlKeyStores {
          String[] array = keyStoreLocation.split(":");
          String keyStoreHost = array[0];
          int keyStorePort = Integer.parseInt(array[1]);
-         SSLContext sslContext = SSLContexts.create(false, "fileclient.ssl",
-                 System.getProperties(), 
+         SSLContext sslContext = SSLContexts.create(false, 
+                 "fileclient.ssl", System.getProperties(), 
                  new MockableConsoleAdapter(System.console()));
          Socket socket = sslContext.getSocketFactory().createSocket(
                  keyStoreHost, keyStorePort);
