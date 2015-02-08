@@ -9,6 +9,18 @@ The following bash script prompts for a password for encryption using openssl, d
 
 [github.com/evanx/vellum/blob/master/src/scripts/edit-secret.sh](https://github.com/evanx/vellum/blob/master/src/scripts/edit-secret.sh)
 
+You can fetch as follows.
+
+```shell
+mkdir -p scripts
+cd ~/scripts && [ ! -f edit-secret.sh ] &&
+  curl -s -O https://raw.githubusercontent.com/evanx/vellum/master/src/scripts/edit-secret.sh &&
+  chmod +x edit-secret.sh &&
+  cat edit-secret.sh
+```
+
+Below is the script itself.
+
 ```shell
 #!/bin/bash
 
