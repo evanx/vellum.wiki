@@ -15,7 +15,7 @@ That aside, our application manages client devices connecting via SSL sockets, w
 
 We implement a custom trust manager that authenticates existing clients, but also recognises new clients, and automatically imports their certificate into our truststore.  
 
-A new client is be pre-approved by an administrator according to its expected certificate name, and we automatically import its certificate the first time it connects. The risk is that a rogue client connects before the legitimate client. However, this requires timeous knowledge of the names of pending new clients. Moreover, our application might mitigate this risk by limiting the transactions of new clients until they have been manually confirmed.
+A new client must be pre-approved by an administrator according to its expected certificate name, in which case we automatically import its certificate the first time it connects. The risk is that a rogue client connects before the legitimate client. However, this requires timeous knowledge of the names of pending new clients. Moreover, our application might mitigate this risk by limiting the transactions of new clients until they have been manually confirmed.
 
 Alternatively a new client can register without a certificate, where our application generates a key on its behalf. For example, our HTTPS server responds with a content type of `application/x-pkcs12,` to be imported by the client's browser. 
 
