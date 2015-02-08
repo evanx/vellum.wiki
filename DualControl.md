@@ -33,7 +33,7 @@ We'll split the knowledge of the key-protection password between two custodians,
 
 We propose enrolling at least three custodians, so that if one is unavailable, we're still good to go with two others. For each duo, we'll store a copy of the key protected by the concatenation of their two personal passwords. 
 
-Since the split password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere.
+Since this combined password is used for password-based encryption of the key, it is effectively a key-encryption key, which is clearly well protected by virtue of being known to no single person, and not stored anywhere. We'll refer to such a "split-knowledge password" as a "split password." 
 
 
 <h4>DualControlGenSecKey demo</h4>
