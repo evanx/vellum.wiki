@@ -726,8 +726,10 @@ public class FileServer {
       stream.read(bytes);
       while (true) {
          Socket socket = serverSocket.accept();
-         logger.info("hostAddress " + socket.getInetAddress().getHostAddress());
-         if (allowedHosts.contains(socket.getInetAddress().getHostAddress())) {
+         logger.info("hostAddress " + socket.getInetAddress().
+               getHostAddress());
+         if (allowedHosts.contains(socket.getInetAddress().
+               getHostAddress())) {
             socket.getOutputStream().write(bytes);
          }
          socket.close();
