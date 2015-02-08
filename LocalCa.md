@@ -161,7 +161,7 @@ static String connect(SSLContext context, int port)
    }
 }
 ```
-where we return an error message, otherwise null which indicates success.
+where we return an error message, otherwise `null` which indicates success.
 
 
 <h4>Server certificate signing</h4>
