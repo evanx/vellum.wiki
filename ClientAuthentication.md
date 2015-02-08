@@ -144,32 +144,34 @@ We check our client certificate chain as follows.
 ```
 where we consider only the peer certificate, and disregard its chain. (See the sibling article <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA."</a>)
 ```java
-    private boolean validate(String commonName, X509Certificate peerCertificate)
-            throws CertificateStorageException, CertificateException {
-        if (!certificateStorage.contains(commonName)) {
-            if (insertNew) {
-                certificateStorage.insert(commonName, peerCertificate);
-                return true;
-            }
-        } else if (!certificateStorage.isEnabled(commonName)) {
-            return false;
-        } else if (certificateStorage.isNullCert(commonName)) {
-            if (setNull) {
-                certificateStorage.setCert(commonName, peerCertificate);
-                return true;
-            }
-        } else {
-            X509Certificate trustedCertificate = certificateStorage.load(commonName);
-            if (Arrays.equals(peerCertificate.getPublicKey().getEncoded(),
-                    trustedCertificate.getPublicKey().getEncoded())) {
-                return allowExpired || !isExpired(trustedCertificate);
-            } else if (updateExpired && isExpired(trustedCertificate)) {
-                certificateStorage.update(commonName, peerCertificate);
-                return true;
-            }
-        }
-        return false;
-    }
+private boolean validate(String commonName, 
+      X509Certificate peerCertificate)
+      throws CertificateStorageException, CertificateException {
+   if (!certificateStorage.contains(commonName)) {
+      if (insertNew) {
+         certificateStorage.insert(commonName, peerCertificate);
+         return true;
+      }
+   } else if (!certificateStorage.isEnabled(commonName)) {
+      return false;
+   } else if (certificateStorage.isNullCert(commonName)) {
+      if (setNull) {
+         certificateStorage.setCert(commonName, peerCertificate);
+         return true;
+      }
+   } else {
+      X509Certificate trustedCertificate = 
+            certificateStorage.load(commonName);
+      if (Arrays.equals(peerCertificate.getPublicKey().getEncoded(),
+            trustedCertificate.getPublicKey().getEncoded())) {
+         return allowExpired || !isExpired(trustedCertificate);
+      } else if (updateExpired && isExpired(trustedCertificate)) {
+         certificateStorage.update(commonName, peerCertificate);
+         return true;
+      }
+   }
+   return false;
+}
 ```
 We check that we have a record for this common name. We ensure that it is enabled e.g. it is not pending confirmation or revoked. We import the certificate if we don't have one. Otherwise we check that the peer certificate's public key matches that of the trusted certificate we have on record. If the certificate on record has expired, we automatically import the client's renewed certificate.
 
