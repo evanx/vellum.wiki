@@ -87,7 +87,7 @@ static void accept(KeyStore keyStore, char[] keyPassword,
       ServerThread.handle(clientSocket);
    } finally {
       serverSocket.close();
-  }
+   }
 }
 ```
 
