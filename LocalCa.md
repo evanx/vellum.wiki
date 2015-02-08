@@ -113,7 +113,7 @@ $ keytool -keystore ca.jks -genkeypair -alias ca -dname "CN=ca" \
     -ext KeyUsage:critical=keyCertSign,cRLSign
 ```
 
-Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even if we setting CA:false on our CA certificate, and excluding keyCertSign from its key usage, we can use it to sign certificates, which are accepted for Java SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, even if these contraints are set to prevent that. Later, we'll implement a custom trust manager to address this concern.
+Incidently, our testing using Java SSL sockets indicates that these CA constraints are ignored for root certificates. For example, even if we setting CA:false on our CA certificate, and excluding `keyCertSign` from its key usage, we can use it to sign certificates, which are accepted for Java SSL connections. This means that self-signed server and client keys can be used to issue rogue certificates, even if these contraints are set to prevent that. Later, we'll implement a custom trust manager to address this concern.
 
 
 <h4>Testing</h4>
@@ -162,7 +162,7 @@ where we return an error message, otherwise null which indicates success.
 
 <h4>Server certificate signing</h4>
 
-We create a keystore containing a private key and its self-signed certificate (for starters) using keytool -genkeypair.
+We create a keystore containing a private key and its self-signed certificate (for starters) using `keytool -genkeypair.`
 ```java
 $ keytool -keystore server.jks -genkeypair -alias server -dname "CN=server.com" \
   -keyalg rsa -keysize 2048 -validity 365 -noprompt
