@@ -118,7 +118,8 @@ Incidently, we extract the common name as follows.
 ```java
 public class Certificates {
 
-   public static String getCommonName(Principal principal) throws CertificateException {
+   public static String getCommonName(Principal principal) 
+            throws CertificateException {
       String dname = principal.getName();
       try {
          LdapName ln = new LdapName(dname);
