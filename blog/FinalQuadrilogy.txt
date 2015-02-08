@@ -1,4 +1,4 @@
-In 2013,  I was a Linux sysadmin, PostreSQL DBA, and erstwhile Java developer for a "payment gateway" company, who was preparing for for their first PCI assessment. Besides securing and virtualising their infrastructure - with KVM, virtual firewalls, and ssh forced commands - which kept me quite busy,  there was this PCI requirement for "dual control" and "split knowledge" which was a show-stopper. 
+In 2013,  I was a Linux sysadmin, PostreSQL DBA, and erstwhile Java developer for a "payment gateway" company, who was preparing for their first PCI assessment. Besides securing and virtualising their infrastructure - with KVM, virtual firewalls, and ssh forced commands - which kept me quite busy,  there was this PCI requirement for "dual control" and "split knowledge" which was a show-stopper. 
 
 <img align="left" style="margin-right: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png"/>
 
@@ -12,7 +12,7 @@ But the problem with the "Dual Control" draft article, is that I got carried awa
 
 <h2>The Final Quadrilogy</h2>
 
-And so, ladies and gentleman, I give you, in one fell swoop, <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">The Final Quadrilogy</a> with its four articles <a href="https://github.com/evanx/vellum/wiki/DualControl">Dual Control</a>, <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a>, <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> and <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, and hope that you never have need to read any of it, as it's very dry crypto stuff, and rather drawn out.
+And so, ladies and gentlemen, I give you, in one fell swoop, <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">The Final Quadrilogy</a> with its four articles <a href="https://github.com/evanx/vellum/wiki/DualControl">Dual Control</a>, <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a>, <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> and <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, and hope that you never have need to read any of it, as it's very dry crypto stuff, and rather drawn out.
 
 In brief, the four articles are as follows:
 
@@ -28,14 +28,18 @@ These four articles are listed on the wiki page: <a href="https://github.com/eva
 
 <h2>Move over Java, here comes Angular and Node</h2>
 
-<img src="http://innofied.com/wp-content/uploads/2014/04/nodejs.png" align="right" style="margin-left: 8px"/>
-
 Having completed that PCI project by the end of 2013, I got another job in 2014, and had a very busy year, introducing myself to various new technologies, notably AngularJS, Node.js, and Redis, and trying to reinvent myself as a "web developer" of sorts.
 
-Consequently I guess my love affair with Java has ended after 15 great years. These days I'm immensely enjoying developing Node microservices, and using shiny new toys like Redis and Nginx, not to mention AngularJS. And I'm looking forward to using Docker for our next project. 
+Consequently I guess my love affair with Java has ended after 15 great years. I've fallen in love with JavaScript, Node microservices, and Redis. In short, I've become one of following types ;)
 
-For me. there's probably no more Java, no more Tomcat, and maybe even no more SQL. On the upside, I feel positively rejuvenated. I'm excited about learning TypeScript this month, and looking forward to AtScript and Angular2 in future.
+<a href="https://twitter.com/hipsterhacker/status/399271822379593729">
+<img src="https://evanx.github.io/images/tweets/hipster-node-redis.png"/>
+</a>
 
-As a follow up to this posting, I might share some of my opinions on Node.js and containerized microservices, as soon as I figure out what these things are, and contrast them with my Java experience. Not least because I don't bear to think that this is my last posting on this blog. If so, then hopefully I saved the best for last, with this crypto quadrilogy.
+For me. there's probably no more Java, no more Tomcat, and maybe even no more SQL. On the upside, I feel positively rejuvenated. I've decided to switch to TypeScript for our next Angular project, and I'm looking forward to AtScript and Angular2 in future, not to mention trying out React. At least for me personally, I'm finding that Node microservices are more fun than monolithic Java apps, and Redis is more fun than SQL. 
+
+Containerized Node microservices are surely an excellent fit to support Angular apps, and to build <a href="http://www.reactivemanifesto.org/">reactive</a> systems via <a href="http://12factor.net">12 factor</a> apps. And with Redis, one can achieve ultimate performance. If I wasn't so excited by Node, I'd probably be getting excited about Go. (Herewith my recent thoughts on <a href="https://github.com/evanx/vellum/wiki/Thoughts-on-Dart-vs-Go-vs-Node">Node vs Dart vs Go</a>.)
+
+As a follow up to this posting, I might share some of my work with Node etc. Not least because I don't bear to think that this is my last posting on this blog. If so, then hopefully I saved the best for last, with this crypto quadrilogy, at least for some.
 
 Until then, find me on twitter: <a href="http://twitter.com/evanxsummers">@evanxsummers</a>
