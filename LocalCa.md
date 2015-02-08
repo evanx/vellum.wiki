@@ -314,18 +314,20 @@ In a later article, we might build a local CA management tool, which uses a sequ
 Ordinarily we create an SSLContext as follows.
 ```java
 public class SSLContexts {
-    ...
-    public static SSLContext create(KeyStore keyStore, char[] keyPassword,
+   ...
+   public static SSLContext create(KeyStore keyStore, char[] keyPassword,
             KeyStore trustStore) throws Exception {
-        KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
-        keyManagerFactory.init(keyStore, keyPassword);
-        TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("SunX509");
-        trustManagerFactory.init(trustStore);
-        SSLContext sslContext = SSLContext.getInstance("TLS");
-        sslContext.init(keyManagerFactory.getKeyManagers(),
-                trustManagerFactory.getTrustManagers(), new SecureRandom());
-        return sslContext;
-    }
+      KeyManagerFactory keyManagerFactory = 
+            KeyManagerFactory.getInstance("SunX509");
+      keyManagerFactory.init(keyStore, keyPassword);
+      TrustManagerFactory trustManagerFactory = 
+            TrustManagerFactory.getInstance("SunX509");
+      trustManagerFactory.init(trustStore);
+      SSLContext sslContext = SSLContext.getInstance("TLS");
+      sslContext.init(keyManagerFactory.getKeyManagers(),
+            trustManagerFactory.getTrustManagers(), new SecureRandom());
+      return sslContext;
+   }
 }
 ```
 where we provide the keystore and truststore for this SSL context, which can be used to create an `SSLServerSocket,` or client `SSLSocket.`
@@ -338,7 +340,8 @@ public class RevocableNameSSLContexts {
    //...
    public static SSLContext create(KeyStore keyStore, char[] keyPass,
             KeyStore trustStore, Set<String> revokedNames) throws Exception {
-      KeyManagerFactory keyManagerFactory = KeyManagerFactory.getInstance("SunX509");
+      KeyManagerFactory keyManagerFactory = 
+            KeyManagerFactory.getInstance("SunX509");
       keyManagerFactory.init(keyStore, keyPass);
       SSLContext sslContext = SSLContext.getInstance("TLS");
       TrustManager revocableTrustManager = new RevocableTrustManager(
@@ -360,8 +363,8 @@ public class RevocableTrustManager implements X509TrustManager {
    Set<String> revokedNames;
    ...
    @Override
-   public void checkClientTrusted(X509Certificate[] chain, String authType) 
-            throws CertificateException {
+   public void checkClientTrusted(X509Certificate[] chain, 
+         String authType) throws CertificateException {
       if (chain.length < 2) {
          throw new CertificateException("Invalid certificate chain length");
       }
@@ -403,8 +406,9 @@ public class LocalCaTest {
          throws Exception {
       Set<String> revokedNames = new ConcurrentSkipListSet();
       SSLContext serverSSLContext = RevocableNameSSLContexts.create(
-            serverKeyStore, pass, serverTrustStore, revokedNames);
-      SSLContext clientSSLContext = SSLContexts.create(clientKeyStore, pass, clientTrustStore);
+         serverKeyStore, pass, serverTrustStore, revokedNames);
+      SSLContext clientSSLContext = SSLContexts.create(clientKeyStore, 
+         pass, clientTrustStore);
       ServerThread serverThread = new ServerThread();
       try {
          serverThread.start(serverSSLContext, port, 2);
