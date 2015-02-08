@@ -408,7 +408,7 @@ public void checkServerTrusted(X509Certificate[] chain, String authType)
 
 <h4>Dynamic revocation</h4>
 
-The set of revoked certificates' identifiers might be read from a file, URL or database. This could be a synchronized Set that can be updated concurrently, and so enables a dynamic truststore, which we test as follows.
+The set of revoked certificates' identifiers might be read from a file, URL or database. This could be a synchronized `Set` that can be updated concurrently, and so enables a dynamic truststore, which we test as follows.
 ```java
 public class LocalCaTest {
    ...
