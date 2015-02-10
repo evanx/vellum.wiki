@@ -2,7 +2,7 @@
 We know that passwords should be hashed, and hear they should be salted.
 
 <img align=left style="margin-right: 4px" src='http://www.jroller.com/evanx/resource/salt-spoon-250-border.jpg'>
-<a href="http://en.wikipedia.org/wiki/SHA-2">SHA-2</a> is recommended these days for general hashing, but we'll read that we should use computationally expensive algorithms for password hashing, so that the passwords are harder to crack. Just ask <tt>LinkedIn</tt>, who <a href="http://security.stackexchange.com/questions/15910/why-would-salt-not-have-prevented-linkedin-passwords-from-getting-cracked">learnt this lesson a few months ago</a> (2012).
+<a href="http://en.wikipedia.org/wiki/SHA-2">SHA-2</a> is recommended these days for general hashing, but we'll read that we should use computationally expensive algorithms for password hashing, so that the passwords are <a href="http://security.stackexchange.com/questions/15910/why-would-salt-not-have-prevented-linkedin-passwords-from-getting-cracked">harder to crack.</a>
 
 The most secure passwords are no passwords, e.g. using Google Login, Facebook Connect, Mozilla Persona or what-have-you. Such an approach simplifies our implementation effort, improves security, and makes registration and login more convenient for the end-user. So that's surely the way forward for consumer sites. However for internal enterprise apps, those login services might not be suitable. Perhaps the reader can recommend an opensource identity solution which handles passwords in a PCI-compliant fashion? 
 
