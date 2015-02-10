@@ -175,16 +175,18 @@ where we use the following method to authenticate a supplied password, having re
 ```java
 public class Passwords {
    ...
-   public static boolean matches(char[] password, byte[] passwordHash, 
-          byte[] salt) throws GeneralSecurityException {
-      return matches(password, passwordHash, salt, ITERATION_COUNT, KEY_SIZE);
+   public static boolean matches(char[] password, 
+          byte[] passwordHash, byte[] salt) 
+          throws GeneralSecurityException {
+      return matches(password, passwordHash, salt, 
+          ITERATION_COUNT, KEY_SIZE);
    }
 
-   public static boolean matches(char[] password, byte[] passwordHash, 
-          byte[] salt, int iterationCount, int keySize) 
-          throws GeneralSecurityException {
-      return Arrays.equals(passwordHash, hashPassword(password, salt, 
-          iterationCount, keySize));
+   public static boolean matches(char[] password, 
+          byte[] passwordHash, byte[] salt, int iterationCount, 
+          int keySize) throws GeneralSecurityException {
+      return Arrays.equals(passwordHash, hashPassword(
+          password, salt, iterationCount, keySize));
    }
 }
 ```
