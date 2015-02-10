@@ -235,9 +235,11 @@ Let's test this and see what we end up with.
         testPasswordHash(30000, 128);
     }
     
-    private void testPasswordHash(int iterationCount, int keySize) throws Exception {
+    private void testPasswordHash(int iterationCount, 
+            int keySize) throws Exception {
         char[] password = "12345678".toCharArray();
-        PasswordHash passwordHash = new PasswordHash(password, iterationCount, keySize);
+        PasswordHash passwordHash = new PasswordHash(password, 
+            iterationCount, keySize);
         byte[] hashBytes = passwordHash.getBytes();
         passwordHash = new PasswordHash(hashBytes) ;
         assertEquals(iterationCount, passwordHash.getIterationCount());
@@ -289,7 +291,8 @@ where we assume that the length of our legacy unsalted password hashes is less t
 Finally we migrate to salty passwords, on the fly, as follows.
 
 ```java
-    public boolean matches(String user, char[] password, byte[] packedBytes) throws Exception {
+    public boolean matches(String user, char[] password, 
+            byte[] packedBytes) throws Exception {
         if (PasswordHash.verifyBytes(packedBytes)) {
             PasswordHash passwordHash = new PasswordHash(packedBytes);
             if (passwordHash.matches(password)) {
