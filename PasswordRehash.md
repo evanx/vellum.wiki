@@ -27,19 +27,24 @@ public class Passwords {
     }
 
     public static byte[] hashPassword(char[] password, byte[] salt,
-            int iterationCount, int keySize) throws GeneralSecurityException {
-        PBEKeySpec spec = new PBEKeySpec(password, salt, iterationCount, keySize);
-        SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
+            int iterationCount, int keySize) 
+            throws GeneralSecurityException {
+        PBEKeySpec spec = new PBEKeySpec(password, salt, 
+            iterationCount, keySize);
+        SecretKeyFactory factory = 
+            SecretKeyFactory.getInstance(ALGORITHM);
         return factory.generateSecret(spec).getEncoded();
     }
 
-    public static boolean matches(char[] password, byte[] passwordHash, byte[] salt) 
-            throws GeneralSecurityException {
-        return matches(password, passwordHash, salt, ITERATION_COUNT, KEY_SIZE);
+    public static boolean matches(char[] password, byte[] passwordHash, 
+            byte[] salt) throws GeneralSecurityException {
+        return matches(password, passwordHash, salt, 
+            ITERATION_COUNT, KEY_SIZE);
     }
 
-    public static boolean matches(char[] password, byte[] passwordHash, byte[] salt,
-            int iterationCount, int keySize) throws GeneralSecurityException {
+    public static boolean matches(char[] password, byte[] passwordHash, 
+            byte[] salt, int iterationCount, int keySize) 
+            throws GeneralSecurityException {
         return Arrays.equals(passwordHash, hashPassword(password, salt, 
                 iterationCount, keySize));
     }
@@ -62,16 +67,24 @@ Let's measure the time required, albeit on our dev machine.
         char[] password = "12345678".toCharArray();
         byte[] saltBytes = PasswordSalts.nextSalt();
         long startMillis = System.currentTimeMillis();
-        byte[] hashBytes = Passwords.hashPassword(password, saltBytes, 30000, 160);
-        System.out.println("hash time (30k): " + Millis.elapsed(startMillis));
+        byte[] hashBytes = Passwords.hashPassword(password, 
+            saltBytes, 30000, 160);
+        System.out.println("hash time (30k): " + 
+            Millis.elapsed(startMillis));
         startMillis = System.currentTimeMillis();
-        Passwords.hashPassword(password, saltBytes, 300000, 160);
-        System.out.println("10x hash time (300k): " + Millis.elapsed(startMillis));
+        Passwords.hashPassword(password, saltBytes, 
+            300000, 160);
+        System.out.println("10x hash time (300k): " + 
+            Millis.elapsed(startMillis));
         startMillis = System.currentTimeMillis();
-        assertTrue(Passwords.matches(password, hashBytes, saltBytes, 30000, 160));
-        System.out.println("matches time: " + Millis.elapsed(startMillis));
-        assertFalse(Passwords.matches(password, hashBytes, saltBytes, 30001, 160));
-        assertFalse(Passwords.matches(password, hashBytes, saltBytes, 30000, 128));
+        assertTrue(Passwords.matches(password, hashBytes, saltBytes, 
+            30000, 160));
+        System.out.println("matches time: " + 
+            Millis.elapsed(startMillis));
+        assertFalse(Passwords.matches(password, hashBytes, saltBytes, 
+            30001, 160));
+        assertFalse(Passwords.matches(password, hashBytes, saltBytes, 
+            30000, 128));
         assertFalse(Passwords.matches("wrong".toCharArray(), 
                 hashBytes, saltBytes, 30000, 160));
     }
@@ -128,12 +141,13 @@ public class PasswordHash {
 Given a new password and algorithm parameters, we generate salt, and hash the password as follows.
 
 ```java
-    public PasswordHash(char[] password, int iterationCount, int keySize) 
-            throws GeneralSecurityException {
+    public PasswordHash(char[] password, int iterationCount, 
+            int keySize) throws GeneralSecurityException {
         this.iterationCount = iterationCount;
         this.keySize = keySize;
         this.salt = PasswordSalts.nextSalt(); // e.g. random 16 byte array
-        this.hash = Passwords.hashPassword(password, salt, iterationCount, keySize);
+        this.hash = Passwords.hashPassword(password, salt, 
+            iterationCount, keySize);
         this.iv = new byte[0];
     }
 ```
@@ -148,7 +162,8 @@ We roll up the password hash, salt and parameters into a byte array for storage 
         return stream.toByteArray();
     }
                     
-    private void writeObject(ObjectOutputStream stream) throws IOException {
+    private void writeObject(ObjectOutputStream stream) 
+            throws IOException {
         stream.writeInt(iterationCount);
         stream.writeShort(keySize);
         if (hash.length > 255) {
@@ -180,7 +195,8 @@ In order to authenticate a user's password, we unpack the hash, salt and paramet
         readObject(stream);
     }
 
-    private void readObject(ObjectInputStream stream) throws IOException {
+    private void readObject(ObjectInputStream stream) 
+            throws IOException {
         iterationCount = stream.readInt();
         keySize = stream.readShort();
         hash = new byte[stream.read()];
@@ -195,10 +211,12 @@ In order to authenticate a user's password, we unpack the hash, salt and paramet
 We provide a method to authenticate a password against this hash-and-all.
 
 ```java
-    public boolean matches(char[] password) throws GeneralSecurityException {
+    public boolean matches(char[] password) 
+            throws GeneralSecurityException {
         millis = System.currentTimeMillis();
         try {
-            return Arrays.equals(hash, Passwords.hashPassword(password, salt, iterationCount, keySize));
+            return Arrays.equals(hash, Passwords.hashPassword(password, 
+                 salt, iterationCount, keySize));
         } finally {
             millis = Millis.elapsed(millis);
         }
@@ -340,3 +358,5 @@ We really should try out <a href='http://en.wikipedia.org/wiki/Bcrypt'>bcrypt</a
 <h4>Resources</h4>
 
 https://github.com/evanx/vellum - see <a href='https://github.com/evanx/vellumcore/blob/master/src/vellum/crypto/PasswordHash.java'><tt>PasswordHash</tt></a>
+
+More reading: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
