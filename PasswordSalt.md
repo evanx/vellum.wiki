@@ -145,9 +145,12 @@ public class Passwords {
    }
 
    public static byte[] hashPassword(char[] password, byte[] salt,
-          int iterationCount, int keySize) throws GeneralSecurityException {
-      PBEKeySpec spec = new PBEKeySpec(password, salt, iterationCount, keySize);
-      SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
+          int iterationCount, int keySize) 
+          throws GeneralSecurityException {
+      PBEKeySpec spec = new PBEKeySpec(password, salt, 
+          iterationCount, keySize);
+      SecretKeyFactory factory = 
+          SecretKeyFactory.getInstance(ALGORITHM);
       return factory.generateSecret(spec).getEncoded();
    }
    ...
