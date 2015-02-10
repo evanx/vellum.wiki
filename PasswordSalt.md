@@ -188,8 +188,8 @@ public class Passwords {
    public static boolean matches(char[] password, 
           byte[] passwordHash, byte[] salt, int iterationCount, 
           int keySize) throws GeneralSecurityException {
-      return Arrays.equals(passwordHash, hashPassword(
-          password, salt, iterationCount, keySize));
+      return Arrays.equals(passwordHash, hashPassword(password, 
+          salt, iterationCount, keySize));
    }
 }
 ```
