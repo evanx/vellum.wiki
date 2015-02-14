@@ -97,7 +97,7 @@ where we lookup the trusted certificate with the same common name as the peer's 
 
 We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
 
-Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
+Disclaimer: This trust manager is an untested prototype and should not be used in production without further review and thorough testing ;)
 
 
 <h4>Delegate trust manager</h4>
