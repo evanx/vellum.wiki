@@ -2,8 +2,7 @@
 <h4>Preamble</h4>
 
 In my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">blog</a>, I announced 
-the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering keytool, KeyStore, `X509TrustManager,` and 
-featuring <a href="https://github.com/evanx/dualcontrol">Dual Control</a> for <a href="http://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard">PCI DSS compliance.</a>
+the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering the basics to advanced understand and usage of keytool, KeyStore, X509TrustManager, and featuring <a href="https://github.com/evanx/dualcontrol">Dual Control</a> for <a href="http://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard">PCI DSS compliance.</a>
 
 This article is a precis of <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, which is a deep introduction to <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public key infrastructure</a>, from a Java perspective.
 
