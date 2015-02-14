@@ -5,7 +5,7 @@ Say we intend to deploy hundreds of devices that connect to our private Java ser
 
 <h4>Server</h4>
 
-CA-signed certificates are typically used for the authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA. So we need our own CA specific to our server, and none other.
+CA-signed certificates are typically used for the authentication of public servers. However, our clients must trust our private server exclusively, and not any server certificate issued by some CA, e.g. to negate a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">MITM attack</a>. So we need our own CA specific to our server, and none other.
 
 <h4>Client</h4>
 
