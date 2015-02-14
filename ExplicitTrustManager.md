@@ -121,17 +121,21 @@ Additionally we might choose to delegate to the default trust manager, which we 
 
 ```java
 public static X509TrustManager findX509TrustManager(KeyStore trustStore)
-       throws GeneralSecurityException {
+         throws GeneralSecurityException {
    TrustManagerFactory trustManagerFactory = 
       TrustManagerFactory.getInstance("SunX509");
    trustManagerFactory.init(trustStore);
    if (trustManagerFactory.getTrustManagers().length != 1) {
-      throw new GeneralSecurityException("Multiple default trust managers");
+      throw new GeneralSecurityException(
+         "Multiple default trust managers");
    }
-   if (trustManagerFactory.getTrustManagers()[0] instanceof X509TrustManager) {
-      return (X509TrustManager) trustManagerFactory.getTrustManagers()[0];
+   if (trustManagerFactory.getTrustManagers()[0] 
+         instanceof X509TrustManager) {
+      return (X509TrustManager) 
+         trustManagerFactory.getTrustManagers()[0];
    }
-   throw new GeneralSecurityException("Default X509TrustManager not found");
+   throw new GeneralSecurityException(
+      "Default X509TrustManager not found");
 }
 ```
 
