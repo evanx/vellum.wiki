@@ -575,7 +575,7 @@ Otherwise if the parent chain is not present, we're balked by the following keyt
 keytool error: java.lang.Exception: Failed to establish chain from reply
 ```
 
-<img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
+<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/wooden-shield200.png" />
 
 Incidently, in unit tests we create keystores programmatically, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, to emulate the manual procedure presented here.
 
