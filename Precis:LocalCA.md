@@ -186,45 +186,6 @@ $ keytool -keystore ca.jks -gencert -validity 365 -rfc \
 </pre>
 where we specify an unchanged name and validity period for the newly signed certificate. We add the appropriate extensions to restrict key usage so that a client key cannot be used to issue rogue certificates.
 
-We inspect the certificate using openssl.
-<pre>
-$ openssl x509 -text -in client.signed.pem
-Certificate:
-    Data:
-        Version: 3 (0x2)
-        Serial Number: 448957773 (0x1ac28d4d)
-    Signature Algorithm: sha256WithRSAEncryption
-        Issuer: CN=ca
-        Validity
-            Not Before: Oct 16 20:02:24 2013 GMT
-            Not After : Jul 11 20:02:24 2016 GMT
-        Subject: CN=client
-        Subject Public Key Info:
-            Public Key Algorithm: rsaEncryption
-                Public-Key: (2048 bit)
-...
-</pre>
-We see that the X509v3 extensions are set as follows.
-<pre>
-      X509v3 Basic Constraints: critical
-          CA:FALSE
-      X509v3 Extended Key Usage: critical
-          TLS Web Client Authentication
-      X509v3 Key Usage: critical
-          Digital Signature
-</pre>
-We compare these settings to a certificate bought from GoDaddy.com, for example.
-<pre>
-  X509v3 extensions:
-      X509v3 Basic Constraints: critical
-          CA:FALSE
-      X509v3 Extended Key Usage: 
-          TLS Web Server Authentication, TLS Web Client Authentication
-      X509v3 Key Usage: critical
-          Digital Signature, Key Encipherment
-</pre>
-where our tests indicate that the "Digital Signature" usage is required for client authentication, and "Key Encipherment" is required for server authentication.
-
 Since the keystore requires its key certificate chain to be imported in the correct order starting with the root cert, we import the CA certificate first, and then our signed cert.
 <pre>
 $ keytool -keystore client.jks -importcert -noprompt \
@@ -237,15 +198,6 @@ $ keytool -keystore client.jks -importcert -noprompt \
 Enter keystore password: 
 Certificate reply was installed in keystore
 </pre>
-Otherwise if the parent chain is not present, we're balked by the following keytool error.
-<pre>
-keytool error: java.lang.Exception: Failed to establish chain from reply
-</pre>
-
-<img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
-
-Incidently, in unit tests we create keystores programmatically, taking cues from <a href="http://www.docjar.org/html/api/sun/security/tools/KeyTool.java.html">KeyTool.java</a>, to emulate the manual procedure presented here.
-
 
 <h4>Client certificate management</h4>
 
