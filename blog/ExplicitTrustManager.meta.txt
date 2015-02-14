@@ -1,1 +1,3 @@
-In order to cater for hundreds of devices connecting to our private Java server for secure communications, we use client-authenticated SSL sockets using self-signed certificates. We introduce a custom trust manager to make self-signed certificates a bit safer. 
+We consider client devices (e.g. Android) connecting to a Java server for secure networking. Say we have stringent authentication requirements, and so decide to use client-authenticated SSL sockets, using self-signed client certificates.
+
+We introduce a custom trust manager to make self-signed certificates a bit safer, to protect against a compromised client key being exploited as a trusted CA key to create rogue client certificates.
