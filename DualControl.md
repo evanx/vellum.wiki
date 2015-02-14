@@ -16,7 +16,7 @@ The "Payment Card Industry Data Security Standard" (<a href="http://en.wikipedia
 
 If we want information security, then PCI DSS is our new best friend forever, albeit a high-maintenance one.
 
-<img align=left style="margin-right: 16px" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
+<img align=left style="margin-right: 16px" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 PCI DSS suggests encrypting our data-encryption key (DEK) in order to protect it. Great, we now have a "key-encryption key" (KEK) that requires even more protection ;)
 
@@ -912,7 +912,7 @@ In <a href="https://github.com/evanx/vellum/blob/master/test/dualcontrol/DualCon
 
 We might wish to create a central crypto server which is dual-controlled, rather than burden our app. In this case, we can restart our application without dual control, and indeed have any number of apps using this server. This simplifies key management, and enables us to isolate our keys to improve security.
 
-<img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
+<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 We'll implement the crypto server in a subsequent article. <i>Then we can say, "Dual control? We have an app for that." ;)</i>
 

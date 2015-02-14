@@ -187,7 +187,7 @@ We might automatically insert that client's certificate into our SQL truststore 
 
 We want the enhanced security of client-authenticated SSL, with the convenience of non-authenticated SSL, via automated certificate enrollment.
 
-<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
+<img align="right" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 Usually a new client cannot connect to our client-authenticated connection, and so also requires a non-authenticated HTTPS server for enrollment. Unfortunately the standard port number is the same for both, i.e. 443, which is widely allowed by firewalls. Consequently two hosts are typically required, i.e. distinguished by their different IP numbers.
 

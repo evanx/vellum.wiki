@@ -4,7 +4,7 @@ Labels: Java, SSL, keytool, KeyStore, TrustManager
 
 Say we have a customer which intends to deploy hundreds of devices that connect to our private Java server to perform online transactions. We propose client-authenticated SSL sockets. The next question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
 
-<img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
+<img align="left" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 CA-signed certificates are typically used for server authentication. Certainly we'll buy a CA certificate for our production server. However, we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices.
 
@@ -621,7 +621,7 @@ Public CA certificates are typically used for public server authentication. Howe
 
 As an experiment, we sign client certificates using a local CA root certificate. In this case, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revocation list.
 
-<img align="right" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
+<img align="right" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 We discuss the risk of rogue certificates issued by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. 
 
