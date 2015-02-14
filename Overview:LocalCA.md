@@ -23,6 +23,7 @@ For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/reposi
 <pre>
 $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
     openssl x509 -text | grep 'Issuer:\|Subject:'
+
         Issuer: ... OU=Go Daddy Class 2 Certification Authority
         Subject: ... OU=Go Daddy Class 2 Certification Authority
 </pre>
