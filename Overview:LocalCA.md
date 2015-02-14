@@ -41,7 +41,6 @@ We create a keystore containing a private key and its self-signed certificate (f
 $ keytool -keystore server.jks -genkeypair -alias server -noprompt \
       -dname "CN=server.com" -keyalg rsa -keysize 2048 -validity 365
 </pre>
-where we specify a validity period of 365 days. 
 
 Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, i.e. that the certificate's common name matches the host name used to lookup the IP address.
 
@@ -129,177 +128,34 @@ In the event that an intermediate keystore is compromised, then it's certificate
 Clearly we would have to generate a new intermediate CA key, and re-sign all our certificates. To avoid such a burden, one might prefer self-signed client certificates.
 
 
-<h4>Local revocation</h4>
-
-Ordinarily we create an SSLContext as follows.
-<pre>
-public class SSLContexts {
-   ...
-   public static SSLContext create(KeyStore keyStore, char[] keyPassword,
-            KeyStore trustStore) throws Exception {
-      KeyManagerFactory keyManagerFactory = 
-            KeyManagerFactory.getInstance("SunX509");
-      keyManagerFactory.init(keyStore, keyPassword);
-      TrustManagerFactory trustManagerFactory = 
-            TrustManagerFactory.getInstance("SunX509");
-      trustManagerFactory.init(trustStore);
-      SSLContext sslContext = SSLContext.getInstance("TLS");
-      sslContext.init(keyManagerFactory.getKeyManagers(),
-            trustManagerFactory.getTrustManagers(), new SecureRandom());
-      return sslContext;
-   }
-}
-</pre>
-where we provide the keystore and truststore for this SSL context, which can be used to create an `SSLServerSocket,` or client `SSLSocket.`
-
-Since we wish to support a local CA for client certificates, we should enable local certificate revocation in order to retain access control. For convenience, we'll revoke certificates by their common name, which must be unique.
-
-So we create an `SSLContext` with a set of revoked names, as follows.
-<pre>
-public class RevocableNameSSLContexts {
-   //...
-   public static SSLContext create(KeyStore keyStore, char[] keyPass,
-            KeyStore trustStore, Set<String> revokedNames) 
-            throws Exception {
-      KeyManagerFactory keyManagerFactory = 
-            KeyManagerFactory.getInstance("SunX509");
-      keyManagerFactory.init(keyStore, keyPass);
-      SSLContext sslContext = SSLContext.getInstance("TLS");
-      TrustManager revocableTrustManager = new RevocableTrustManager(
-            KeyStores.findSoleTrustedCertificate(trustStore),
-            KeyStores.findX509TrustManager(trustStore),
-            revokedNames);
-      sslContext.init(keyManagerFactory.getKeyManagers(),
-            new TrustManager[] {revocableTrustManager},
-            new SecureRandom());
-      return sslContext;
-   }
-}
-</pre>
-where we initialise a custom `RevocableTrustManager` with our client certificate issuer and a set of revoked names.
-<pre>
-public class RevocableTrustManager implements X509TrustManager {
-   X509Certificate issuerCertificate;
-   X509TrustManager delegate;
-   Set<String> revokedNames;
-   ...
-   @Override
-   public void checkClientTrusted(X509Certificate[] chain, 
-            String authType) throws CertificateException {
-      if (chain.length < 2) {
-         throw new CertificateException(
-            "Invalid certificate chain length");
-      }
-      if (!chain[0].getIssuerX500Principal().equals(
-            issuerCertificate.getSubjectX500Principal())) {
-         throw new CertificateException("Untrusted issuer");
-      }
-      if (!Arrays.equals(chain[1].getPublicKey().getEncoded(),
-            issuerCertificate.getPublicKey().getEncoded())) {
-         throw new CertificateException("Untrusted issuer public key");
-      }
-      if (revokedNames.contains(Certificates.getCN(
-            chain[0].getSubjectDN()))) {
-         throw new CertificateException("Certificate CN revoked");
-      }
-      delegate.checkClientTrusted(chain, authType);
-   }
-}
-</pre>
-where we check that the client certificate is issued by our CA, and not revoked. Finally, we delegate to the standard <a href="http://www.docjar.org/html/api/javax/net/ssl/X509TrustManager.java.html">X509TrustManager</a> (implemented by <a href="http://www.docjar.org/html/api/sun/security/ssl/X509TrustManagerImpl.java.html">X509TrustManagerImpl</a>) for good measure, e.g. to validate the certificate chain, expiry dates and what not (using <a href="http://www.docjar.org/html/api/sun/security/validator/PKIXValidator.java.html">PKIXValidator</a>).
-
-Since we use this trust manager on the server to validate clients, we know its `checkServerTrusted()` method is not needed.
-<pre>
-@Override
-public void checkServerTrusted(X509Certificate[] chain, String authType) 
-         throws CertificateException {
-   throw new CertificateException("Server authentication not supported");
-}    
-</pre>
-
-<h4>Dynamic revocation</h4>
-
-The set of revoked certificates' identifiers might be read from a file, URL or database. This could be a synchronized `Set` that can be updated concurrently, and so enables a dynamic truststore, which we test as follows.
-<pre>
-public class LocalCaTest {
-   ...
-   private void testDynamicNameRevocation(KeyStore serverKeyStore, 
-            KeyStore serverTrustStore, KeyStore clientKeyStore, 
-            KeyStore clientTrustStore, String revokedName) 
-            throws Exception {
-      Set<String> revokedNames = new ConcurrentSkipListSet();
-      SSLContext serverSSLContext = RevocableNameSSLContexts.create(
-         serverKeyStore, pass, serverTrustStore, revokedNames);
-      SSLContext clientSSLContext = SSLContexts.create(clientKeyStore, 
-         pass, clientTrustStore);
-      ServerThread serverThread = new ServerThread();
-      try {
-         serverThread.start(serverSSLContext, port, 2);
-         Assert.assertNull(connect(clientSSLContext, port));
-         Assert.assertNull(serverThread.getErrorMessage());
-         revokedNames.add(revokedName);
-         Thread.sleep(1000);
-         Assert.assertNotNull(connect(clientSSLContext, port));
-         Assert.assertNotNull(serverThread.getErrorMessage());
-      } finally {
-         serverThread.close();
-         serverThread.join(1000);
-      }
-   }
-   ...
-</pre>
-where we create a concurrent `Set` for the revoked certificates, and revoke a client certificate after the server has been started. Before the certificate is revoked, the connection should succeed, and afterwards it should fail. 
-
-Incidently, we find that the SSL session is cached, and so we must either recreate the client `SSLContext` instance, or set a session timeout on the client socket. We set the timeout to its minimum of 1 second, and we sleep for the same so that the client session times out. This forces re-authentication by the server, so that our trust manager is actually invoked and rejects our newly revoked certificate. 
-
-<pre>
-public class ServerThread extends Thread {
-   ...
-   static void handle(SSLSocket socket) throws IOException {
-      logger.info("handle: " + socket.getSession().getPeerPrincipal());
-      try {
-         DataInputStream dis = 
-            new DataInputStream(socket.getInputStream());
-         Assert.assertEquals("clienthello", dis.readUTF());
-         DataOutputStream dos = 
-            new DataOutputStream(socket.getOutputStream());
-         dos.writeUTF("serverhello");
-         logger.info("ok");
-      } finally {
-         socket.getSession().getSessionContext().setSessionTimeout(1);
-         socket.close();
-      }
-   }
-}
-</pre>
-
-
 <h4>Client keystore</h4>
 
-Let's create the private keystore for a test client..
+We create the private keystore for each of our clients.
 <pre>
 $ keytool -keystore client.jks -genkeypair -keyalg rsa -keysize 2048 \
       -validity 365 -alias client -dname "CN=client"
 </pre>
 We print our certificate as PEM text using -exportcert -rfc.
 <pre>
-$ keytool -keystore client.jks -alias client -exportcert -rfc
+$ keytool -keystore client.jks -alias client -exportcert -rfc 
 ----BEGIN CERTIFICATE-----
 MIIDxTCCAq2gAwIBAgIBADANBgkqhkiG9w0BAQsFADCBgzELMAkGA1UEBhMCVVMx
 ...
 </pre>
-We cut and paste the exported PEM text into a file, which we inspect using `openssl.`
+We inspect the certificate using `openssl.`
 <pre>
-$ openssl x509 -text -in client.pem
+$ keytool -keystore client.jks -alias client -exportcert -rfc |
+    openssl x509 -text -in client.pem
+Enter keystore password:
 Certificate:
     Data:
         Version: 3 (0x2)
-        Serial Number: 1380030508 (0x5241982c)
-    Signature Algorithm: sha1WithRSAEncryption
+        Serial Number: 345747950 (0x149bb1ee)
+    Signature Algorithm: sha256WithRSAEncryption
         Issuer: CN=client
         Validity
-            Not Before: Sep 24 13:48:28 2013 GMT
-            Not After : Sep 24 13:48:28 2014 GMT
+            Not Before: Feb 14 11:27:19 2015 GMT
+            Not After : Feb 14 11:27:19 2016 GMT
         Subject: CN=client
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
