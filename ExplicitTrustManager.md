@@ -68,11 +68,11 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
    @Override
    public void checkServerTrusted(X509Certificate[] chain, 
          String authType) throws CertificateException {
-      checkTrusted(chain);
+      throw new CertificateException("Server authentication not supported");
    }
 ```
 
-where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We enable this trust manager for use on both client and server, and delegate to the following method.
+where we return an empty list of accepted issuers, so our trust manager applies to all certificates. We delegate <tt>checkClientTrusted</tt> to the following method.
 
 ```java
    private void checkTrusted(X509Certificate[] chain) 
@@ -98,21 +98,6 @@ where we lookup the trusted certificate with the same common name as the peer's 
 We note that certificates are "revoked" by removing them from the truststore, and restarting our server.
 
 Disclaimer: This trust manager is an untested prototype and should not be used in production without further review ;)
-
-
-<h4>Server vs client</h4>
-
-If we intend to use our trust manager on the server only, we might implement <tt>checkServerTrusted</tt> as follows.
-
-```java
-@Override
-public void checkServerTrusted(X509Certificate[] certs, 
-         String authType) throws CertificateException {
-   throw new CertificateException("Server authentication not supported");
-}
-```
-
-where we reject all server certificates, so that this trust manager is unusable by a client.
 
 
 <h4>Delegate trust manager</h4>
