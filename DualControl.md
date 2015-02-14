@@ -453,7 +453,7 @@ A known "bug" is that more godly sysadmins can socially-engineer other less godl
 
 On a positive note, we can setup "<i>double</i>-two-factor" authentication whereby the client requires a password-protected ssh key for port forwarding, and a password-protected KeyStore for the client-authenticated SSL connection. 
 
-<img align="right" src="http://jroller.com/evanx/resource/Gnome-preferences-desktop-personal-250-crop.png"/>
+<img align="right" src="http://evanx.github.io/images/jroller/Gnome-preferences-desktop-personal-250-crop.png"/>
 
 For both the underlying ssh access, and the SSL connection over that, the custodian needs to <i>have</i> the private key, and <i>know</i> the password that is protecting it, and so arguably both require <a href="http://en.wikipedia.org/wiki/Multi-factor_authentication">multi-factor authentication</a>. 
 
