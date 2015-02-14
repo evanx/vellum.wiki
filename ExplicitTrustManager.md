@@ -13,7 +13,7 @@ Actually we are primarily concerned with client authentication, and we want to a
 
 <h4>Rogue certificates</h4>
 
-Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using the keystore of a trusted certificate, i.e. abusing it as a CA certificate, as follows.
+Self-signed peer certificates in a truststore are effectively root CA certificates. Consequently, a rogue certificate can be issued using a compromised client's keystore, by abusing the client key as a trusted CA key, to exploit the server's trust, as follows.
 
 ```shell
 $ keytool -keystore keystore.jks -alias mykey -gencert -validity 365 \
