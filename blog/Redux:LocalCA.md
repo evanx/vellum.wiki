@@ -166,7 +166,7 @@ Certificate:
                 Public-Key: (2048 bit)
 ...
 </pre>
-We might import the client's self-signed certificate into our server truststore.
+We import the client's self-signed certificate into our server truststore.
 <pre>
 $ keytool -keystore server.trust.jks -alias client -importcert \
       -file client.pem
@@ -264,18 +264,10 @@ You can browse the code for this exercise on <a href="https://github.com/evanx/v
 
 <h4>Further reading</h4>
 
-This is part of [The Final Quadrilogy](FinalQuadrilogy) on Java crypto. 
+This is part of <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java crypto. 
 
-In [Client Authentication](ClientAuthentication), we introduce a trust manager to automate certificate enrollment, where new clients' certificates are automatically imported into an SQL truststore when they connect for the first time.
-
-In [Explicit Trust Manager](ExplicitTrustManager), we present a custom X509TrustManager that only trusts client certificates that are explicitly imported into our truststore, for a secure "private network" of clients connecting to a "private" Java server.
-
-In [Dual Control](DualControl), we present our <a href="https://github.com/evanx/dualcontrol">dualcontrol</a> package for satisfying the PCI DSS requirements for "dual control" and "split knowledge" with respect to protecting data-encrypting keys.
-
-Also see the previous series, [The Enigma Posts](EnigmaPosts).
-
-Also relating to Java crypto, see my blog articles: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
+Also see the previous series, the <a href="https://github.com/evanx/vellum/wik/EnigmaPosts">Enigma Posts</a>.
 
 See more articles on my <a href="https://github.com/evanx/vellum/wiki">wiki</a>.
 
-<a href="https://twitter.com/evanxsummers" class="twitter-follow-button" data-show-count="false">@evanxsummers</a>
+<a href="https://twitter.com/evanxsummers">@evanxsummers</a>
