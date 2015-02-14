@@ -115,6 +115,36 @@ public void checkServerTrusted(X509Certificate[] certs,
 where we reject all server certificates, so that this trust manager is unusable by a client.
 
 
+<h4>Delegate trust manager</h4>
+
+Additionally we might choose to delegate to the default trust manager, which we find as follows.
+
+```java
+    public static X509TrustManager findX509TrustManager(KeyStore trustStore)
+            throws GeneralSecurityException {
+        TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("SunX509");
+        trustManagerFactory.init(trustStore);
+        if (trustManagerFactory.getTrustManagers().length != 1) {
+            throw new GeneralSecurityException("Multiple default trust managers");
+        }
+        if (trustManagerFactory.getTrustManagers()[0] instanceof X509TrustManager) {
+            return (X509TrustManager) trustManagerFactory.getTrustManagers()[0];
+        }
+        throw new GeneralSecurityException("Default X509TrustManager not found");
+    }
+```
+
+In this case, our `checkClientTrusted()` method also delegates to the default trust manager as follows. 
+
+```java
+   @Override
+   public void checkClientTrusted(X509Certificate[] chain, 
+         String authType) throws CertificateException {
+      checkTrusted(chain);
+      delegate.checkClientTrusted(chain, authType);
+   }
+```
+
 <h4>Common name</h4>
 
 Incidently, we extract the common name as follows.
