@@ -20,21 +20,10 @@ Note that since the keystore must contain the certificate chain of the key certi
 
 Naturally, self-signed certificate (i.e. a root certificate, e.g. a CA certificate) is its own signing (or "issuing" certificate). Therefore its "Issuer" and it's "Subject" are the same. 
 For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate.
-<pre>
-$ openssl x509 -text -in godaddy-root.pem 
-Certificate:
-    Data:
-        Version: 3 (0x2)
-        Serial Number: 0 (0x0)
-    Signature Algorithm: sha256WithRSAEncryption
-        <b>Issuer: ... OU=Go Daddy Root Certificate Authority</b>
-        Validity
-            Not Before: Sep  1 00:00:00 2009 GMT
-            Not After : Dec 31 23:59:59 2037 GMT
-        <b>Subject: ... OU=Go Daddy Root Certificate Authority</b>
-        Subject Public Key Info:
-            Public Key Algorithm: rsaEncryption
-                Public-Key: (2048 bit)
+$ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
+    openssl x509 -text | grep 'Issuer:\|Subject:'
+        Issuer: C=US, O=The Go Daddy Group, Inc., OU=Go Daddy Class 2 Certification Authority
+        Subject: C=US, O=The Go Daddy Group, Inc., OU=Go Daddy Class 2 Certification Authority
 </pre>
 
 <h4>Local CA key</h4>
