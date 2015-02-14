@@ -2,7 +2,10 @@
 <h4>Preamble</h4>
 
 In my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">blog</a>, I announced 
-the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering keytool, KeyStore, `X509TrustManager,` and featuring "dual control" for PCI DSS compliance.
+the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering keytool, KeyStore, `X509TrustManager,` and 
+featuring <a href="https://github.com/evanx/dualcontrol">Dual Control</a>for PCI DSS compliance.
+
+This article is a precis of <a href=""></a>, which is a deep introduction to <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public key infrastructure</a>, from a Java perspective.
 
 <h4>Overview</h4>
 
