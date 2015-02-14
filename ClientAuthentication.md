@@ -2,7 +2,7 @@ Labels: Java, SSL, TrustManager
 
 <h4>Problem overview</h4>
 
-<img align="right" style="margin-left: 4px" src="http://jroller.com/evanx/resource/wooden-shield200.png" />
+<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/wooden-shield200.png" />
 
 Consider that our application manages client devices connecting via client-authenticated SSL sockets, where we want to automate certificate management for operational convenience.
 
