@@ -2,106 +2,40 @@ Labels: Java, SSL, keytool, KeyStore, TrustManager
 
 <h4>Overview</h4>
 
-Say we have a customer which intends to deploy hundreds of devices that connect to our private Java server to perform online transactions. We propose client-authenticated SSL sockets. The next question is, should we buy CA-signed certificates for each device, or use self-signed certificates?
 
-<img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
-
-CA-signed certificates are typically used for server authentication. Certainly we'll buy a CA certificate for our production server. However, we are primarily concerned with client authentication. Moreover, we want to automate the deployment and enrollment of new devices.
-
-Naturally each client generates a private key. We could import each client's self-signed certificate into our server "truststore." But as an experiment, let's setup our own CA, and sign the client certificates with our local CA key. 
+CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. For this purpose, we setup our own CA, and sign the client certificates with our local CA key. 
 
 In the course of this exercise, we'll learn about `keytool` and Java SSL. We'll examine the security implications, and propose measures to mitigate risks. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
 
-
-<h4>SSLContext</h4>
-
-An `SSLServerSocket` is created using an `SSLContext`, which we create with a keystore and a truststore, as follows.
-
-```java
-public class LocalCaTest {
-   ...
-   static void accept(KeyStore keyStore, char[] keyPassword, 
-         KeyStore trustStore, int port) 
-         throws GeneralSecurityException, IOException {
-      SSLContext sslContext = 
-         SSLContexts.create(keyStore, keyPassword, trustStore);
-      SSLServerSocket serverSocket = (SSLServerSocket) sslContext.
-         getServerSocketFactory().createServerSocket(port);
-      try {
-         serverSocket.setNeedClientAuth(true);
-         handle(serverSocket.accept());
-      } finally {
-         serverSocket.close();
-      }
-   }    
-}
-```
-where we create an SSL context for our server socket, and accept a client connection. We'll present our `SSLContexts` utility further below.
-
 <h4>Keystore vs truststore</h4>
 
-For the purpose of SSL, the keystore must contain an asymmetric private key, which is paired with its public key certificate. Moreover, the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). In fact, we'll see that keytool enforces this.
+For the purpose of SSL, the "keystore" must contain a private key, which has a public key certificate. Actually the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition), which is enforced by `keytool.`
  
-The truststore contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
+The "truststore" contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
-Note that since the keystore must contain the certificate chain of the key certificate, and the truststore needn't include the certificate chains of trusted certificates, they differ critically in this respect, and so the keystore should not be misused as the truststore.
+Note that since the keystore must contain the certificate chain of the key certificate, whereas the truststore must not contain the signing certificate chain of included trusted certificates, they differ critically in this respect. 
 
 
 <h4>Root CA certificate</h4>
 
+Naturally, self-signed certificate (i.e. a root certificate, e.g. a CA certificate) is its own signing (or "issuing" certificate). Therefore its "Issuer" and it's "Subject" are the same. 
 For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate.
-```shell
+<pre>
 $ openssl x509 -text -in godaddy-root.pem 
 Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number: 0 (0x0)
     Signature Algorithm: sha256WithRSAEncryption
-        Issuer: ... OU=Go Daddy Root Certificate Authority
+        <b>Issuer: ... OU=Go Daddy Root Certificate Authority</b>
         Validity
             Not Before: Sep  1 00:00:00 2009 GMT
             Not After : Dec 31 23:59:59 2037 GMT
-        Subject: ... OU=Go Daddy Root Certificate Authority
+        <b>Subject: ... OU=Go Daddy Root Certificate Authority</b>
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 Public-Key: (2048 bit)
-```
-We observe that the following "Basic Constraints" and "Key Usage" extensions are set.
-```java
-        X509v3 extensions:
-            X509v3 Basic Constraints: critical
-                CA:TRUE
-            X509v3 Key Usage: critical
-                Certificate Sign, CRL Sign
-```
-where this is indicated as a CA certificate by the "Basic Constraints." It will therefore likely be used for signing certificates, revocation lists, code, or email. 
-
-The "Key Usage" restriction of the above certificate indicates that it can be used to sign certificates, and certificate revocation lists. These usage limitations are considered when validating a certificate chain i.e. during an SSL handshake.
-
-Alternatively we import the certificate into a keystore, and the print certificate using keytool.
-```java
-$ keytool -keystore godaddy.jks -alias godaddy-root -list -v
-...
-Extensions: 
-
-#1: ObjectId: 2.5.29.19 Criticality=true
-BasicConstraints:[
-  CA:true
-  PathLen:2147483647
-]
-
-#2: ObjectId: 2.5.29.15 Criticality=true
-KeyUsage [
-  Key_CertSign
-  Crl_Sign
-]
-```
-where the path length of certificate chains that can be validated is set to the maximum for a signed integer. 
-
-Note that certificates are stored in <a href="http://en.wikipedia.org/wiki/Distinguished_Encoding_Rules#DER_encoding">DER</a> format, i.e. using "Distinguished Encoding Rules" where a field can have "Object ID" e.g. we see above that "2.5.29.19" is the Object ID for "Basic Constraints."
-
-Note that the "criticality" indicates if the extension can be ignored e.g. if not yet supported, when validating the certificate. That is, it enables backwards compatibility when new extensions are added.
-
+</pre>
 
 <h4>Local CA key</h4>
 
