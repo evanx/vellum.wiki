@@ -22,9 +22,10 @@ Naturally, self-signed certificate (i.e. a root certificate, e.g. a CA certifica
 For example, let's inspect a <a href="https://certs.godaddy.com/anonymous/repository.pki">GoDaddy</a> root certificate.
 <pre>
 $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
-    openssl x509 -text | grep 'Issuer:\|Subject:'
-
+    openssl x509 -text
+...
         Issuer: ... OU=Go Daddy Class 2 Certification Authority
+...
         Subject: ... OU=Go Daddy Class 2 Certification Authority
 </pre>
 
