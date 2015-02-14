@@ -1,7 +1,7 @@
 
 Say we intend to deploy hundreds of devices that connect to our private Java server to perform online transactions. So we want client-authenticated SSL sockets. The question is, should we buy CA-signed certificates, or use self-signed certificates?
 
-<img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-keys-250.png" />
+<img align="left" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 <h4>Server</h4>
 
@@ -167,7 +167,7 @@ CA-signed certificates are typically used for the authentication of public serve
 
 We note that a self-signed client certificate in our server truststore is effectively a CA certificate. Therefore a compromised client keystore can be abused to sign rogue certificates. These are likewise trusted, by virtue of being issued by a trusted certificate. So we implement a custom trust manager that trusts only certificates that are explicitly imported into our truststore, irrespective of their certificate chain.
 
-<img align="left" src="http://jroller.com/evanx/resource/Gnome-application-certificate-250-crop.png">
+<img align="left" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 We note that a compromised client keystore can itself be used to spoof that client. Such an attack can be detected by analyzing logs for simultaneous connections, ostensibly from the same client, but from an alternate IP address. We note that rogue certificates can spoof any chosen certificate name, and so present a higher risk.
 
