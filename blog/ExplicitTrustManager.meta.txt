@@ -1,0 +1,1 @@
+In order to cater for hundreds of devices connecting to our private Java server for secure communications, we use client-authenticated SSL sockets using self-signed certificates. We introduce a custom trust manager to make self-signed certificates a bit safer. 
