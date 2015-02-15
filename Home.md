@@ -18,7 +18,7 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 
 [Client Authentication](ClientAuthentication) (November 2013) - SQL-based dynamic truststore
 
-### Coming soon:"The Nodal Hexology" (Node crypto)
+### Coming soon: "A Nodal Hexology" (Node crypto)
 
 See <a href="https://github.com/evanx/keyserver">github.com/evanx/keyserver</a>, where our Java <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a> package is re-implemented in Node.js.
 
