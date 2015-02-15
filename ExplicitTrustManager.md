@@ -68,7 +68,8 @@ We implement the methods required for an <tt>X509TrustManager</tt>.
    @Override
    public void checkServerTrusted(X509Certificate[] chain, 
          String authType) throws CertificateException {
-      throw new CertificateException("Server authentication not supported");
+      throw new CertificateException(
+         "Server authentication not supported");
    }
 ```
 
