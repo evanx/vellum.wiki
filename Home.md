@@ -6,7 +6,7 @@
 
 [Redis Intro](wiki/redis_intro) (December 2014) - overview of Redis
 
-### Featured: "The final quadrilogy" (Java crypto)
+### Featured: "The Final Quadrilogy" (Java crypto)
 
 As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-and-split-knowlege-pci-compliance">blog article</a> (February 2015).
 
@@ -17,6 +17,8 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 [Explicit Trust Manager](ExplicitTrustManager) (December 2013) - custom trust manager for a "private" server
 
 [Client Authentication](ClientAuthentication) (November 2013) - SQL-based dynamic truststore
+
+Also see <a href="https://github.com/evanx/keyserver">github.com/evanx/keyserver</a>, where our Java <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a> package is re-implemented in Node.
 
 ### Popular (Java crypto)
 
