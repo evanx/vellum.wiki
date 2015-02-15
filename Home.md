@@ -26,9 +26,9 @@ See <a href="https://github.com/evanx/keyserver">github.com/evanx/keyserver</a>,
 
 These were published on my [java.net blog](https://www.java.net/blogs/evanx), with a relatively high number of reads e.g. 10k.
 
-[Password Salt](PasswordSalt) (January 2013) [(blog)](https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt) - storing user passwords
+[Password Salt](PasswordSalt) [(blog)](https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt) (January 2013) - storing user passwords
 
-[Google Authenticator](GoogleAuthenticator) (November 2012) [(blog)](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled) - multi-factor authentication for your website
+[Google Authenticator](GoogleAuthenticator) [(blog)](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled) (November 2012) - multi-factor authentication for your website
 
 ### Series 
 
