@@ -28,7 +28,7 @@ These were published on my [java.net blog](https://www.java.net/blogs/evanx), wi
 
 [Password Salt](PasswordSalt) ([blog](https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt), [wiki](PasswordSalt)) (January 2013) - storing user passwords
 
-[Google Authenticator](GoogleAuthenticator) ([blog](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled, [wiki](GoogleAuthenticator)) (November 2012) - multi-factor authentication for your website
+[Google Authenticator](GoogleAuthenticator) ([blog](https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled), [wiki](GoogleAuthenticator)) (November 2012) - multi-factor authentication for your website
 
 ### Series 
 
