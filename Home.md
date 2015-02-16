@@ -34,7 +34,7 @@ These were published on my [java.net blog](https://www.java.net/blogs/evanx), wi
 
 The following series are published on my [java.net blog](https://www.java.net/blogs/evanx) and but drafted and collated here.
 
-[The Final Quadrilogy](FinalQuadrilogy) - Dual Control, Local CA, custom trust managers
+[Final Quadrilogy](FinalQuadrilogy) - Dual Control, Local CA, custom trust managers
 
 [Enigma Posts](wiki/EnigmaPosts) - A trilogy in a few parts, on Java crypto.
 
