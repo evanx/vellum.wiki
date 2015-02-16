@@ -340,7 +340,7 @@ While SHA-2 is recommended these days for general hashing, we should use computa
 
 In the prequel, we presented an implementation using <tt>PBKDF2WithHmacSHA1</tt>, with a high number of iterations. 
 
-<img align="left" style="margin-left: 4px" src="http://jroller.com/evanx/resource/gnome-shield-250.png" />
+<img align="left" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-shield-250.png" />
 
 Since the hashing operation should take as long as we are willing to make the user wait, the algorithm parameters must be tweaked according to our host's CPU.
 

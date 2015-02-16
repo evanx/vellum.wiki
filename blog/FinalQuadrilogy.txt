@@ -3,7 +3,7 @@ In 2013,  I was a Linux sysadmin, PostreSQL DBA, and erstwhile Java developer fo
 <p>   
 <a style='text-decoration: none;' href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">
 <div style="border-bottom: solid 1px; background-color: #ccff00;">
-<img src="http://upload.wikimedia.org/wikipedia/commons/5/55/Gnome-security-medium.svg" border="0" align="left" hspace="0"/><span style="font-style: normal; font-weight: bold; font-size: 12pt;">&nbsp;"The Final Quadrilogy" series</span>
+<img src="http://upload.wikimedia.org/wikipedia/commons/5/55/Gnome-security-medium.svg" border="0" align="left" hspace="0"/><span style="font-style: normal; font-weight: bold; font-size: 12pt;">&nbsp;"The Final Quadrilogy" series:</span><span style="font-style: italic; font-weight: normal; font-size: 11pt;">&nbsp;Featuring Dual Control encryption, SSL, keytool, Trust Managers etc</span>
 </div>
 </a>
 "Dual Control" requires that your sysadmin cannot access the keys used to encrypt credit card numbers. Because otherwise the sysadmin could "go rogue" and decrypt all the credit card numbers into plain text for nefarious purposes. I guess it must have happened a few times, hence the requirement.
@@ -44,7 +44,10 @@ Consequently I guess my love affair with Java has ended after 15 great years. I'
 
 The industry of one's employment naturally influences one's technology choices. I took employment in the digital news publishing industry, and it changed me. In support of Angular apps, Node offers language homogeneity, JSON nativity and even isomorphism. On top of that, by using Redis as an in-memory database wherever possible, we can improve performance to please our consumers..
 
+<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-shield-250.png" />
+
 For me. there's probably no more Java, no more Tomcat, and maybe even no more SQL. On the upside, I feel positively rejuvenated. I've decided to switch to TypeScript for our next Angular project, and I'm looking forward to AtScript and Angular2 in future, not to mention trying out React. 
+
 
 <h2>Witherto this blog</h2>
 

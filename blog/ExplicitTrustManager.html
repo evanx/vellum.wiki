@@ -1,11 +1,19 @@
-
 We consider client devices (e.g. Android) connecting to a Java server for secure networking. Say we have stringent authentication requirements, and so decide to use client-authenticated SSL sockets, using self-signed client certificates.
 
 <!--break-->
 
-<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
-Preamble: In a previous <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">blog entry</a>, I announced the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering keytool, KeyStore, and X509TrustManager. This article is a shortened version of the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">ExplicitTrustManager</a> part of that quadrilogy.
+<p>   
+<a style='{text-decoration: none;} :visited{color: black;}' href="https://github.com/evanx/vellum/wiki">
+<div style="border-bottom: solid 1px; background-color: #ccff00;">
+<img src="http://upload.wikimedia.org/wikipedia/commons/5/55/Gnome-security-medium.svg" border="0" align="left" hspace="0"/><span style="font-style: normal; font-weight: bold; font-size: 12pt;">&nbsp;Explicit Trust Manager:</span><span style="font-style: italic; font-weight: normal; font-size: 11pt;">&nbsp;Safer self-signed client certificates for private servers. Part of "The Final Quadrilogy."</span>
+</div>
+</a>
+</p>
+
+Preamble: In a previous <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">blog entry</a>, I announced the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering keytool, KeyStore, and X509TrustManager. This article is a shortened version of the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> part of that quadrilogy.
+
+<img align="left" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 <h4>Server</h4>
 
