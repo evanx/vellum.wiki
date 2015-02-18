@@ -20,7 +20,7 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 
 ### Coming soon: "A Nodal Hexology" (Node crypto)
 
-See <a href="https://github.com/evanx/keyserver">github.com/evanx/keyserver</a>, where our Java <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a> package is re-implemented in Node.js.
+See <a href="https://github.com/evanx/cryptoserver">github.com/evanx/cryptoserver</a>, where our Java <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a> package is re-implemented in Node.js.
 
 ### Popular (Java crypto)
 
