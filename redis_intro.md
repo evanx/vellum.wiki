@@ -24,7 +24,7 @@ Besides snapshots, Redis has an "append-only log" which is configurable to sync 
 
 Actually Redis has some use-cases other than as a database:
 
-* memory cache in place of memcached: Redis supports expiry times on keys for this purpose.
+* memory cache ala memcached: Redis supports expiry times on keys for this purpose.
 
 * message queue: Redis' list data type can be used as a queue, since it offers blocking pop operations. Redis also supports pubsub i.e. for asynchronous decoupled message passing.
 
