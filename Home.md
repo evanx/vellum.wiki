@@ -1,7 +1,7 @@
 
 ### Presentation
 
-Node microservices for IOLmobile.co.za: [Google doc](https://docs.google.com/presentation/d/1VsqqzADsK53HuHaoiPTTFESGBsz_YtbpXf4fD-Xhp9g) (Feb 2015, [NodeCPT](http://www.meetup.com/nodecpt/events/219127989))
+Node microservices for IOLmobile.co.za: [Google doc](https://docs.google.com/presentation/d/1VsqqzADsK53HuHaoiPTTFESGBsz_YtbpXf4fD-Xhp9g) (Feb 2015, [NodeCPT](http://meetup.com/nodecpt/events/219127989))
 
 ### Latest articles
 
