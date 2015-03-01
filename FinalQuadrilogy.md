@@ -10,6 +10,6 @@ As lately announced via my <a href="https://weblogs.java.net/blog/evanx/archive/
 
 [Client Authentication](ClientAuthentication) (November 2013) - SQL-based dynamic truststore
 
-See <a href="https://github.com/evanx/cryptoserver">github.com/evanx/cryptoserver</a>, where our Java <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a> package is re-implemented in Node.js.
+Regarding dual control crypto for PCI DSS compliance, also see <a href="https://github.com/evanx/cryptoserver">github.com/evanx/cryptoserver</a>, where our Java <a href="https://github.com/evanx/dualcontrol">github.com/evanx/dualcontrol</a> package is re-implemented in Node.js.
 
 More reading: <a href="https://github.com/evanx/vellum/wiki">https://github.com/evanx/vellum/wiki</a>
