@@ -10,7 +10,7 @@ This article is a shortened version of <a href="https://github.com/evanx/vellum/
 
 CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. For this purpose, we setup our own CA, and sign the client certificates with our local CA key. 
 
-<img align="left" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
+<img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 In the course of this exercise, we'll learn about keytool and Java SSL. We'll examine the security implications, and propose measures to mitigate risks. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
 
@@ -244,7 +244,7 @@ Public CA certificates are typically used for public server authentication. Howe
 
 As an experiment, we sign client certificates using a local CA root certificate. In this case, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revocation list.
 
-<img align="right" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
+<img align="left" style="margin-right:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 We discuss the risk of rogue certificates issued by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. 
 
