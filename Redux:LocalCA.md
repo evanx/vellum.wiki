@@ -1,13 +1,4 @@
 
-
-<p>   
-<a style='{text-decoration: none;} :visited {color: black;}' href="https://github.com/evanx/vellum/wiki">
-<div style="border-bottom: solid 1px; background-color: #ccff00;">
-<img src="http://upload.wikimedia.org/wikipedia/commons/5/55/Gnome-security-medium.svg" border="0" align="left" hspace="0"/><span style="font-style: normal; font-weight: bold; font-size: 12pt;">&nbsp;Local CA:</span><span style="font-style: italic; font-weight: normal; font-size: 11pt;">&nbsp;. Part of "The Final Quadrilogy."</span>
-</div>
-</a>
-</p>
-
 In a recent blog <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">entry</a>, I publicized the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering the basics, and advanced understanding and usage of keytool, KeyStore, and X509TrustManager. 
 
 Besides treatment <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public key infrastructure</a>, from a Java perspective, this series features a minimal Java implementation of <a href="https://github.com/evanx/dualcontrol">Dual Control</a> to satisfy <a href="http://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard">PCI DSS compliance.</a>
