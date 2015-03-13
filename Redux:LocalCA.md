@@ -1,8 +1,14 @@
 
-<h4>Preamble</h4>
 
-In my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">blog</a>, I announced 
-the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering the basics, and advanced understanding and usage of keytool, KeyStore, and X509TrustManager. 
+<p>   
+<a style='{text-decoration: none;} :visited {color: black;}' href="https://github.com/evanx/vellum/wiki">
+<div style="border-bottom: solid 1px; background-color: #ccff00;">
+<img src="http://upload.wikimedia.org/wikipedia/commons/5/55/Gnome-security-medium.svg" border="0" align="left" hspace="0"/><span style="font-style: normal; font-weight: bold; font-size: 12pt;">&nbsp;Local CA:</span><span style="font-style: italic; font-weight: normal; font-size: 11pt;">&nbsp;. Part of "The Final Quadrilogy."</span>
+</div>
+</a>
+</p>
+
+In a recent blog <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">entry</a>, I publicized the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering the basics, and advanced understanding and usage of keytool, KeyStore, and X509TrustManager. 
 
 Besides treatment <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public key infrastructure</a>, from a Java perspective, this series features a minimal Java implementation of <a href="https://github.com/evanx/dualcontrol">Dual Control</a> to satisfy <a href="http://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard">PCI DSS compliance.</a>
 
@@ -12,6 +18,8 @@ This article is a shortened version of <a href="https://github.com/evanx/vellum/
 <h4>Overview</h4>
 
 CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. For this purpose, we setup our own CA, and sign the client certificates with our local CA key. 
+
+<img align="left" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 In the course of this exercise, we'll learn about keytool and Java SSL. We'll examine the security implications, and propose measures to mitigate risks. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
 
@@ -23,7 +31,6 @@ For the purpose of SSL, the "keystore" must contain a private key, which has a p
 The "truststore" contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
 Note that since the keystore must contain the certificate chain of the key certificate, whereas the truststore must not contain the signing certificate chain of included trusted certificates, they differ critically in this respect. 
-
 
 <h4>Root CA certificate</h4>
 
@@ -252,7 +259,7 @@ We discuss the risk of rogue certificates issued by our CA, and argue that expli
 
 Our clients should trust only our server, and not any server certificate issued by some public CA. Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
 
-If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that eventuality, and also the burden of signing client certificates, we prefer self-signed client certificates.
+If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that burden, one might prefer self-signed client certificates.
 
 However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we implement an "explicit" trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
 
