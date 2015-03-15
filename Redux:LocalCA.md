@@ -1,20 +1,21 @@
 
 
-
 In a recent blog <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">entry</a>, I publicized my <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL.
 
-This article is a shortened version of <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, which is a deeper dive into <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public Key Infrastructure</a>.
+This article is a much shortened version of the <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a> article in that series.
 
 
 <h4>Overview</h4>
 
-CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. via client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. For this purpose, let's setup our a private CA to sign certificates with our local CA key. 
+CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. via client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. 
+
+But let's setup a provate CA to sign our server certificate with our own CA key, which our clients trust.
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 <h4>Keystore vs truststore</h4>
 
-For the purpose of SSL, the "keystore" must contain a private key, which has a public key certificate. Actually the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). This is enforced by keytool.
+For the purpose of SSL, the "keystore" must contain a private key, which has a public key certificate. Actually the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition).
  
 The "truststore" contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
@@ -31,7 +32,7 @@ $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt |
 
 <h4>Local CA key</h4>
 
-While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
+While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised. In this case, we would transfer the "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
 
 
 <h4>Server certificate signing</h4>
@@ -87,18 +88,7 @@ Owner: CN=ca
 Issuer: CN=ca
 </pre>
 
-The first certificate of the chain is our key certificate, and the last certificate is the root CA certificate. By definition the "root" certificate of a chain is self-signed. Additionally, we might have an "intermediate" CA certificate that issues the key certificate.
-
-
-<h4>Server truststore</h4>
-
-Our server truststore should contain the CA certificate which signs our client certficates.
-<pre>
-$ keytool -keystore server.trust.jks -alias ca -importcert -noprompt \
-      -file ca.pem
-</pre>
-
-Note that by definition, any remote peer certificate whose chain contains a certificate in the truststore, is trusted. Therefore since each client certificate chain contains this trusted certificate (as it root certificate), it will be trusted. In fact, any certificate issued by our CA is trusted, according to this truststore.
+The first certificate of the chain is our key certificate, and the last certificate is the root CA certificate. By definition the "root" certificate of a chain is self-signed.
 
 
 <h4>openssl</h4>
@@ -117,37 +107,9 @@ Certificate chain
 This demonstrates why the keystore requires a certificate chain, i.e. to send to the peer for validation. The peer validates the chain, and checks it against our trusted certificates. It stops checking as soon as it encounters a certificate in the chain that it trusts. Therefore the chain for a trusted certificate need not be stored in the truststore, and actually must not be, otherwise we trust <i>any</i> certificate issued by that trusted certificate's root, irrespective of the trusted certificate itself. For example, if our clients must trust only our server, whose certificate happens to be issued by GoDaddy, we certainly don't want those private clients to trust any server with a certificate issued by GoDaddy.
 
 
-<h4>Server-specific CA certificate</h4>
-
-While it is possible to sign client certificates with the server key as its own CA, this key resides in the DMZ, which is our least secure zone. If compromised, the key can be used to issue rogue certificates. Therefore we choose not to store CA keys in our DMZ.
-
-
-<h4>Intermediate CA certificate</h4>
-
-We must keep our root CA key offline where it cannot possibly be compromised. In this case, we generate an intermediate CA key, where its CSR and certificate reply is transferred via removable USB media between our online intermediate CA server, and our offline root CA server. 
-
-Although the intermediate CA key is then used for certificate signing, our client truststores contain only the root CA certificate.
-
-<pre>
-$ openssl s_client -connect localhost:4444
-...
-Certificate chain
- 0 s:/CN=server.com
-   i:/CN=ca-intermediate
- 1 s:/CN=ca-intermediate
-   i:/CN=ca
- 2 s:/CN=ca
-   i:/CN=ca
-</pre>
- 
-In the event that an intermediate keystore is compromised, then it's certificate should be revoked, e.g. where our root CA certificate includes a URL for its certificate revocation list. In this case, our clients can reject servers signed with that compromised intermediate certificate.
-
-Clearly we would have to generate a new intermediate CA key, and re-sign all our certificates. To avoid re-signing client keys, one might prefer self-signed client certificates.
-
-
 <h4>Client keystore</h4>
 
-We create the private keystore for each of our clients.
+We create the private keystore on each of our clients.
 <pre>
 $ keytool -keystore client.jks -genkeypair -keyalg rsa -keysize 2048 \
       -validity 365 -alias client -dname "CN=client"
@@ -179,7 +141,7 @@ Certificate:
                 Public-Key: (2048 bit)
 ...
 </pre>
-We import the client's self-signed certificate into our server truststore.
+We import each client's self-signed certificate into our server truststore.
 <pre>
 $ keytool -keystore server.trust.jks -alias client -importcert \
       -file client.pem
@@ -205,7 +167,7 @@ Interestingly, we sign our client certificates to avoid having such a truststore
 
 <h4>Self-signed client certificates</h4>
 
-If our local CA key is compromised by a breach, or abused by an administrator, rogue certificates can might be created. So we prefer self-signed client certificates which are explicitly imported into our server truststore where they can be reviewed. 
+We prefer self-signed client certificates which are explicitly imported into our server truststore, where they can be reviewed. In this case, they are "revoked" by removing them from the truststore.
 
 However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager,</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
 
