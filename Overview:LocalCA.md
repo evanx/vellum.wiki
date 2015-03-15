@@ -25,9 +25,9 @@ Note that since the keystore must contain the certificate chain of the key certi
 
 <h4>Client certificate management</h4>
 
-Clearly a certificate with a duplicate common name impersonates the original certificate with that name. So when issuing a client certificate, we must take care to ensure the uniqueness of its "Common Name," and should add the certificate (or at least its unique identifier) to a registry of some sort. 
+A certificate with a duplicate common name impersonates the original certificate. So when issuing a client certificate, we must add the certificate (or at least its unique identifier) to a registry of some sort. 
 
-In order to review access, we clearly require a perfect record of all issued certificates. If a certificate is signed but not recorded, or its record is deleted, our server is forever vulnerable to that rogue certificate. 
+In order to review active credentials, we require a perfect record of all issued certificates. If a certificate is signed but not recorded, or its record is deleted, our server is forever vulnerable to that rogue certificate. 
 
 We could record our signed certificates into a keystore file as follows.
 <pre>
