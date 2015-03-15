@@ -49,7 +49,7 @@ Alternatively we might use a client certificate authentication server, e.g. see 
 
 We prefer self-signed client certificates which are explicitly imported into our server truststore, where they can be reviewed. In this case, they are "revoked" by removing them from the truststore.
 
-However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager,</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
+However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
 
 If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, we must detect when our server has been compromised, and then generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden.
 
