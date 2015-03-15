@@ -42,7 +42,7 @@ We could similarly record revoked client certificates. However for private netwo
 
 If the number of clients is large, then probably we need to automate enrollment, which is addressed in the companion article <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> in this series, which proposes a dynamic SQL truststore for client certificates.
 
-Alternatively we might use a client certificate authentication server, e.g. see my experimental Node <a href="https://github.com/evanx/authserver">github.com/evanx/authserver</a> using Redis storage for high performance.
+Alternatively we might use a client certificate authentication server, e.g. see my experimental Node <a href="https://github.com/evanx/certserver">github.com/evanx/certserver</a> using Redis storage for high performance.
 
 
 <h4>Self-signed client certificates</h4>
