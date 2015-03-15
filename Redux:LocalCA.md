@@ -7,37 +7,44 @@ This article is a much shortened version of the <a href="https://github.com/evan
 
 <h4>Overview</h4>
 
-CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. via client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. 
+CA-signed certificates are used for public server authentication. In this article, we consider a private network of devices connecting to our servers i.e. via client-authenticated SSL, where devices have client certificates which we explicitly trust, and none other.
 
-But let's setup a provate CA to sign our server certificate with our own CA key, which our clients trust.
+Let's setup a private CA to sign certificates with our own CA key. We will sign our server certificates, and discuss signing client certificates as well.
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 
 <h4>Keystore vs truststore</h4>
 
-For the purpose of SSL, the "keystore" must contain a private key, which has a public key certificate. Actually the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition).
+A "keystore" contains a private key, which has a public key certificate. Additionally the keystore must contain the certificate chain of that key certificate, through to its root certificate, which is self-signed by definition.
  
-The "truststore" contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
+A "truststore" contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
-Note that since the keystore must contain the certificate chain of the key certificate, whereas the truststore must not contain the signing certificate chain of included trusted certificates, they differ critically in this respect. 
+Note that since the keystore must contain the certificate chain of the key certificate, whereas the truststore must not contain the certificate chain of included trusted certificates, they differ critically in this respect. 
 
 
 <h4>Client certificate management</h4>
 
-Clearly a certificate with a duplicate common name impersonates the original certificate with that name. So when issuing a client certificate, we must take care to ensure the uniqueness of its common name, and should add the certificate (or at least its unique identifier) to a registry of some sort. 
+Clearly a certificate with a duplicate common name impersonates the original certificate with that name. So when issuing a client certificate, we must take care to ensure the uniqueness of its "Common Name," and should add the certificate (or at least its unique identifier) to a registry of some sort. 
 
 In order to review access, we clearly require a perfect record of all issued certificates. If a certificate is signed but not recorded, or its record is deleted, our server is forever vulnerable to that rogue certificate. 
 
-We might record our signed certificates into a keystore file as follows.
+We could record our signed certificates into a keystore file as follows.
 <pre>
 $ keytool -keystore server.issued.jks -importcert -alias client \
       -file client.pem 
+
 Certificate was added to keystore
 </pre>
 where this is not a truststore per se, but just a database of issued certificates. 
 
-Interestingly, we sign our client certificates to avoid having such a truststore containing all our client certificates, but nevertheless end up with one, which is telling.
+Interestingly, we consider signing our client certificates to avoid having such a truststore containing all our clients' self-signed certificates, but nevertheless end up with one, which is telling.
+
+We could similarly record revoked client certificates. However for private networks where the number of certificates is relatively small, it is simpler and more secure to trust clients explicitly, rather than implicitly trusting all client certificates signed by our CA, and then having to manage revocation lists.
+
+If the number of clients is large, then probably we need to automate enrollment, which is addressed in the companion article <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> in this series, which proposes a dynamic SQL truststore for client certificates.
+
+Alternatively we might use a client certificate authentication server, e.g. my <a href="https://github.com/evanx/authserver">github.com/evanx/authserver</a> ;)
 
 
 <h4>Self-signed client certificates</h4>
@@ -46,7 +53,7 @@ We prefer self-signed client certificates which are explicitly imported into our
 
 However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager,</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
 
-If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, hopefully we know when our server has been compromised. In this event, we should generate a new server key, and update each client's truststore appropriately, which might be quite a burden.
+If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, we must detect when our server has been compromised, and then generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden.
 
 So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust its root CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we can generate a new server key, sign it using our offline CA key, and our clients are unaffected.
 
