@@ -1,23 +1,20 @@
 
-In a recent blog <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">entry</a>, I publicized the <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL, covering the basics, and advanced understanding and usage of keytool, KeyStore, and X509TrustManager. 
 
-Besides treatment <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public key infrastructure</a>, from a Java perspective, this series features a minimal Java implementation of <a href="https://github.com/evanx/dualcontrol">Dual Control</a> to satisfy <a href="http://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard">PCI DSS compliance.</a>
 
-This article is a shortened version of <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, which is a deeper dive into <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public Key Infrastructure</a>, from a Java perspective.
+In a recent blog <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">entry</a>, I publicized my <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL.
+
+This article is a shortened version of <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a>, which is a deeper dive into <a href="http://en.wikipedia.org/wiki/Public_key_infrastructure">Public Key Infrastructure</a>.
 
 
 <h4>Overview</h4>
 
-CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. For this purpose, we setup our own CA, and sign the client certificates with our local CA key. 
+CA-signed certificates are used for public server authentication. However, we are concerned with devices connecting to a "private" server i.e. via client-authenticated SSL e.g. whereby our devices have client certificates which we explicitly trust. For this purpose, let's setup our a private CA to sign certificates with our local CA key. 
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
-In the course of this exercise, we'll learn about keytool and Java SSL. We'll examine the security implications, and propose measures to mitigate risks. Finally, we'll see whether local CA signing is preferrable to self-signed certificates for client authentication.
-
-
 <h4>Keystore vs truststore</h4>
 
-For the purpose of SSL, the "keystore" must contain a private key, which has a public key certificate. Actually the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition), which is enforced by keytool.
+For the purpose of SSL, the "keystore" must contain a private key, which has a public key certificate. Actually the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition). This is enforced by keytool.
  
 The "truststore" contains peer or CA certificates that we trust. By definition we trust any peer certificate chain that includes a certificate in our truststore. That is to say, if our truststore contains a CA certificate, then we trust all certificates issued by that CA.
 
@@ -25,7 +22,7 @@ Note that since the keystore must contain the certificate chain of the key certi
 
 <h4>Root CA certificate</h4>
 
-Naturally, self-signed certificate (i.e. a root certificate, e.g. a CA certificate) is its own signing (or "issuing" certificate). Therefore its "Issuer" and it's "Subject" are the same. For example, inspect a GoDaddy root certificate yourself as follows.
+Naturally, self-signed certificate (i.e. a root certificate e.g. a CA certificate) is its own signing or "issuing" certificate. Therefore its "Issuer" and "Subject" are the same. For example, inspect a GoDaddy root certificate yourself as follows.
 <pre>
 $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
     openssl x509 -text | grep 'Issuer:\|Subject:'
@@ -34,7 +31,8 @@ $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt |
 
 <h4>Local CA key</h4>
 
-While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key could be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate CA's certificate signing request to our offline CA computer, and return its signed certificate, using removable USB media.
+While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised. In this case, an intermediate CA key would be used for online signing. We would transfer the intermediate "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
+
 
 <h4>Server certificate signing</h4>
 
@@ -44,15 +42,32 @@ $ keytool -keystore server.jks -genkeypair -alias server -noprompt \
       -dname "CN=server.com" -keyalg rsa -keysize 2048 -validity 365
 </pre>
 
-Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, i.e. that the certificate's common name matches the host name used to lookup the IP address.
+Naturally the common name of a server certificate is its domain name. This is validated by the client e.g. the browser, that the certificate's "Common Name" matches the host name used to lookup its IP address.
 
-We export a certificate signing request (CSR) using -certreq.
+We export a "Certificate Signing Request" (CSR) using <tt>-certreq.</tt>
 <pre>
 $ keytool -keystore server.jks -alias server -certreq -rfc \
       -file server.csr
 </pre>
 
-We can sign the CSR using using -gencert which is introduced by Java7's keytool. We import the signed certificate reply into our server keystore. As mentioned earlier, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore. So we must import the certificate chain in order starting with the root certificate.
+We can sign the CSR using using <tt>-gencert.</tt> 
+<pre>
+$ keytool -keystore ca.jks -alias ca -gencert -infile server.csr \
+      -dname "CN=server.com" \
+      -validity 365 -rfc -outfile server.signed.pem \
+      -ext BasicConstraints:critical=ca:false,pathlen:0 \
+      -ext KeyUsage:critical=keyEncipherment \
+      -ext ExtendedKeyUsage:critical=serverAuth
+</pre>
+where we set the X509v3 extensions to restrict the key usage for good measure, as we see for certificates we buy from a public CA.
+
+We import this signed certificate reply into our server keystore. As mentioned earlier, keytool will not allow a signed certificate to be imported unless its parent certificate chain is already present in the keystore.
+<pre>
+$ keytool -keystore server.jks -alias ca -importcert -file ca.pem
+
+$ keytool -keystore server.jks -alias server -importcert \
+      -file server.signed.pem
+</pre>
 
 
 <h4>Certificate chain</h4>
@@ -60,9 +75,19 @@ We can sign the CSR using using -gencert which is introduced by Java7's keytool.
 We can list the certificate chain as follows.
 <pre>
 $ keytool -keystore server.jks -alias server -list -v
+...
+Certificate chain length: 2
+
+Certificate[1]:
+Owner: CN=server.com
+Issuer: CN=ca
+
+Certificate[2]:
+Owner: CN=ca
+Issuer: CN=ca
 </pre>
 
-The first certificate of the chain is our key certificate, and the last certificate is the root CA certificate. By definition the "root" certificate of a chain is self-signed. Additionally, might have an "intermediate" CA certificate that issues the key certificate.
+The first certificate of the chain is our key certificate, and the last certificate is the root CA certificate. By definition the "root" certificate of a chain is self-signed. Additionally, we might have an "intermediate" CA certificate that issues the key certificate.
 
 
 <h4>Server truststore</h4>
@@ -72,8 +97,6 @@ Our server truststore should contain the CA certificate which signs our client c
 $ keytool -keystore server.trust.jks -alias ca -importcert -noprompt \
       -file ca.pem
 </pre>
-
-If we use an intermediate CA certificate to sign our client certificates, then that would be imported into the truststore rather than the root CA certificate.
 
 Note that by definition, any remote peer certificate whose chain contains a certificate in the truststore, is trusted. Therefore since each client certificate chain contains this trusted certificate (as it root certificate), it will be trusted. In fact, any certificate issued by our CA is trusted, according to this truststore.
 
@@ -89,26 +112,21 @@ Certificate chain
    i:/CN=ca
  1 s:/CN=ca
    i:/CN=ca
-...
-Acceptable client certificate CA names
-/CN=ca
 </pre>
 
-This demonstrates why the keystore requires a certificate chain, i.e. to send to the peer for validation. The peer validates the chain, and checks it against our trusted certificates. It stops checking as soon as it encounters a certificate in the chain that it trusts. Therefore the chain for a trusted certificate need not be stored in the truststore, and actually must not be, otherwise we trust <i>any</i> certificate issued by that trusted certificate's root, irrespective of the trusted certificate itself. For example, if our clients must trust only our server, whose certificate happens to be issued by GoDaddy, we certainly don't want those clients to trust any server with a certificate issued by GoDaddy.
+This demonstrates why the keystore requires a certificate chain, i.e. to send to the peer for validation. The peer validates the chain, and checks it against our trusted certificates. It stops checking as soon as it encounters a certificate in the chain that it trusts. Therefore the chain for a trusted certificate need not be stored in the truststore, and actually must not be, otherwise we trust <i>any</i> certificate issued by that trusted certificate's root, irrespective of the trusted certificate itself. For example, if our clients must trust only our server, whose certificate happens to be issued by GoDaddy, we certainly don't want those private clients to trust any server with a certificate issued by GoDaddy.
 
 
 <h4>Server-specific CA certificate</h4>
-
-In practice we might have multiple servers with different sets of clients, where we generate a CA certificate that is used to sign client certificates for a specific server.
 
 While it is possible to sign client certificates with the server key as its own CA, this key resides in the DMZ, which is our least secure zone. If compromised, the key can be used to issue rogue certificates. Therefore we choose not to store CA keys in our DMZ.
 
 
 <h4>Intermediate CA certificate</h4>
 
-We might keep our root CA key offline where it cannot possibly be compromised. In this case, we generate an intermediate CA key, where its CSR and certificate reply is transferred via removable USB media between our online intermediate CA server, and our offline root CA server. 
+We must keep our root CA key offline where it cannot possibly be compromised. In this case, we generate an intermediate CA key, where its CSR and certificate reply is transferred via removable USB media between our online intermediate CA server, and our offline root CA server. 
 
-Although the intermediate CA key is then used for certificate signing, our server and client truststores still contain the root CA certificate. However, their keystores contain their key certificate chain, which includes the intermediate CA certificate.
+Although the intermediate CA key is then used for certificate signing, our client truststores contain only the root CA certificate.
 
 <pre>
 $ openssl s_client -connect localhost:4444
@@ -120,14 +138,11 @@ Certificate chain
    i:/CN=ca
  2 s:/CN=ca
    i:/CN=ca
-...
-Acceptable client certificate CA names
-/CN=ca
 </pre>
  
 In the event that an intermediate keystore is compromised, then it's certificate should be revoked, e.g. where our root CA certificate includes a URL for its certificate revocation list. In this case, our clients can reject servers signed with that compromised intermediate certificate.
 
-Clearly we would have to generate a new intermediate CA key, and re-sign all our certificates. To avoid such a burden, one might prefer self-signed client certificates.
+Clearly we would have to generate a new intermediate CA key, and re-sign all our certificates. To avoid re-signing client keys, one might prefer self-signed client certificates.
 
 
 <h4>Client keystore</h4>
@@ -169,38 +184,6 @@ We import the client's self-signed certificate into our server truststore.
 $ keytool -keystore server.trust.jks -alias client -importcert \
       -file client.pem
 </pre>
-Similarly, our server's certificate is imported into this client's truststore.
-
-
-<h4>Client certificate signing</h4>
-
-We export a certificate signing request (CSR) to be signed by our local CA.
-<pre>
-$ keytool -keystore client.jks -alias client -certreq -file client.csr
-</pre>
-
-We sign this CSR using <tt>keytool -gencert</tt>.
-<pre>
-$ keytool -keystore ca.jks -gencert -validity 365 -rfc \
-    -dname "CN=client" -infile client.csr -outfile client.signed.pem \
-    -ext BasicConstraints:critical=ca:false,pathlen:0 \
-    -ext KeyUsage:critical=digitalSignature \
-    -ext ExtendedKeyUsage:critical=clientAuth
-</pre>
-where we specify an unchanged name and validity period for the newly signed certificate. We add the appropriate extensions to restrict key usage so that a client key cannot be used to issue rogue certificates.
-
-Since the keystore requires its key certificate chain to be imported in the correct order starting with the root cert, we import the CA certificate first, and then our signed cert.
-<pre>
-$ keytool -keystore client.jks -importcert -noprompt \
-    -file ca.pem -alias ca
-Enter keystore password: 
-Certificate was added to keystore
-
-$ keytool -keystore client.jks -importcert -noprompt \
-    -file client.signed.pem -alias client
-Enter keystore password: 
-Certificate reply was installed in keystore
-</pre>
 
 
 <h4>Client certificate management</h4>
@@ -224,48 +207,33 @@ Interestingly, we sign our client certificates to avoid having such a truststore
 
 If our local CA key is compromised by a breach, or abused by an administrator, rogue certificates can might be created. So we prefer self-signed client certificates which are explicitly imported into our server truststore where they can be reviewed. 
 
-However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom ExplicitTrustManager, where the key certificate must be in the truststore. (See the companion <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.)
+However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager,</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
 
 If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, hopefully we know when our server has been compromised. In this event, we should generate a new server key, and update each client's truststore appropriately, which might be quite a burden.
 
-So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust its root CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we generate a new server key, which we sign by transferring its CSR to our CA machine, and returning its signed certificate, via USB key. In spite this server key change, our clients are unaffected.
+So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust its root CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we can generate a new server key, sign it using our offline CA key, and our clients are unaffected.
 
 Note that it does not help to buy a server certificate from a public CA, as our clients must trust only our private server, and not any server signed that by that CA. Clearly we need a CA key specific to our server, and none other.
-
-
-<h4>Furthermore</h4>
-
-We should implement a local CA management tool that records issued certificates, and supports standard CRLs, if not a local CA server that supports the <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">Online Certificate Status Protocol</a>.
 
 
 <h4>Conclusion</h4>
 
 Public CA certificates are typically used for public server authentication. However, we are primarily concerned with client authentication for access to a private server. 
 
-As an experiment, we sign client certificates using a local CA root certificate. In this case, we should then support certificate revocation, e.g. to disable certificates for devices that have gone amiss. So we introduce a custom SSL trust manager to support a local revocation list.
-
 <img align="left" style="margin-right:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
-
-We discuss the risk of rogue certificates issued by our CA, and argue that explicitly importing each client certificate into the truststore enables us to review access. 
 
 Our clients should trust only our server, and not any server certificate issued by some public CA. Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
 
-If we have an offline root CA certificate, we could create an intermediate CA certificate to sign our client certificates. However, in the event that this is compromised, every client's certificate must be reissued. To avoid that burden, one might prefer self-signed client certificates.
+We could similarly sign our client certificates. But then we must then support certificate revocation. To avoid that burden, we prefer self-signed client certificates.
 
-However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we implement an "explicit" trust manager to check that the peer's key certificate is in the truststore, and disregard its chain.
-
-
-<h4>Resources</h4>
-
-You can browse the code for this exercise on <a href="https://github.com/evanx/vellum">github.com/evanx/vellum</a>.
+However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we implement a custom trust manager to ensure that the peer's key certificate is in the truststore, and disregard its chain.
 
 
 <h4>Further reading</h4>
 
-This is part of <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java crypto. 
+ See the companion article <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/13/explicit-trust-manager-self-signed-certificates">Explicit Trust Manager</a>.
 
-Also see the previous series, the <a href="https://github.com/evanx/vellum/wik/EnigmaPosts">Enigma Posts</a>.
-
-See more articles on my <a href="https://github.com/evanx/vellum/wiki">wiki</a>.
+This is part of <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">Final Quadrilogy</a> on Java crypto. 
 
 <a href="https://twitter.com/evanxsummers">@evanxsummers</a>
+
