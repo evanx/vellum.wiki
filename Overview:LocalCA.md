@@ -197,12 +197,11 @@ We could similarly sign our client certificates. But then we must then support c
 
 However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we implement a custom trust manager to ensure that the peer's key certificate is in the truststore, and disregard its chain.
 
-
 <h4>Further reading</h4>
 
  See the companion article <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/13/explicit-trust-manager-self-signed-certificates">Explicit Trust Manager</a>.
 
-This is part of <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">Final Quadrilogy</a> on Java crypto. 
+This is part of my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">Final Quadrilogy</a> on Java crypto. 
 
 <a href="https://twitter.com/evanxsummers">@evanxsummers</a>
 
