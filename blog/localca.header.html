@@ -8,3 +8,5 @@
 </a>
 </p>
 
+
+So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust this CA certificate which cannot be compromised (except by physical access). In the event that our server is compromised, we can generate a new server key, sign it using our offline CA key, and our clients are unaffected.
