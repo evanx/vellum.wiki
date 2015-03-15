@@ -184,7 +184,7 @@ $ keytool -keystore server.trust.jks -alias client -importcert \
 
 Public CA certificates are typically used for public server authentication. However, we are primarily concerned with client authentication for access to a private server. 
 
-<img align="left" style="margin-right:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
+<img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
 Our clients should trust only our server, and not any server certificate issued by some public CA. Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
 
