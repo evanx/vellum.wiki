@@ -55,14 +55,14 @@ However, self-signed client keys are effectively CA keys, and so rogue certifica
 
 If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, we must detect when our server has been compromised, and then generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden.
 
-So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust its root CA certificate, which cannot be compromised (except by physical access). In the event that our server is compromised, we can generate a new server key, sign it using our offline CA key, and our clients are unaffected.
+So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust this CA certificate which cannot be compromised (except by physical access). In the event that our server is compromised, we can generate a new server key, sign it using our offline CA key, and our clients are unaffected.
 
 Note that it does not help to buy a server certificate from a public CA, as our clients must trust only our private server, and not any server signed that by that CA. Clearly we need a CA key specific to our server, and none other.
 
 
 <h4>Root CA certificate</h4>
 
-Naturally, self-signed certificate (i.e. a root certificate e.g. a CA certificate) is its own signing or "issuing" certificate. Therefore its "Issuer" and "Subject" are the same. For example, inspect a GoDaddy root certificate yourself as follows.
+By definition, a root certificate (e.g. a CA certificate) is self-signed, and so has the same "Issuer" and "Subject." For example, inspect a GoDaddy root certificate as follows.
 <pre>
 $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
     openssl x509 -text | grep 'Issuer:\|Subject:'
