@@ -87,12 +87,15 @@ We can test the above function as follows:
 
 ```javascript
 function testFetchURLs() {
-   fetchURLs(['http://google.co.za'], function(err, results) {
+   fetchURLs(['http://google.co.za', 'http://bing.com'], function(err, results) {
       if (err) {
          throw new Error(err);
       } else {
-         assert.equal(results[0].match(/<title>(.*)<\/title>.*/)[1], 
-            'Goggles');
+         results.forEach(function(content) {
+            console.info('title', getTitle(content));
+         });
+         assert.equal(getTitle(results[0]), 'Google');
+         assert.equal(getTitle(results[1]), 'Bing');
       }
    });
 }
