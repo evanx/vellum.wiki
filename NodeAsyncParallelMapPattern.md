@@ -59,7 +59,6 @@ async.parallel(lodash(urls).map(function(url) {
 );
 ```
 
-
 This might be wrapped in a function as follows:
 
 ```javascript
