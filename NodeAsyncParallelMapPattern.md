@@ -30,7 +30,7 @@ async.parallel(lodash(array).filter(function(item) {
    }).map(function(item) ...
 ```
 
-For example, consider we have an `array` or URLs to fetch:
+For example, consider we have an `array` of URLs to fetch:
 
 
 ```javascript
