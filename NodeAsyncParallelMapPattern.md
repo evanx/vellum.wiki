@@ -102,13 +102,13 @@ function testFetchURLs() {
 }
 ```
 
-See: https://github.com/evanx/jspatterns/blob/master/async_parallel_map.js
+See: https://github.com/evanx/jsbin/blob/master/async_parallel_map.js
 
 ### Test 
 
 ```shell
-git clone https://github.com/evanx/jspatterns.git
-cd jspatterns
+git clone https://github.com/evanx/jsbin.git
+cd jsbin
 npm install
 nodejs async_parallel_map.js
 ```
