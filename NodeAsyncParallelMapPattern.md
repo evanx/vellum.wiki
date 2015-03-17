@@ -102,6 +102,7 @@ function testFetchURLs() {
 }
 ```
 
+See; https://github.com/evanx/jspatterns/blob/master/async_parallel_map.js
 
 ### Test 
 
@@ -115,7 +116,7 @@ nodejs async_parallel_map.js
 
 ### Further reading 
 
-Wiki: https://github.com/evanx/vellum/wiki
+Wiki home: https://github.com/evanx/vellum/wiki
 
 https://twitter.com/evanxsummers
 
