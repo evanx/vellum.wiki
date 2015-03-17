@@ -71,11 +71,13 @@ function fetchURLs(urls) {
 }
 ```
 
-where we `npm install` as follows, having previous `npm init` to create `package.json`:
+where we `npm install` as follows:
 
 ```shell 
 npm install async lodash require --save
 cat package.json
 ```
+
+where we have previously done an `npm init` to create `package.json.`
 
 https://twitter.com/evanxsummers
