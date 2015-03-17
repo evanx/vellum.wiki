@@ -2,7 +2,7 @@
 
 In a recent blog <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">entry</a>, I publicized my <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">Final Quadrilogy</a> on Java SSL.
 
-This article is a much shortened version of the <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a> article in that series.
+This article is a much shortened version of the rambling <a href="https://github.com/evanx/vellum/wiki/LocalCa">Local CA</a> article in that series.
 
 
 <h4>Overview</h4>
