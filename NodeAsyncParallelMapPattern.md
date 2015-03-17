@@ -7,10 +7,11 @@ When you have an `array` of items which you want to "map" to tasks, to run in pa
 async.parallel(lodash(array).map(function(item) { 
    return function(callback) { // create an async task for item
       ... // some processing on item
-      something(..., function(err, result) { // some async call
+      someAsync(..., function(err, result) { // some async call
          if (err) {
             callback(err);
          } else { // success
+            ... // some processing of result
             callback(null, result);
          }
       });
