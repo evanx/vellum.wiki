@@ -94,11 +94,12 @@ function testFetchURLs() {
       if (err) {
          throw new Error(err);
       } else {
-         results.forEach(function(content, index) {
-            console.info('title', urls[index], getTitle(content));
+         var titles = lodash.map(results, function(content) {
+            return content.match(/<title>(.*)<\/title>.*/)[1];   
          });
-         assert.equal(getTitle(results[0]), 'Google');
-         assert.equal(getTitle(results[1]), 'Bing');
+         console.info('titles', titles);
+         assert.equal(titles[0], 'Google');
+         assert.equal(titles[1], 'Bing');
       }
    });
 }
@@ -115,6 +116,11 @@ npm install
 nodejs asyncParallelMap.js
 ```
 
+The output is:
+
+```
+titles [ 'Google', 'Bing' ]
+```
 
 ### Further reading 
 
