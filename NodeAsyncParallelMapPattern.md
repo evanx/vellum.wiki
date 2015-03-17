@@ -110,11 +110,7 @@ testFetchURLs();
 git clone https://github.com/evanx/jspatterns.git
 cd jspatterns
 npm install
-```
-
-```
-~/jspatterns$ nodejs async_parallel_map.js
-AssertionError: "Google" == "Goggles"
+nodejs async_parallel_map.js
 ```
 
 
