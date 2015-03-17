@@ -65,8 +65,9 @@ This might be wrapped in a function as follows:
 
 ```javascript
 var async = require('async');
-    lodash = require('lodash');
-    request = require('request');
+var lodash = require('lodash');
+var request = require('request');
+var assert = require('assert');
 
 function fetchURLs(urls, then) {
    async.parallel(lodash(urls).map(function(url) {
