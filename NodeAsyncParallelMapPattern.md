@@ -30,6 +30,30 @@ async.parallel(lodash(array).filter(function(item) {
    }).map(function(item) { 
       ...
 ```
-   
-   
+
+For example, consider we have an `array` or URLs to fetch:
+
+
+```javascript
+async.parallel(lodash(urls).map(function(url) { 
+   return function(callback) { // create a task for item
+      request(url, function(err, response, content) { // some async call
+         if (err) {
+            callback(err);
+         } else if (response.statusCode !== 200) {
+            callback({message: 'HTTP error code', statusCode: response.statusCode});
+         } else {
+            callback(null, content);
+         }
+      });
+   }).value(), function(err, results) {
+      if (err) {
+         // a task failed
+      } else {
+         // yay, all tasks executed ok
+      }
+   }
+);
+```
+
 
