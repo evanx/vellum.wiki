@@ -68,16 +68,22 @@ var async = require('async');
 
 function fetchURLs(urls, then) {
    async.parallel(lodash(urls).map(function(url) {
-      return function(callback) {
+      return function (callback) {
          request(url, function (err, response, content) {
-            ... // invoke callback
+            if (err) {
+               callback(err);
+            } else if (response.statusCode !== 200) {
+               callback({message: 'HTTP code: ' + response.statusCode});
+            } else {
+               callback(null, content);
+            }
          });
       };
    }).value(), then);
 }
 ```
 
-where we `npm install` as follows:
+We `npm install` as follows:
 
 ```shell 
 cat package.json
@@ -86,4 +92,40 @@ npm install async lodash require --save
 
 where we have previously done an `npm init` to create `package.json.`
 
-https://twitter.com/evanxsummers
+
+### Test 
+
+```javascript
+function testFetchURLs() {
+   fetchURLs(['http://google.co.za'], function(err, results) {
+      if (err) {
+         throw new Error(err);
+      } else {
+         assert.equal(results[0].match(/<title>(.*)<\/title>.*/)[1], 'Goggles');
+      }
+   });
+}
+
+testFetchURLs();
+```
+
+
+### Clone
+
+```shell
+git clone https://github.com/evanx/jspatterns.git
+cd jspatterns
+npm install
+```
+
+```
+~/jspatterns$ nodejs async_parallel_map.js
+AssertionError: "Google" == "Goggles"
+```
+
+### Further reading 
+
+Wiki home: https://github.com/evanx/vellum/wiki
+
+By: https://twitter.com/evanxsummers
+
