@@ -63,8 +63,8 @@ This might be wrapped in a function as follows:
 
 ```javascript
 var async = require('async');
-var lodash = require('lodash');
-var request = require('request');
+    lodash = require('lodash');
+    request = require('request');
 
 function fetchURLs(urls, then) {
    return function(callback) {
