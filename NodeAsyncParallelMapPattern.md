@@ -27,8 +27,7 @@ where `lodash` chaining is used, hence the final `value()`. This enables a `filt
 ```javascript
 async.parallel(lodash(array).filter(function(item) {
       return true; // or false to exclude
-   }).map(function(item) { 
-      ...
+   }).map(function(item) ...
 ```
 
 For example, consider we have an `array` or URLs to fetch:
