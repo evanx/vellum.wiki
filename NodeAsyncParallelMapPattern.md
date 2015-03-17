@@ -102,7 +102,7 @@ function testFetchURLs() {
 }
 ```
 
-See; https://github.com/evanx/jspatterns/blob/master/async_parallel_map.js
+See: https://github.com/evanx/jspatterns/blob/master/async_parallel_map.js
 
 ### Test 
 
