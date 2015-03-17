@@ -69,7 +69,9 @@ var async = require('async');
 function fetchURLs(urls, then) {
    async.parallel(lodash(urls).map(function(url) {
       return function(callback) {
-         ...
+         request(url, function (err, response, content) {
+            ... // invoke callback
+         });
       };
    }).value(), then);
 }
