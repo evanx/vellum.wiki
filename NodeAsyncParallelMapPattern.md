@@ -67,22 +67,21 @@ var async = require('async');
     request = require('request');
 
 function fetchURLs(urls, then) {
-   return function(callback) {
-      async.parallel(lodash(urls).map(function(url) {
+   async.parallel(lodash(urls).map(function(url) {
+      return function(callback) {
          ...
-      }).value(), then);
-  };
+      };
+   }).value(), then);
 }
 ```
 
 where we `npm install` as follows:
 
 ```shell 
-npm install async lodash require --save
 cat package.json
+npm install async lodash require --save
 ```
 
 where we have previously done an `npm init` to create `package.json.`
-
 
 https://twitter.com/evanxsummers
