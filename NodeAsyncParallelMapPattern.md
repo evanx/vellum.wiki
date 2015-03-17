@@ -64,10 +64,12 @@ var async = require('async');
 var lodash = require('lodash');
 var request = require('request');
 
-function fetchURLs(urls) {
-   async.parallel(lodash(urls).map(function(url) {
-      ...
-  );   
+function fetchURLs(urls, then) {
+   return function(callback) {
+      async.parallel(lodash(urls).map(function(url) {
+         ...
+      }).value(), then);
+  });   
 }
 ```
 
@@ -79,5 +81,6 @@ cat package.json
 ```
 
 where we have previously done an `npm init` to create `package.json.`
+
 
 https://twitter.com/evanxsummers
