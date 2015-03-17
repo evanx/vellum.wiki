@@ -48,9 +48,9 @@ async.parallel(lodash(urls).map(function(url) {
       });
    }).value(), function(err, results) {
       if (err) {
-         // a task failed
+         console.error('error fetching URLs', err);
       } else {
-         // yay, all tasks executed ok
+         console.error('fetched URLs', results.length);
       }
    }
 );
