@@ -22,7 +22,7 @@ async.parallel(lodash(array).map(function(item) {
 );
 ```
 
-where `lodash` chaining is used, hence the final `value()`. This enables a `filter` etc on the array: 
+where `lodash` chaining is used, hence the final `value()`. This enables a `filter` on the array as follows: 
 
 ```javascript
 async.parallel(lodash(array).filter(function(item) {
