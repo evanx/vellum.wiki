@@ -36,8 +36,8 @@ For example, consider we have an `array` or URLs to fetch:
 
 ```javascript
 async.parallel(lodash(urls).map(function(url) { 
-   return function(callback) { // create a task for item
-      request(url, function(err, response, content) { // some async call
+   return function(callback) {
+      request(url, function(err, response, content) {
          if (err) {
             callback(err);
          } else if (response.statusCode !== 200) {
