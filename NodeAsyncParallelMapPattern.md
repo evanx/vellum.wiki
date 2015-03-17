@@ -40,8 +40,7 @@ async.parallel(lodash(urls).map(function(url) {
          if (err) {
             callback(err);
          } else if (response.statusCode !== 200) {
-            callback({message: 'HTTP error code', 
-               statusCode: response.statusCode});
+            callback({message: 'HTTP error code: ' + response.statusCode});
          } else {
             callback(null, content);
          }
