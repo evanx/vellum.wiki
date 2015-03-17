@@ -36,7 +36,6 @@ async.parallel(lodash(array).filter(function(item) {
 
 For example, consider we have an `array` of URLs to fetch:
 
-
 ```javascript
 async.parallel(lodash(urls).map(function(url) { 
    return function(callback) {
