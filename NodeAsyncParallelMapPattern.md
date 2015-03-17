@@ -18,5 +18,6 @@ async.parallel(lodash(array).map(function(item) {
       } else {
          // yay, all tasks executed ok
       }
-});
+   }
+);
 ```
