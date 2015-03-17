@@ -69,7 +69,7 @@ function fetchURLs(urls, then) {
       async.parallel(lodash(urls).map(function(url) {
          ...
       }).value(), then);
-  });   
+  };
 }
 ```
 
