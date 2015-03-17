@@ -115,7 +115,7 @@ nodejs async_parallel_map.js
 
 ### Further reading 
 
-Wiki home: https://github.com/evanx/vellum/wiki
+Wiki: https://github.com/evanx/vellum/wiki
 
-By: https://twitter.com/evanxsummers
+https://twitter.com/evanxsummers
 
