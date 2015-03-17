@@ -83,17 +83,7 @@ function fetchURLs(urls, then) {
 }
 ```
 
-We `npm install` as follows:
-
-```shell 
-cat package.json
-npm install async lodash require --save
-```
-
-where we have previously done an `npm init` to create `package.json.`
-
-
-### Test 
+We can test the above function as follows:
 
 ```javascript
 function testFetchURLs() {
@@ -110,7 +100,7 @@ testFetchURLs();
 ```
 
 
-### Clone
+### Test 
 
 ```shell
 git clone https://github.com/evanx/jspatterns.git
@@ -122,6 +112,7 @@ npm install
 ~/jspatterns$ nodejs async_parallel_map.js
 AssertionError: "Google" == "Goggles"
 ```
+
 
 ### Further reading 
 
