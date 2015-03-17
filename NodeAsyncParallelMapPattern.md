@@ -60,11 +60,22 @@ async.parallel(lodash(urls).map(function(url) {
 This might be wrapped in a function as follows:
 
 ```javascript
+var async = require('async');
+var lodash = require('lodash');
+var request = require('request');
+
 function fetchURLs(urls) {
    async.parallel(lodash(urls).map(function(url) {
       ...
   );   
 }
+```
+
+where we `npm install` as follows, having previous `npm init` to create `package.json`:
+
+```shell 
+npm install async lodash require --save
+cat package.json
 ```
 
 https://twitter.com/evanxsummers
