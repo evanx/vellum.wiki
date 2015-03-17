@@ -110,7 +110,7 @@ See: https://github.com/evanx/jsbin/blob/master/asyncParallelMap.js
 git clone https://github.com/evanx/jsbin.git
 cd jsbin
 npm install
-nodejs async_parallel_map.js
+nodejs asyncParallelMap.js
 ```
 
 
