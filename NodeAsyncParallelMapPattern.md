@@ -91,7 +91,8 @@ function testFetchURLs() {
       if (err) {
          throw new Error(err);
       } else {
-         assert.equal(results[0].match(/<title>(.*)<\/title>.*/)[1], 'Goggles');
+         assert.equal(results[0].match(/<title>(.*)<\/title>.*/)[1], 
+            'Goggles');
       }
    });
 }
