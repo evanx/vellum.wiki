@@ -3,7 +3,7 @@ When you have an `array` of items which you want to "map"  to an array of tasks,
 
 ```javascript
 async.parallel(lodash(array).map(function(item) { 
-   return function(callback) { // create a task with item
+   return function(callback) { // create a task for item
    ... // some processing on item
    something(..., function(err, result) { // some async call
          if (err) { // task failed  
