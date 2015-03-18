@@ -25,12 +25,13 @@ async.parallel(lodash(array).map(function(item) {
 );
 ```
 
-where `lodash` chaining is used, hence the final `value()`. This enables a `filter` on the array as follows: 
+where `lodash` chaining is used, hence the final `value()`. This enables other methods to be added easily e.g. `filter` as follows: 
 
 ```javascript
 async.parallel(lodash(array).filter(function(item) {
       return true; // or false to exclude
-   }).map(function(item) ...
+   }).slice(1).take(2).map(function(item) { 
+      ...
 ```
 
 ### Example 
