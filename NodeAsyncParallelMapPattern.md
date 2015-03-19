@@ -59,25 +59,23 @@ async.map(urls, function(url, callback) {
 For example, consider we have an `array` of URLs to fetch:
 
 ```javascript
-async.parallel(lodash(urls).map(function(url) { 
-   return function(callback) {
-      request(url, function(err, response, content) {
-         if (err) {
-            callback(err);
-         } else if (response.statusCode !== 200) {
-            callback({message: 'HTTP code: ' + response.statusCode});
-         } else {
-            callback(null, content);
-         }
-      });
-   }).value(), function(err, results) {
+async.map(urls, function(url, callback) { 
+   request(url, function(err, response, content) {
       if (err) {
-         console.error('error fetching URLs', err);
+         callback(err);
+      } else if (response.statusCode !== 200) {
+         callback({message: 'HTTP code: ' + response.statusCode});
       } else {
-         console.error('fetched URLs', results.length);
+         callback(null, content);
       }
+   });
+ }, function(err, results) {
+   if (err) {
+      console.error('error fetching URLs', err);
+   } else {
+      console.error('fetched URLs', results.length);
    }
-);
+});
 ```
 
 This might be wrapped in a function as follows:
@@ -125,7 +123,7 @@ function testFetchURLs() {
 }
 ```
 
-See: https://github.com/evanx/jsbin/blob/master/asyncParallelMap.js
+See: https://github.com/evanx/jsbin/blob/master/asyncMap.js
 
 ### Test 
 
