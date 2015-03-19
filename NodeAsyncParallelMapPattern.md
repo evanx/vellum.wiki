@@ -34,6 +34,29 @@ async.parallel(lodash(array).filter(function(item) {
       ...
 ```
 
+Otherwise, using `async.map` is more concise:
+
+```javascript
+async.map(urls, function(url, callback) {
+   request(url, function(err, response, content) {
+      if (err) {
+         callback(err);
+      } else if (response.statusCode !== 200) {
+         callback({message: 'HTTP code: ' + response.statusCode});
+      } else {
+         callback(null, content);
+      }
+   })
+}, function(err, results) {
+      if (err) {
+         console.error('error fetching URLs', err);
+      } else {
+         console.error('fetched URLs', results.length);
+      }
+   }
+);
+```
+
 ### Example 
 
 For example, consider we have an `array` of URLs to fetch:
