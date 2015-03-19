@@ -49,11 +49,7 @@ async.map(urls, function(url, callback) {
       }
    })
 }, function(err, results) {
-      if (err) {
-         console.error('error fetching URLs', err);
-      } else {
-         console.error('fetched URLs', results.length);
-      }
+      ...
    }
 );
 ```
