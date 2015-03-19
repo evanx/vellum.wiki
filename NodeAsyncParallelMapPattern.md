@@ -87,19 +87,17 @@ var request = require('request');
 var assert = require('assert');
 
 function fetchURLs(urls, then) {
-   async.parallel(lodash(urls).map(function(url) {
-      return function (callback) {
-         request(url, function (err, response, content) {
-            if (err) {
-               callback(err);
-            } else if (response.statusCode !== 200) {
-               callback({message: 'HTTP code: ' + response.statusCode});
-            } else {
-               callback(null, content);
-            }
-         });
-      };
-   }).value(), then);
+   async.map(urls, function (url, callback) {
+      request(url, function (err, response, content) {
+         if (err) {
+            callback(err);
+         } else if (response.statusCode !== 200) {
+            callback({message: 'HTTP code: ' + response.statusCode});
+         } else {
+            callback(null, content);
+         }
+      });
+   }, then);
 }
 ```
 
@@ -124,6 +122,7 @@ function testFetchURLs() {
 ```
 
 See: https://github.com/evanx/jsbin/blob/master/asyncMap.js
+
 
 ### Test 
 
