@@ -121,7 +121,7 @@ function testFetchURLs() {
 }
 ```
 
-See: https://github.com/evanx/jsbin/blob/master/asyncMap
+See: https://github.com/evanx/jsbin/blob/master/asyncMap/asyncMap.js
 
 
 ### Test 
