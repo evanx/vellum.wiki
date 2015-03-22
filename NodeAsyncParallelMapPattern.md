@@ -123,7 +123,6 @@ function testFetchURLs() {
 
 See: https://github.com/evanx/jsbin/blob/master/asyncMap/asyncMap.js
 
-
 ### Test 
 
 ```shell
