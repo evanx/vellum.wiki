@@ -24,29 +24,28 @@ In brief, the four articles are as follows:
 
 <a href="https://github.com/evanx/vellum/wiki/DualControl">"Dual Control"</a> presents our <a href="https://github.com/evanx/dualcontrol">"dualcontrol"</a> package for satisfying the PCI DSS requirements for "dual control" and "split knowledge" with respect to protecting data-encrypting keys.
 
+<a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA"</a> discusses how one could setup a local private CA facility to sign certificates.
+
 <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">"Explicit Trust Manager"</a> presents a custom X509TrustManager that only trusts client certificates that are explicitly imported into our truststore, for a secure "private network" of clients connecting to a "private" Java server.
 
-In <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">"Client Authentication,"</a> we propose a dynamic trust manager to automate certificate enrollment, e.g. where new clients' certificates are imported into an SQL-based dynamic truststore.
-
-Finally, <a href="https://github.com/evanx/vellum/wiki/LocalCa">"Local CA"</a> discusses how one could setup a local private CA facility to issue client certificates.
+Finally, in <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">"Client Authentication,"</a> we propose a dynamic trust manager to automate certificate enrollment, e.g. where new clients' certificates are imported into an SQL-based dynamic truststore.
 
 These four articles are listed on the wiki page: <a href="https://github.com/evanx/vellum/wiki/FinalQuadrilogy">The Final Quadrilogy.</a>
 
-<h2>Move over Java, here comes Angular and Node</h2>
+
+<h2>Move over Java, here comes Node</h2>
 
 Having completed that PCI project by the end of 2013, I got another job in 2014, and had a very busy year, introducing myself to various new technologies, notably AngularJS, Node.js, and Redis, and trying to reinvent myself as a "web developer" of sorts.
 
-Consequently I guess my love affair with Java has ended after 15 great years. I've fallen in love with JavaScript, Node microservices, and Redis. In short, I've become one of the following types ;)
+Consequently I guess my love affair with Java is cooling off after 15 great years. I'm now also loving JavaScript and Node microservices. In short, I've become one of the following types ;)
 
 <a href="https://twitter.com/hipsterhacker/status/399271822379593729">
 <img src="https://evanx.github.io/images/tweets/hipster-node-redis.png"/>
 </a>
 
-The industry of one's employment naturally influences one's technology choices. I took employment in the digital news publishing industry, and it changed me. In support of Angular apps, Node offers language homogeneity, JSON nativity and even isomorphism. On top of that, by using Redis as an in-memory database wherever possible, we can improve performance to please our consumers..
-
 <img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-shield-250.png" />
 
-For me. there's probably no more Java, no more Tomcat, and maybe even no more SQL. On the upside, I feel positively rejuvenated. I've decided to switch to TypeScript for our next Angular project, and I'm looking forward to AtScript and Angular2 in future, not to mention trying out React. 
+Update: I've implemented a dual control <a href="https://github.com/evanx/cryptoserver">cryptoserver</a> prototype using... Node and Redis. And similarly a <a href="https://github.com/evanx/certserver">certserver</a>, for managing client certificates.
 
 
 <h2>Witherto this blog</h2>
@@ -55,6 +54,6 @@ I don't bear to think that this is my last posting on this blog. If so, then hop
 
 Actually in the coming months I may even post a blog article on each of the four articles in this quadrilogy, to make those specific resources easier to find from an SEO perspective.
 
-Also I might blog sometime about my last Java pet project, <a href="https://github.com/evanx/chronic">Chronic</a>, which is a multi-tenant cloud-based monitoring system, incorporating some PCI requirements. While it is abandonware, it had some sweet crypto, and is something I might want to re-imagine in Node some day.
+Also I might blog sometime about my last Java pet project, <a href="https://github.com/evanx/chronic">Chronic</a> - a monitoring server - which is abandonware, but has some sweet crypto. It is something I wish to re-implement in Node, Redis and... ReactJS ;)
 
 Until then, find me on twitter: <a href="http://twitter.com/evanxsummers">@evanxsummers</a>
