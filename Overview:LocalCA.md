@@ -16,9 +16,7 @@ Let's setup a private CA to sign certificates with our own CA key. We will sign 
 
 <h4>What is a digital certificate?</h4>
 
-Firstly we must understand asymmetric cryptography. This is where we can generate a mathematically-linked private and public key. The public key is used to encrypt data which can be decrypted only using the private key. 
-
-Moreover, the private key can be used for digital signing, where the public key is used to authenticate the signature.
+Firstly we note that <a href="http://en.wikipedia.org/wiki/Public-key_cryptography">public key cryptography</a> requires a private and public key, which are mathematically linked. The public key is used to encrypt data which can be decrypted only using the private key. Moreover, the private key can be used to create a digital signature, where the public key is used to verify the signature.
 
 According to <a href="http://en.wikipedia.org/wiki/Public_key_certificate">Wikipedia</a>, 
 
@@ -28,9 +26,24 @@ A public key certificate (also known as a digital certificate or identity certif
 
 So a certificate is a document which contains a public key, and its related information such as its "subject." This is the name assigned by its creator, who is the sole holder of the corresponding private key.
 
-This document is digitally signed by the "issuer." If we trust the issuer than we can use the public key to communicate to the subject. In particular, we can encrypt information using that public key, knowing that only the holder of the corresponding private key can decrypt that information.
+This document is digitally signed by the "issuer." If we trust the issuer then we can use the public key to communicate to the subject. Cryptographically speaking, we can use the public key to encrypt information, which can be decrypted only by the holder of the corresponding private key.
 
 Finally, <a href="http://en.wikipedia.org/wiki/X.509">X.509</a> is standard for Public Key Infrastructure (PKI) that specifies formats for public key certicates, revocation lists, etc.
+
+
+<h4>Root CA certificate</h4>
+
+By definition, a root certificate (e.g. a CA certificate) is self-signed, and so has the same "Issuer" and "Subject." For example, inspect a GoDaddy root certificate as follows:
+<pre>
+$ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
+    openssl x509 -text | grep 'Issuer:\|Subject:'
+
+        Issuer: ... OU=Go Daddy Root Certificate Authority
+        Subject: ... OU=Go Daddy Root Certificate Authority
+</pre>
+
+A self-signed certificate is a public key and its subject name, which is digitally signed using its corresponding private key. We can verify its signature using the public key, but have no other assurances about its authenticity. We have to trust it explicitly via a "truststore."
+
 
 <h4>Keystore vs truststore</h4>
 
@@ -68,28 +81,16 @@ We prefer self-signed client certificates which are explicitly imported into our
 
 However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
 
-If using self-signed server certificates, then this explicit trust manager would protect clients against rogue certificates issued by a compromised server key. However, we must detect when our server has been compromised, and then generate a new server key. In this event, we must update each client's truststore appropriately, which might be quite a burden.
-
-So the best approach for a private server is to sign its certificate using an offline CA key. Our private clients trust this CA certificate which cannot be compromised (except by physical access). In the event that our server is compromised, we can generate a new server key, and sign it using our offline CA key - and our clients are unaffected.
-
-Note that it does not help to buy a server certificate from a public CA, as our clients must trust only our private server, and not any server signed that by that CA. Clearly we need a CA key specific to our own servers, and none other.
-
-
-<h4>Root CA certificate</h4>
-
-By definition, a root certificate (e.g. a CA certificate) is self-signed, and so has the same "Issuer" and "Subject." For example, inspect a GoDaddy root certificate as follows:
-<pre>
-$ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt | 
-    openssl x509 -text | grep 'Issuer:\|Subject:'
-
-        Issuer: ... OU=Go Daddy Root Certificate Authority
-        Subject: ... OU=Go Daddy Root Certificate Authority
-</pre>
-
 
 <h4>Local CA key</h4>
 
-While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised. In this case, we would transfer the "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
+We must detect when our server has been compromised, and then generate a new server key. If using a self-signed server certificate, then we must update each client's truststore appropriately, which might be quite a burden. So let's sign our server certificate using a private CA key, which our clients trust.
+
+While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
+
+In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are somewhat unaffected, since they trust our CA, and hence our new server key, which has been issued by our CA. However our clients still also trust the old compromised server key. That could be used for a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">MITM</a> attack. So we must support certification revocation, i.e. we must publish a list of revoked server certificates to our clients.
+
+Note that it does not help to buy a server certificate from a public CA, as our clients must trust only our private server, and not any server signed that by that CA. Clearly we need a CA key specific to our own servers, and none other.
 
 
 <h4>Server certificate signing</h4>
@@ -211,11 +212,10 @@ Public CA certificates are typically used for public server authentication. Howe
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
-Our clients should trust only our server, and not any server certificate issued by some public CA. Naturally, if our server is compromised, we need to change our server key. In this event, if our clients specifically trust our server, then we must update every client's truststore. To avoid this burden, we rather use an offline server CA key to sign our server certificate. Our clients trust that private CA certificate, and so are unaffected by a server key change.
+Our clients should trust only our server, and not any server certificate issued by some public CA. If our server is compromised, we need to change our server key. We sign the server certificate using an offline CA key. Also, we must revoke the old server certificate. That is, we must publish a certificate revocation list.
 
-We could similarly sign our client certificates. But then we must then support certificate revocation. To avoid that burden, we prefer self-signed client certificates.
+We prefer self-signed client certificates, which are explicitly trusted. However, we note that self-signed certificates are effectively CA certificates, and so a compromised private key can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
-However, we note that self-signed client certificates are effectively CA certificates, and so compromised client keys can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
 <h4>Further reading</h4>
 
