@@ -212,7 +212,7 @@ Public CA certificates are typically used for public server authentication. Howe
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
-Our clients should trust only our server, and not any server certificate issued by some public CA. If our server is compromised, we need to change our server key. We sign the server certificate using an offline CA key. Also, we must revoke the old server certificate. That is, we must publish a certificate revocation list.
+Our clients should trust only our server, and not any server certificate issued by some public CA. If our server is compromised, we need to change our server key. We sign the server certificate using an offline CA key. Also, we must revoke the old server certificate. So we publish a certificate revocation list.
 
 We prefer self-signed client certificates, which are explicitly trusted. However, we note that self-signed certificates are effectively CA certificates, and so a compromised private key can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
