@@ -14,6 +14,24 @@ Let's setup a private CA to sign certificates with our own CA key. We will sign 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/Gnome-application-certificate-250-crop.png">
 
 
+<h4>What is a digital certificate?</h4>
+
+Firstly we must understand asymmetric cryptography. This is where we can generate a mathematically-linked private and public key. The public key is used to encrypt data which can be decrypted only using the private key. 
+
+Moreover, the private key can be used for digital signing, where the public key is used to authenticate the signature.
+
+According to <a href="http://en.wikipedia.org/wiki/Public_key_certificate">Wikipedia</a>, 
+
+<blockquote>
+A public key certificate (also known as a digital certificate or identity certificate) is an electronic document used to prove ownership of a public key. The certificate includes information about the key, information about its owner's identity, and the digital signature of an entity that has verified the certificate's contents are correct. If the signature is valid, and the person examining the certificate trusts the signer, then they know they can use that key to communicate with its owner.
+</blockquote>
+
+So a certificate is a document which contains a public key, and its related information such as its "subject." This is the name assigned by its creator, who is the sole holder of the corresponding private key.
+
+This document is digitally signed by the "issuer." If we trust the issuer than we can use the public key to communicate to the subject. In particular, we can encrypt information using that public key, knowing that only the holder of the corresponding private key can decrypt that information.
+
+Finally, <a href="http://en.wikipedia.org/wiki/X.509">X.509</a> is standard for Public Key Infrastructure (PKI) that specifies formats for public key certicates, revocation lists, etc.
+
 <h4>Keystore vs truststore</h4>
 
 A "keystore" contains a private key, which has a public key certificate. Additionally the keystore must contain the certificate chain of that key certificate, through to its root certificate (which is self-signed by definition).
