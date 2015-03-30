@@ -86,7 +86,7 @@ However, self-signed client keys are effectively CA keys, and so rogue certifica
 
 Consider that we must detect when our server has been compromised, and then generate a new server key. If using a self-signed server certificate, then we must update every clients' truststore. In order to avoid such a burden, our server certificate must be signed using a CA key which our clients trust.
 
-However, our clients must trust only our private server, and not for example any server with a Go Daddy certificate. So we generate a CA key. This key controls access to our server.
+However, our clients must trust only our private server, and not for example any server with a Go Daddy certificate. So we generate a private CA key. This key controls access to our server.
 
 While our server naturally resides in a DMZ accessible to the Internet, its CA key should be isolated on a secure internal machine. In fact, it should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to the offline CA computer, and return its signed certificate e.g. using a USB stick.
 
@@ -94,7 +94,7 @@ In the event that our server is compromised, we generate a new server key, and s
 
 So we must support certificate revocation. For example, we publish a list of revoked server certificates to our clients. Alternatively, we provide a revocation query service e.g. an <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">OCSP</a> responder. 
 
-We consider that our revocation mechanism and our server might be under simultaneous coordinated MITM attacks. Ideally, the architecture of the system should frustrate such an attack, and make it more detectable.
+We consider a scenario where the revocation mechanism and our server suffer a simultaneous coordinated MITM attack. Our architecture should make such an attack expensive and detectable.
 
 
 <h4>Server certificate signing</h4>
@@ -216,7 +216,7 @@ Public CA certificates are typically used for public server authentication. Howe
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
-Our clients should trust only our server, and not any server certificate issued by some public CA. If our server is compromised, we need to change our server key. We sign the server certificate using an offline CA key. Also, we must revoke the old server certificate. So we publish a certificate revocation list.
+Our clients should trust only our server, and not any server certificate issued by some public CA. If our server is compromised, we need to change our server key. We sign the server certificate using an offline CA key. Also, we must revoke the old server certificate. We might publish a server certificate revocation list to our clients.
 
 We prefer self-signed client certificates, which are explicitly trusted. However, we note that self-signed certificates are effectively CA certificates, and so a compromised private key can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
