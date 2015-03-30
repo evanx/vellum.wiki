@@ -16,7 +16,7 @@ Let's setup a private CA to sign certificates with our own CA key. We will sign 
 
 <h4>What is a digital certificate?</h4>
 
-Firstly we note that <a href="http://en.wikipedia.org/wiki/Public-key_cryptography">public key cryptography</a> requires a private and public key, which are mathematically linked. The public key is used to encrypt data which can be decrypted only using the private key. Moreover, the private key can be used to create a digital signature, where the public key is used to verify the signature.
+Firstly we note that <a href="http://en.wikipedia.org/wiki/Public-key_cryptography">public key cryptography</a> requires a private and public key. These are mathematically linked, such that the public key is used to encrypt data which can be decrypted only using the private key. Moreover, the private key can create a digital signature, which is verified using the public key.
 
 According to <a href="http://en.wikipedia.org/wiki/Public_key_certificate">Wikipedia</a>, 
 
@@ -216,7 +216,7 @@ Public CA certificates are typically used for public server authentication. Howe
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
-Our clients should trust only our server, and not any server certificate issued by some public CA. If our server is compromised, we need to change our server key. We sign the server certificate using an offline CA key. Also, we must revoke the old server certificate. We might publish a server certificate revocation list to our clients.
+Our clients should trust only our server, and not any server certificate issued by some public CA. We sign the server certificate using an offline CA key which our clients solely trust. When our server is compromised, we can change our server key without changing our clients' truststores. Also, we must revoke the old server certificate, e.g. by publishing a server certificate revocation list to our clients.
 
 We prefer self-signed client certificates, which are explicitly trusted. However, we note that self-signed certificates are effectively CA certificates, and so a compromised private key can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
