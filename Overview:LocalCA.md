@@ -79,18 +79,22 @@ Alternatively we might use a client certificate authentication server, e.g. see 
 
 We prefer self-signed client certificates which are explicitly imported into our server truststore, where they can be reviewed. In this case, they are "revoked" by removing them from the truststore.
 
-However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager</tt> as presented in the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
+However, self-signed client keys are effectively CA keys, and so rogue certificates can be created using compromised client keys, e.g. using <tt>keytool -gencert.</tt> So we implement a custom <tt>TrustManager</tt> for our server - see the <a href="https://github.com/evanx/vellum/wiki/ExplicitTrustManager">Explicit Trust Manager</a> article in this series.
 
 
-<h4>Local CA key</h4>
+<h4>Private CA</h4>
 
-We must detect when our server has been compromised, and then generate a new server key. If using a self-signed server certificate, then we must update each client's truststore appropriately, which might be quite a burden. So let's sign our server certificate using a private CA key, which our clients trust.
+Consider that we must detect when our server has been compromised, and then generate a new server key. If using a self-signed server certificate, then we must update every clients' truststore. In order to avoid such a burden, our server certificate must be signed using a CA key which our clients trust.
 
-While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
+However, our clients must trust only our private server, and not for example any server with a Go Daddy certificate. So we generate a CA key. This key controls access to our server.
 
-In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are somewhat unaffected, since they trust our CA, and hence our new server key, which has been issued by our CA. However our clients must no longer trust the old compromised server key. That could be used for a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle</a> (MITM) attack. So we must support certification revocation, i.e. publish a list of revoked server certificates to our clients. It is better to publish the revocation list from a different server, to complicate the effort 
+While our server naturally resides in a DMZ accessible to the Internet, its CA key should be isolated on a secure internal machine. In fact, it should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to the offline CA computer, and return its signed certificate e.g. using a USB stick.
 
-Note that it does not help to buy a server certificate from a public CA, as our clients must trust only our private server, and not any server signed that by that CA. Clearly we need a CA key specific to our own servers, and none other.
+In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are unaffected, since they trust our CA, and thereby our new server key. However our clients must no longer trust the old compromised server key. That could be abused to perpetrate a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle</a> (MITM) attack. 
+
+So we must support certificate revocation. For example, we publish a list of revoked server certificates to our clients. Alternatively, we provide a revocation query service e.g. an <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">OCSP</a> responder. 
+
+We consider that our revocation mechanism and our server might be under simultaneous coordinated MITM attacks. Ideally, the architecture of the system should frustrate such an attack, and make it more detectable.
 
 
 <h4>Server certificate signing</h4>
