@@ -68,7 +68,7 @@ where this is not a truststore per se, but just a "database" of issued certifica
 
 Interestingly, we consider signing our client certificates to avoid having such a truststore containing all our clients' self-signed certificates, but nevertheless end up with one - which is telling.
 
-We could similarly record revoked client certificates. However for private networks where the number of certificates is relatively small, it is simpler and more secure to trust clients explicitly, rather than implicitly trusting all client certificates signed by our CA, and then having to manage a revocation list.
+We could similarly record revoked client certificates. However for private networks where the number of certificates is relatively small, it is simpler and more secure to trust clients explicitly, rather than implicitly trusting all client certificates signed by our CA, and managing a revocation list.
 
 If the number of clients is large, then probably we need to automate enrollment, which is addressed in the companion article <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> in this series, which proposes a dynamic SQL truststore for client certificates.
 
@@ -88,7 +88,7 @@ We must detect when our server has been compromised, and then generate a new ser
 
 While our server naturally resides in a DMZ accessible to the Internet, our CA key should be isolated on a more secure internal machine. In fact, our root CA key should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to our offline CA computer, and return its signed certificate e.g. using a USB stick.
 
-In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are somewhat unaffected, since they trust our CA, and hence our new server key, which has been issued by our CA. However our clients still also trust the old compromised server key. That could be used for a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">MITM</a> attack. So we must support certification revocation, i.e. we must publish a list of revoked server certificates to our clients.
+In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are somewhat unaffected, since they trust our CA, and hence our new server key, which has been issued by our CA. However our clients must no longer trust the old compromised server key. That could be used for a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle</a> (MITM) attack. So we must support certification revocation, i.e. publish a list of revoked server certificates to our clients. It is better to publish the revocation list from a different server, to complicate the effort 
 
 Note that it does not help to buy a server certificate from a public CA, as our clients must trust only our private server, and not any server signed that by that CA. Clearly we need a CA key specific to our own servers, and none other.
 
