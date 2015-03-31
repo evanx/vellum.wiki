@@ -218,10 +218,9 @@ $ keytool -keystore server.trust.jks -alias client -importcert -file client.pem
 
 Public CA certificates are typically used for public server authentication. However, we are primarily concerned with private client authentication for access to a private server, i.e. a virtual private network.
 
-<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-shield-250.png" />
-
 Our clients should trust only our server, and not any server certificate issued by some public CA. We sign the server certificate using an offline CA key which our clients solely trust. When our server is compromised, we can change our server key without changing our clients' truststores. However, we must somehow invalidate the old server certificate. We might publish the server certificate that our clients should explicitly trust, after verifying that it is signed by our CA.
 
+<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-shield-250.png" />
 
 We prefer self-signed client certificates, which are explicitly trusted. However, we note that self-signed certificates are effectively CA certificates, and so a compromised private key can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
