@@ -94,9 +94,9 @@ In the event that our server is compromised, we generate a new server key, and s
 
 So we must support certificate revocation. For example, we could publish a certificate revocation list to our clients, or provide a revocation query service, e.g. an <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">OCSP</a> responder. 
 
-Alternatively, we could publish the server certificate that our clients should explicitly trust. Before reconnecting, our clients read this certificate over SSL, verify that it is signed by our CA, and establish it as their explicit truststore.
+Alternatively, we could publish the server certificate that our clients should explicitly trust. Before connecting, our clients read this certificate, verify that it is signed by our CA, and establish it as their explicit truststore for the purposes of connecting to our server.
 
-We consider a scenario where the revocation mechanism and our server suffer a simultaneous coordinated MITM attack. Our architecture should make such an attack expensive and detectable. Our revocation service should be divorced from our server infrastructure, at least.
+We consider a scenario where the above "revocation" service and our server both suffer a simultaneous coordinated MITM attack. Generally speaking, our architecture should make such an attack expensive and detectable. Our revocation service should be divorced from our server infrastructure at least, to make it more challenging.
 
 
 <h4>Server certificate signing</h4>
