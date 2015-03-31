@@ -42,7 +42,7 @@ $ curl -s https://certs.godaddy.com/repository/gd-class2-root.crt |
         Subject: ... OU=Go Daddy Root Certificate Authority
 </pre>
 
-A self-signed certificate is a public key and its subject name, which is digitally signed using its corresponding private key. We can verify its signature using the public key, but have no other assurances about its authenticity. We have to trust it explicitly via a "truststore."
+A self-signed certificate is a public key and its subject name, which is digitally signed using its corresponding private key. We can verify its signature using the public key, but have no other inherent assurances about its authenticity. We trust it explicitly via a "truststore."
 
 
 <h4>Keystore vs truststore</h4>
@@ -92,9 +92,11 @@ While our server naturally resides in a DMZ accessible to the Internet, its CA k
 
 In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are unaffected, since they trust our CA, and thereby our new server key. However our clients must no longer trust the old compromised server key. That could be abused to perpetrate a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle</a> (MITM) attack. 
 
-So we must support certificate revocation. For example, we publish a list of revoked server certificates to our clients. Alternatively, we provide a revocation query service e.g. an <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">OCSP</a> responder. 
+So we must support certificate revocation. For example, we could publish a certificate revocation list to our clients, or provide a revocation query service, e.g. an <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">OCSP</a> responder. 
 
-We consider a scenario where the revocation mechanism and our server suffer a simultaneous coordinated MITM attack. Our architecture should make such an attack expensive and detectable.
+Alternatively, we could publish the server certificate that our clients should explicitly trust. Before reconnecting, our clients read this certificate over SSL, verify that it is signed by our CA, and establish it as their explicit truststore.
+
+We consider a scenario where the revocation mechanism and our server suffer a simultaneous coordinated MITM attack. Our architecture should make such an attack expensive and detectable. Our revocation service should be divorced from our server infrastructure, at least.
 
 
 <h4>Server certificate signing</h4>
@@ -216,12 +218,15 @@ Public CA certificates are typically used for public server authentication. Howe
 
 <img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
 
-Our clients should trust only our server, and not any server certificate issued by some public CA. We sign the server certificate using an offline CA key which our clients solely trust. When our server is compromised, we can change our server key without changing our clients' truststores. Also, we must revoke the old server certificate, e.g. by publishing a server certificate revocation list to our clients.
+Our clients should trust only our server, and not any server certificate issued by some public CA. We sign the server certificate using an offline CA key which our clients solely trust. When our server is compromised, we can change our server key without changing our clients' truststores. However, we must somehow invalidate the old server certificate. We might publish the server certificate that our clients should explicitly trust, after verifying that it is signed by our CA.
+
 
 We prefer self-signed client certificates, which are explicitly trusted. However, we note that self-signed certificates are effectively CA certificates, and so a compromised private key can be used to create rogue certificates. So we should implement a custom "explicit trust manager" to ensure that the peer's key certificate itself is explicitly included in the truststore, i.e. disregarding its chain of signing certificates.
 
 
 <h4>Further reading</h4>
+
+See my experimental Node microservice <a href="https://github.com/evanx/certserver">github.com/evanx/certserver</a>, which uses Redis to store certificates and a revocation list.
 
 See the companion article <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/13/explicit-trust-manager-self-signed-certificates">Explicit Trust Manager</a>.
 
