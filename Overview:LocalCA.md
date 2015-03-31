@@ -86,6 +86,8 @@ However, self-signed client keys are effectively CA keys, and so rogue certifica
 
 Consider that we must detect when our server has been compromised, and then generate a new server key. If using a self-signed server certificate, then we must update every clients' truststore. In order to avoid such a burden, our server certificate must be signed using a CA key which our clients trust.
 
+<img align="left" style="margin-right:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
+
 However, our clients must trust only our private server, and not for example any server with a Go Daddy certificate. So we generate a private CA key. This key controls access to our server.
 
 While our server naturally resides in a DMZ accessible to the Internet, its CA key should be isolated on a secure internal machine. In fact, it should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to the offline CA computer, and return its signed certificate e.g. using a USB stick.
@@ -216,7 +218,7 @@ $ keytool -keystore server.trust.jks -alias client -importcert -file client.pem
 
 Public CA certificates are typically used for public server authentication. However, we are primarily concerned with private client authentication for access to a private server, i.e. a virtual private network.
 
-<img align="right" style="margin-left:4px" src="http://evanx.github.io/images/jroller/gnome-keys-250.png" />
+<img align="right" style="margin-left: 4px" src="http://evanx.github.io/images/jroller/gnome-shield-250.png" />
 
 Our clients should trust only our server, and not any server certificate issued by some public CA. We sign the server certificate using an offline CA key which our clients solely trust. When our server is compromised, we can change our server key without changing our clients' truststores. However, we must somehow invalidate the old server certificate. We might publish the server certificate that our clients should explicitly trust, after verifying that it is signed by our CA.
 
