@@ -72,7 +72,7 @@ We could similarly record revoked client certificates. However for private netwo
 
 If the number of clients is large, then probably we need to automate enrollment, which is addressed in the companion article <a href="https://github.com/evanx/vellum/wiki/ClientAuthentication">Client Authentication</a> in this series, which proposes a dynamic SQL truststore for client certificates.
 
-Alternatively we might use a client certificate authentication server, e.g. see my experimental Node microservice <a href="https://github.com/evanx/certserver">github.com/evanx/certserver</a> - which uses Redis to store certificates and a revocation list.
+Alternatively we might use a client certificate authentication server, e.g. see my experimental Node microservice <a href="https://github.com/evanx/certserver">github.com/evanx/certserver</a> - which uses Redis to store certificates and their revocation list.
 
 
 <h4>Self-signed client certificates</h4>
@@ -90,7 +90,7 @@ However, our clients must trust only our private server, and not for example any
 
 While our server naturally resides in a DMZ accessible to the Internet, its CA key should be isolated on a secure internal machine. In fact, it should be generated offline, where it can never be compromised (except by physical access). We transfer the "Certificate Signing Request" (CSR) to the offline CA computer, and return its signed certificate e.g. using a USB stick.
 
-In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are unaffected, since they trust our CA, and thereby our new server key. However our clients must no longer trust the old compromised server key. That could be abused to perpetrate a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle</a> (MITM) attack. 
+In the event that our server is compromised, we generate a new server key, and sign it using our offline CA key. Our clients are unaffected, since they trust our CA, and thereby our new server key. However our clients must no longer trust the old compromised server key. It could be used to perpetrate a <a href="http://en.wikipedia.org/wiki/Man-in-the-middle_attack">man-in-the-middle</a> (MITM) attack. 
 
 So we must support certificate revocation. For example, we could publish a certificate revocation list to our clients, or provide a revocation query service, e.g. an <a href="http://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">OCSP</a> responder. 
 
