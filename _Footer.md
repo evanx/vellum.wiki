@@ -1,1 +1,1 @@
-https://twitter.com/evanxsummers https://github.com/evanx/vellum/wiki
+<a href='https://twitter.com/evanxsummers'>@evanxsummers</a> https://github.com/evanx/vellum/wiki
