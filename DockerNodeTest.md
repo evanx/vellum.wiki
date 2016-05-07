@@ -230,4 +230,3 @@ We should enable centralized configuration and logging.
 
 Enjoy and good luck! 
 
-Find me at http://twitter.com/evanxsummers

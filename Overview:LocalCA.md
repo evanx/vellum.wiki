@@ -233,6 +233,3 @@ See the companion article <a href="https://weblogs.java.net/blog/evanx/archive/2
 
 This is part of my <a href="https://weblogs.java.net/blog/evanx/archive/2015/02/07/final-quadrilogy-java-crypto-featuring-dual-control-pci-compliance">Final Quadrilogy</a> on Java crypto. 
 
-<a href="https://twitter.com/evanxsummers">@evanxsummers</a>
-
-

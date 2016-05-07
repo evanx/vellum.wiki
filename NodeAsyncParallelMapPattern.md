@@ -139,9 +139,3 @@ The output is:
 titles [ 'Google', 'Bing' ]
 ```
 
-### Further reading 
-
-Wiki home: https://github.com/evanx/vellum/wiki
-
-https://twitter.com/evanxsummers
-

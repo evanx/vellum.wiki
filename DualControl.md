@@ -964,4 +964,3 @@ Also relating to Java crypto, see my blog articles: <a href="https://weblogs.jav
 
 See more articles on my <a href="https://github.com/evanx/vellum/wiki">wiki</a>.
 
-<a href="https://twitter.com/evanxsummers" class="twitter-follow-button" data-show-count="false">@evanxsummers</a>

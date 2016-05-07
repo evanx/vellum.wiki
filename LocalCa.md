@@ -651,6 +651,3 @@ Also see the previous series, [The Enigma Posts](EnigmaPosts).
 
 Also relating to Java crypto, see my blog articles: <a href="https://weblogs.java.net/blog/evanx/archive/2013/01/24/password-salt">Password Salt</a> for secure passwords; and leveraging the <a href="https://weblogs.java.net/blog/evanx/archive/2012/11/07/google-authenticator-thus-enabled">Google Authenticator</a> mobile app for multi-factor authentication for your own sites.
 
-See more articles on my <a href="https://github.com/evanx/vellum/wiki">wiki</a>.
-
-<a href="https://twitter.com/evanxsummers" class="twitter-follow-button" data-show-count="false">@evanxsummers</a>
