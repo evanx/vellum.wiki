@@ -46,5 +46,3 @@ The following series are published on my [java.net blog](https://www.java.net/bl
 [Timestamped](wiki/Timestamped) - The 2012 trilogy in a few parts, on monitoring.
 
 [Bin Bash](wiki/BinBash) - Tips and trips for shell scripts.
-
-<a href="https://twitter.com/evanxsummers" class="twitter-follow-button" data-show-count="false">@evanxsummers</a>
